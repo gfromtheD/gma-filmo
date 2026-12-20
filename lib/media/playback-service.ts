@@ -1,3 +1,4 @@
+import {catalogVideo,publishedPoster} from './r2-catalog';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {z} from 'zod';
@@ -88,7 +89,7 @@ export class PlaybackService {
   mark('lecturas');
   context.subtitles=auxiliary.media.filter(m=>m.role==='subtitles' && m.url).map((m,i)=>({id:m.mediaId,language:m.language??'und',label:m.language??'Subtítulos',url:m.url!,default:i===0,format:'vtt' as const}));
   context.posterUrl=auxiliary.media.find(m=>['poster','poster_h','poster_v'].includes(m.role))?.url??null;
-  const source=playbackSourceSchema.parse(await this.service.registry.get(context.asset.provider).getPlayback(context));mark('proveedor');
+  const source=playbackSourceSchema.parse(await catalogVideo(context).catch(()=>null) ?? await this.service.registry.get(context.asset.provider).getPlayback(context));mark('proveedor');
   if(source.kind!=='youtube')await this.registerDelivery(source.url,source.expiresAt,context,owner,slug);mark('entrega');return source;
  }
  async resolvePreview(id:string,owner:string) {
@@ -105,7 +106,7 @@ export class PlaybackService {
   const item=junction.find(m=>m.asset_id===assetId && ['trailer','extras','intro'].includes(m.role));
   if(!item)throw notFound();
   const context=this.base(await this.context(assetId,owner,slug),title);
-  const source=playbackSourceSchema.parse(await this.service.registry.get(context.asset.provider).getPlayback(context));
+  const source=playbackSourceSchema.parse(await catalogVideo(context).catch(()=>null) ?? await this.service.registry.get(context.asset.provider).getPlayback(context));
   if(source.kind!=='youtube')await this.registerDelivery(source.url,source.expiresAt,context,owner,slug);return source;
  }
  /** El tráiler de un título publicado (el primero si hubiera varios): lo que reproduce el hero de portada y la tarjeta flotante. */
@@ -121,7 +122,7 @@ export class PlaybackService {
   const media=await Promise.all(junction.filter(m=>m.role!=='main' && (!only || only.includes(m.role))).map(async m=>{
    const context=await this.context(m.asset_id,owner,slug);const provider=this.service.registry.get(context.asset.provider);
    const common={mediaId:m.asset_id,role:m.role,slot:m.slot,language:m.language,position:m.position};
-   if(['trailer','extras','intro'].includes(m.role)){const source=playbackSourceSchema.parse(await provider.getPlayback(this.base(context,title)));if(source.kind!=='youtube')await this.registerDelivery(source.url,source.expiresAt,context,owner,slug);return {...common,source,url:source.kind==='youtube'?null:source.url,expiresAt:source.expiresAt};}
+   if(['trailer','extras','intro'].includes(m.role)){const playback=this.base(context,title);const source=playbackSourceSchema.parse(await catalogVideo(playback).catch(()=>null) ?? await provider.getPlayback(playback));if(source.kind!=='youtube')await this.registerDelivery(source.url,source.expiresAt,context,owner,slug);return {...common,source,url:source.kind==='youtube'?null:source.url,expiresAt:source.expiresAt};}
    const delivery=await provider.getAuxiliaryDelivery(context);await this.registerDelivery(delivery.url,delivery.expiresAt,context,owner,slug);return {...common,url:mediaUrlSchema.parse(delivery.url),expiresAt:delivery.expiresAt,source:null};
   }));return {version:1 as const,media};
  }
@@ -130,7 +131,8 @@ export class PlaybackService {
   const provider=this.service.registry.get(context.asset.provider);
   const cacheable=CACHEABLE_IMAGE_ROLES.includes(context.asset.role) && await this.repo.isPublishedTitleAsset(id);
   if(provider.readAuxiliary){
-   const result=await provider.readAuxiliary(context).catch(async error=>{
+   const mirror=cacheable ? await publishedPoster(context.asset).catch(()=>null) : null;
+   const result=mirror ?? await provider.readAuxiliary(context).catch(async error=>{
     // Copias exactas de portadas publicadas. Nunca servirlas sin autorización ni para borradores.
     const {asset}=context;
     if(!cacheable || asset.provider!=='r2' || asset.state!=='ready' ||
