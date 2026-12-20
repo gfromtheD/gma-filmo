@@ -8,8 +8,7 @@ import { Undo as RotateCcw, Redo as RotateCw, SkipPrev as SkipBack, SkipNext as 
 import Link from "next/link";
 import { PosterArt } from "@/components/ui/poster-art";
 import { GmaIcon } from "@/components/ui/gma-icon";
-import { TextRevealPreloader } from "@/components/ui/text-reveal-preloader";
-import { INTRO_AUDIO, INTRO_GREEN, INTRO_WHITE } from "@/lib/player/intro";
+import { PlayerIntro } from "./player-intro";
 import { useProgress } from "@/hooks/use-progress";
 import { useSettingsPrefs, type SubtitleBackground, type SubtitleSize } from "@/hooks/use-settings-prefs";
 import { useCastSupport } from "@/hooks/use-cast-support";
@@ -1210,10 +1209,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
 
       {/* ── Pre-playback splash intro ────────────────────────────────────── */}
       {phase === "intro" && (
-        <TextRevealPreloader
-          audioSrc={INTRO_AUDIO}
-          accentColor={INTRO_GREEN}
-          textColor={INTRO_WHITE}
+        <PlayerIntro
           muted={muted}
           volume={volume * 0.9}
           onComplete={() => setPhase("ready")}
