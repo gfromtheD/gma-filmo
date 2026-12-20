@@ -5,7 +5,7 @@ import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/
 import { ArrowRight } from "@/components/ui/icons";
 
 import { TextRotate } from "@/components/ui/text-rotate";
-import { ThreeDMarquee } from "@/components/ui/three-d-marquee";
+import { EdgeBlurMarqueeHero } from "@/components/ui/edge-blur-marquee-hero";
 import { LoginCard } from "@/components/ui/login-card";
 import { RegisterCard } from "@/components/ui/register-card";
 import { CreatorRegisterCard } from "@/components/ui/creator-register-card";
@@ -28,19 +28,6 @@ const AUTH_COPY: Record<AuthView, { readonly title: string; readonly subtitle: s
   "creator-register": { title: "Únete como creador", subtitle: "Comparte tu obra con la comunidad." },
 };
 
-/**
- * El carrete no se tapa: se borra. La máscara va sobre el propio mosaico (su opacidad real), que además se
- * extiende por debajo del giro para morir ya dentro de la primera fila — así no existe ninguna línea entre las
- * dos secciones, porque la imagen cruza el borde y se apaga al otro lado.
- */
-const MARQUEE_FADE = "linear-gradient(to bottom, #000 0%, #000 64%, rgba(0,0,0,0.5) 82%, transparent 100%)";
-/** Oscurece solo lo que hay detrás del texto (y la cabecera), no el mosaico entero: así el color no se apaga. */
-const HERO_SCRIM = [
-  "linear-gradient(to bottom, rgba(14,14,17,0.78) 0%, rgba(14,14,17,0.22) 16%, rgba(14,14,17,0) 28%)",
-  // Radio vertical de 54% desde el centro (46%): el velo llega a 0 justo en el borde inferior de la sección. Con un
-  // radio mayor quedaba opacidad residual allí y, al terminar la capa, se veía una línea fina.
-  "radial-gradient(ellipse 78% 54% at 50% 46%, rgba(14,14,17,0.92) 0%, rgba(14,14,17,0.72) 38%, rgba(14,14,17,0.26) 72%, rgba(14,14,17,0) 100%)",
-].join(", ");
 /**
  * «Entrar a GMA Filmo» (el del giro y su eco al final de la página): una sola definición para que sean idénticos.
  * Alto 56/64 px, texto en negrita con el contenido centrado en flex y leading-none (sin interlineado que lo
@@ -120,81 +107,72 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
     <MotionConfig reducedMotion="user">
       <div className="text-white">
         <SiteAurora />
-        {/* Sin overflow-hidden a propósito: el mosaico tiene que poder salirse por abajo para morir dentro de la
-            primera fila. Lo que sobra por los lados lo recorta la propia máscara (mask-size 100% + no-repeat). */}
-        <section className="relative isolate flex min-h-[88svh] w-full flex-col">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-[calc(100%+10rem)]"
-            style={{
-              maskImage: MARQUEE_FADE, maskRepeat: "no-repeat", maskSize: "100% 100%",
-              WebkitMaskImage: MARQUEE_FADE, WebkitMaskRepeat: "no-repeat", WebkitMaskSize: "100% 100%",
-            }}>
-            {/* columns=4 es la base del móvil (el mínimo que admite el componente); el escritorio siempre
-                enseña 6 porque .largePosters lo fuerza por CSS, así que esto no cambia cómo se ve ahí. */}
-            <ThreeDMarquee className="h-full w-full" columns={4} largePostersOnDesktop itemsPerGroup={10} />
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10"
-            style={{ background: HERO_SCRIM }} />
-
-          <header className="relative flex min-h-[68px] items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8 lg:px-16">
-            {/* El logo es también el camino de vuelta a la bienvenida cuando se está en una pantalla de acceso. */}
-            <button type="button" onClick={() => changeView("hero")} disabled={view === "hero"} aria-label={view === "hero" ? "GMA Filmo" : "Volver a la bienvenida"}
-              className="rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-gma.png" alt="" width={200} height={64} fetchPriority="high" className="h-10 w-auto sm:h-12" />
-            </button>
-            {view === "hero" && (
-              <button type="button" onClick={openLogin}
-                className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#22B16B] px-6 text-[15px] font-bold leading-none tracking-[0.01em] text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
-                Iniciar sesión
+        <section className="relative isolate flex min-h-[100svh] w-full flex-col">
+          <EdgeBlurMarqueeHero
+            images={cortos.flatMap(item => item.imageUrl ? [{src: item.imageUrl, alt: item.title}] : [])}
+            paused={view !== "hero"}
+          >
+            <header className="relative flex min-h-[68px] items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8 lg:px-16">
+              {/* El logo es también el camino de vuelta a la bienvenida cuando se está en una pantalla de acceso. */}
+              <button type="button" onClick={() => changeView("hero")} disabled={view === "hero"} aria-label={view === "hero" ? "GMA Filmo" : "Volver a la bienvenida"}
+                className="rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/logo-gma.png" alt="" width={200} height={64} fetchPriority="high" className="h-10 w-auto sm:h-12" />
               </button>
-            )}
-          </header>
+              {view === "hero" && (
+                <button type="button" onClick={openLogin}
+                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#22B16B] px-6 text-[15px] font-bold leading-none tracking-[0.01em] text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
+                  Iniciar sesión
+                </button>
+              )}
+            </header>
 
-          <div ref={contentRef} className="relative flex w-full flex-1 items-center justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
-            {/* initial={false}: la primera vista llega ya visible en el HTML del servidor. Sin esto el título salía con
-                opacity:0 y no aparecía hasta que React terminaba de hidratar toda la página (~2,7 s medidos); las
-                animaciones entre vistas (login, registro…) se mantienen. */}
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={view} className={view === "hero" ? "w-full max-w-4xl" : "w-full max-w-3xl text-center"}
-                initial={{ opacity: 0, y: reducedMotion ? 0 : 16, filter: reducedMotion ? "blur(0px)" : "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: reducedMotion ? 0 : -12, filter: reducedMotion ? "blur(0px)" : "blur(6px)" }} transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-                onAnimationComplete={focusCurrentView}>
-                {view === "hero" && <div className="text-center">
-                  <h1 aria-label="El lugar para descubrir, compartir, sentir y disfrutar cine." className="text-[clamp(3rem,8.5vw,8rem)] font-extrabold leading-[1.15] tracking-[-.045em]">
-                    <span className="block">El lugar para</span>
-                    <span aria-hidden="true" className="mx-auto block h-[1.35em] text-[#58D99B]">
-                      <TextRotate texts={["descubrir", "compartir", "sentir", "disfrutar"]}
-                        rotationInterval={3000} auto={!reducedMotion}
-                        mainClassName="h-full w-full flex-nowrap items-center justify-center overflow-hidden whitespace-nowrap"
-                        splitLevelClassName="whitespace-nowrap"
-                        staggerDuration={0.025} staggerFrom="last"
-                        transition={{ type: "spring", damping: 30, stiffness: 400 }} />
-                    </span>
-                    <span className="block">cine.</span>
-                  </h1>
-                  <p className="mx-auto mt-7 max-w-lg text-base leading-relaxed text-[#DEE3E0] sm:text-lg">
-                    Descubre cortos, animación y nuevas voces del cine independiente. Un espacio de Generación Maldita para ver, compartir y apoyar a sus creadores.
-                  </p>
-                  <button ref={enterRef} type="button" onClick={() => void enterGuest()} disabled={guestLoading}
-                    className={`mt-9 ${ENTER_CTA_CLASS}`}>
-                    <EnterLabel loading={guestLoading} />
-                  </button>
-                  <p className="mt-4 text-sm text-[#C4C4C4]">Acceso gratuito, sin necesidad de registrarte.</p>
-                </div>}
+            <div ref={contentRef} className={`${view === "hero" ? "pointer-events-none" : ""} relative flex w-full flex-1 items-center justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-16`}>
+              {/* initial={false}: la primera vista llega ya visible en el HTML del servidor. Sin esto el título salía con
+                  opacity:0 y no aparecía hasta que React terminaba de hidratar toda la página (~2,7 s medidos); las
+                  animaciones entre vistas (login, registro…) se mantienen. */}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={view} className={view === "hero" ? "w-full max-w-4xl" : "w-full max-w-3xl text-center"}
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : 16, filter: reducedMotion ? "blur(0px)" : "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: reducedMotion ? 0 : -12, filter: reducedMotion ? "blur(0px)" : "blur(6px)" }} transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  onAnimationComplete={focusCurrentView}>
+                  {view === "hero" && <div className="text-center">
+                    <h1 aria-label="El lugar para descubrir, compartir, sentir y disfrutar cine." className="text-[clamp(2.45rem,min(7.5vw,9svh),6.5rem)] font-extrabold leading-[1.02] tracking-[-.045em]">
+                      <span className="block">El lugar para</span>
+                      <span aria-hidden="true" className="mx-auto block h-[1.35em] text-[#58D99B]">
+                        <TextRotate texts={["descubrir", "compartir", "sentir", "disfrutar"]}
+                          rotationInterval={3000} auto={!reducedMotion}
+                          mainClassName="h-full w-full flex-nowrap items-center justify-center overflow-hidden whitespace-nowrap"
+                          splitLevelClassName="whitespace-nowrap"
+                          staggerDuration={0.025} staggerFrom="last"
+                          transition={{ type: "spring", damping: 30, stiffness: 400 }} />
+                      </span>
+                      <span className="block">cine.</span>
+                    </h1>
+                    <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#DEE3E0] sm:text-lg">
+                      Descubre cortos, animación y nuevas voces del cine independiente. Un espacio de Generación Maldita para ver, compartir y apoyar a sus creadores.
+                    </p>
+                    <button ref={enterRef} type="button" onClick={() => void enterGuest()} disabled={guestLoading}
+                      className={`pointer-events-auto mt-7 ${ENTER_CTA_CLASS}`}>
+                      <EnterLabel loading={guestLoading} />
+                    </button>
+                    <p className="mt-4 text-sm text-[#C4C4C4]">Acceso gratuito, sin necesidad de registrarte.</p>
+                  </div>}
 
-                {view !== "hero" && <div>
-                  <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-.04em]">{AUTH_COPY[view].title}</h1>
-                  <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#DEE3E0] sm:text-lg">{AUTH_COPY[view].subtitle}</p>
-                  <div className="mx-auto mt-9 w-full max-w-md">
-                    {view === "login" && <LoginCard onRegister={() => changeView("register")} onCreatorRegister={() => changeView("creator-register")} />}
-                    {view === "register" && <RegisterCard onLogin={() => changeView("login")} onCreatorRegister={() => changeView("creator-register")} />}
-                    {view === "creator-register" && <CreatorRegisterCard onLogin={() => changeView("login")} />}
-                  </div>
-                </div>}
+                  {view !== "hero" && <div>
+                    <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-.04em]">{AUTH_COPY[view].title}</h1>
+                    <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#DEE3E0] sm:text-lg">{AUTH_COPY[view].subtitle}</p>
+                    <div className="mx-auto mt-9 w-full max-w-md">
+                      {view === "login" && <LoginCard onRegister={() => changeView("register")} onCreatorRegister={() => changeView("creator-register")} />}
+                      {view === "register" && <RegisterCard onLogin={() => changeView("login")} onCreatorRegister={() => changeView("creator-register")} />}
+                      {view === "creator-register" && <CreatorRegisterCard onLogin={() => changeView("login")} />}
+                    </div>
+                  </div>}
 
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </EdgeBlurMarqueeHero>
         </section>
 
         {/* Avance real del catálogo, franjas con mensaje y preguntas frecuentes: todo sigue aquí debajo pase lo que
