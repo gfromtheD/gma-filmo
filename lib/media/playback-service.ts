@@ -131,7 +131,7 @@ export class PlaybackService {
   const cacheable=CACHEABLE_IMAGE_ROLES.includes(context.asset.role) && await this.repo.isPublishedTitleAsset(id);
   if(provider.readAuxiliary){
    const result=await provider.readAuxiliary(context).catch(async error=>{
-    // Copias exactas de portadas publicadas. Nunca servirlas sin autorización ni para borradores.
+    // Copias exactas de portadas publicadas. Nunca servirlas sin autorizaciÃ³n ni para borradores.
     const {asset}=context;
     if(!cacheable || asset.provider!=='r2' || asset.state!=='ready' ||
        !['poster_h','poster_v'].includes(asset.role) || asset.metadata.mime!=='image/webp' ||
