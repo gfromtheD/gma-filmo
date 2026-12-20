@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
 import {z} from 'zod';
 import {gatewayCapToken} from './delivery-token';
 import {createHash} from 'node:crypto';
@@ -127,7 +129,18 @@ export class PlaybackService {
   const context=await this.context(id,owner);if(!['subtitles','poster','poster_h','poster_v','avatar','extra_image','banner'].includes(context.asset.role))throw notFound();
   const provider=this.service.registry.get(context.asset.provider);
   const cacheable=CACHEABLE_IMAGE_ROLES.includes(context.asset.role) && await this.repo.isPublishedTitleAsset(id);
-  if(provider.readAuxiliary){const result=await provider.readAuxiliary(context);if(result.bytes.byteLength>4*1024**2 || !['text/vtt','image/webp'].includes(result.mimeType))throw new MediaError('MEDIA_PLAYBACK_UNSUPPORTED');
+  if(provider.readAuxiliary){
+   const result=await provider.readAuxiliary(context).catch(async error=>{
+    // Copias exactas de portadas publicadas. Nunca servirlas sin autorización ni para borradores.
+    const {asset}=context;
+    if(!cacheable || asset.provider!=='r2' || asset.state!=='ready' ||
+       !['poster_h','poster_v'].includes(asset.role) || asset.metadata.mime!=='image/webp' ||
+       asset.id!==id || !z.string().uuid().safeParse(id).success) throw error;
+    const bytes=await readFile(path.join(process.cwd(),'lib/media/poster-backups',id+'.webp')).catch(()=>null);
+    if(!bytes || createHash('sha256').update(bytes).digest('hex')!==asset.metadata.normalized_sha256) throw error;
+    return {bytes,mimeType:'image/webp'};
+   });
+   if(result.bytes.byteLength>4*1024**2 || !['text/vtt','image/webp'].includes(result.mimeType))throw new MediaError('MEDIA_PLAYBACK_UNSUPPORTED');
    return new Response(Buffer.from(result.bytes),{headers:{'Content-Type':result.mimeType,'Cache-Control':cacheable?PUBLIC_IMAGE_CACHE:'private, no-store','X-Content-Type-Options':'nosniff'}});}
   const delivery=await provider.getAuxiliaryDelivery(context);await this.registerDelivery(delivery.url,delivery.expiresAt,context,owner,null);
   return new Response(null,{status:307,headers:{'Cache-Control':cacheable?PUBLIC_IMAGE_CACHE:'private, no-store',Location:mediaUrlSchema.parse(delivery.url)}});
