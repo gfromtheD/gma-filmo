@@ -28,7 +28,6 @@ const rise = cubicBezier(0.22, 1, 0.36, 1);
 const lift = cubicBezier(0.76, 0, 0.24, 1);
 const curtain = cubicBezier(0.85, 0, 0.15, 1);
 const duration = 5;
-const hits = [0.12, 0.47, 0.83];
 
 function Letter({
   clock,
@@ -43,20 +42,13 @@ function Letter({
   clock: MotionValue<number>;
   children: string;
   hit: number;
-  direction?: "bottom" | "right" | "top";
+  direction: "bottom" | "right" | "top";
   skew: number;
   color: string;
   index: number;
   reduced: boolean;
 }) {
-  const single = !direction;
-  const leave = single ? hit + 0.19 : 4.06;
-  const times = [
-    hit - (single ? 0.11 : 0.1),
-    hit + (single ? 0.15 : 0.4),
-    leave,
-    leave + (single ? 0.16 : 0.45),
-  ];
+  const times = [hit - 0.1, hit + 0.4, 4.06, 4.51];
   const movement = useTransform(clock, times, [1, 0, 0, -1], {
     ease: [rise, rise, lift],
   });
@@ -199,29 +191,6 @@ export function TextRevealPreloader({
       }}
     >
       <audio ref={audio} src={audioSrc} preload="auto" />
-      {hits.map((hit, i) => (
-        <div
-          key={hit}
-          aria-hidden="true"
-          style={{
-            gridArea: "1/1",
-            overflow: "hidden",
-            padding: "0.1em",
-            fontSize: "min(25cqw,35cqh)",
-          }}
-        >
-          <Letter
-            clock={clock}
-            hit={hit}
-            index={i}
-            color={accentColor}
-            skew={skew}
-            reduced={reduced}
-          >
-            {"GMA".charAt(i)}
-          </Letter>
-        </div>
-      ))}
       <motion.div
         aria-hidden="true"
         style={{
@@ -237,7 +206,7 @@ export function TextRevealPreloader({
           <Letter
             key={direction}
             clock={clock}
-            hit={[1.18, 1.52, 1.9][i]!}
+            hit={[0.12, 0.46, 0.84][i]!}
             direction={direction}
             index={i}
             color={accentColor}
@@ -258,7 +227,7 @@ export function TextRevealPreloader({
           }}
         >
           {[..."Filmo"].map((char, i) => (
-            <TypedLetter key={i} clock={clock} at={2.32 + i * letterStagger}>
+            <TypedLetter key={i} clock={clock} at={1.26 + i * letterStagger}>
               {char}
             </TypedLetter>
           ))}
