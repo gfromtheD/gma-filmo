@@ -28,13 +28,13 @@ const rise = cubicBezier(0.22, 1, 0.36, 1);
 const lift = cubicBezier(0.76, 0, 0.24, 1);
 const curtain = cubicBezier(0.85, 0, 0.15, 1);
 const duration = 5;
-const hits = [0.12, 0.41, 0.71];
+const hits = [0.12, 0.47, 0.83];
 
 function Letter({
   clock,
   children,
   hit,
-  leave,
+  direction,
   skew,
   color,
   index,
@@ -43,23 +43,30 @@ function Letter({
   clock: MotionValue<number>;
   children: string;
   hit: number;
-  leave: number;
+  direction?: "bottom" | "right" | "top";
   skew: number;
   color: string;
   index: number;
   reduced: boolean;
 }) {
-  const single = leave < 1;
+  const single = !direction;
+  const leave = single ? hit + 0.19 : 4.06;
   const times = [
-    hit - (single ? 0.09 : 0.14),
-    hit + (single ? 0.09 : 0.25),
+    hit - (single ? 0.11 : 0.1),
+    hit + (single ? 0.15 : 0.4),
     leave,
-    leave + (single ? 0.13 : 0.45),
+    leave + (single ? 0.16 : 0.45),
   ];
   const movement = useTransform(clock, times, [1, 0, 0, -1], {
     ease: [rise, rise, lift],
   });
-  const y = useTransform(movement, (value) => value * 135 + "%");
+  const x = useTransform(movement, (value) =>
+    direction === "right" ? Math.max(value, 0) * 155 + "%" : "0%",
+  );
+  const y = useTransform(movement, (value) => {
+    if (value > 0 && direction === "right") return "0%";
+    return value * (value > 0 && direction === "top" ? -135 : 135) + "%";
+  });
   const tilt = useTransform(movement, (value) => value * skew);
   const rotate = useTransform(
     movement,
@@ -74,12 +81,25 @@ function Letter({
         color,
         opacity,
         transformOrigin: "bottom center",
-        ...(!reduced && { y, skewY: tilt, rotate, scale }),
+        ...(!reduced && { x, y, skewY: tilt, rotate, scale }),
       }}
     >
       {children}
     </motion.span>
   );
+}
+
+function TypedLetter({
+  clock,
+  at,
+  children,
+}: {
+  clock: MotionValue<number>;
+  at: number;
+  children: string;
+}) {
+  const opacity = useTransform(clock, [at, at + 0.055], [0, 1]);
+  return <motion.span style={{ opacity }}>{children}</motion.span>;
 }
 
 export function TextRevealPreloader({
@@ -91,7 +111,7 @@ export function TextRevealPreloader({
   accentColor = "#22B16B",
   backgroundColor = "#000",
   skew = 6,
-  letterStagger = 0.045,
+  letterStagger = 0.18,
 }: TextRevealPreloaderProps) {
   const clock = useMotionValue(0);
   const reduced = !!useReducedMotion();
@@ -157,8 +177,11 @@ export function TextRevealPreloader({
 
   const y = useTransform(clock, [4.38, 5], ["0%", "-100%"], { ease: curtain });
   const opacity = useTransform(clock, [4.38, 5], [1, 0]);
-  const settle = useTransform(clock, [1.45, 1.9, 2.18], [1, 1.045, 1], {
-    ease: [lift, rise],
+  const filmoY = useTransform(clock, [4.06, 4.51], ["0%", "-135%"], {
+    ease: lift,
+  });
+  const filmoOpacity = useTransform(clock, [4.06, 4.51], [1, 0], {
+    ease: lift,
   });
   return (
     <motion.div
@@ -184,13 +207,12 @@ export function TextRevealPreloader({
             gridArea: "1/1",
             overflow: "hidden",
             padding: "0.1em",
-            fontSize: "min(30cqw,42cqh)",
+            fontSize: "min(25cqw,35cqh)",
           }}
         >
           <Letter
             clock={clock}
             hit={hit}
-            leave={hit + 0.155}
             index={i}
             color={accentColor}
             skew={skew}
@@ -205,34 +227,42 @@ export function TextRevealPreloader({
         style={{
           gridArea: "1/1",
           display: "flex",
-          alignItems: "center",
+          alignItems: "baseline",
           overflow: "hidden",
           padding: "0.1em",
-          fontSize: "min(15cqw,28cqh)",
-          scale: reduced ? 1 : settle,
+          fontSize: "min(13.5cqw,24cqh)",
         }}
       >
-        {["GMA", "FILMO"].map((word, group) => (
-          <span
-            key={word}
-            style={{ display: "flex", marginLeft: group ? "0.22em" : 0 }}
+        {(["bottom", "right", "top"] as const).map((direction, i) => (
+          <Letter
+            key={direction}
+            clock={clock}
+            hit={[1.18, 1.52, 1.9][i]!}
+            direction={direction}
+            index={i}
+            color={accentColor}
+            skew={skew}
+            reduced={reduced}
           >
-            {[...word].map((char, i) => (
-              <Letter
-                key={i}
-                clock={clock}
-                hit={(group ? 1.45 : 1.01) + i * letterStagger}
-                leave={4.06}
-                index={i}
-                color={group ? textColor : accentColor}
-                skew={skew}
-                reduced={reduced}
-              >
-                {char}
-              </Letter>
-            ))}
-          </span>
+            {"GMA".charAt(i)}
+          </Letter>
         ))}
+        <motion.span
+          style={{
+            color: textColor,
+            fontStyle: "italic",
+            fontWeight: 600,
+            marginLeft: "0.18em",
+            opacity: filmoOpacity,
+            y: reduced ? 0 : filmoY,
+          }}
+        >
+          {[..."Filmo"].map((char, i) => (
+            <TypedLetter key={i} clock={clock} at={2.32 + i * letterStagger}>
+              {char}
+            </TypedLetter>
+          ))}
+        </motion.span>
       </motion.div>
     </motion.div>
   );
