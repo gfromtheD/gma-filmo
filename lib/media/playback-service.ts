@@ -128,24 +128,33 @@ export class PlaybackService {
  }
  async deliverAuxiliary(id:string,owner:string|null):Promise<Response> {
   const context=await this.context(id,owner);if(!['subtitles','poster','poster_h','poster_v','avatar','extra_image','banner'].includes(context.asset.role))throw notFound();
-  const provider=this.service.registry.get(context.asset.provider);
   const cacheable=CACHEABLE_IMAGE_ROLES.includes(context.asset.role) && await this.repo.isPublishedTitleAsset(id);
+  const imageHeaders={'Content-Type':'image/webp','Cache-Control':cacheable?PUBLIC_IMAGE_CACHE:'private, no-store','X-Content-Type-Options':'nosniff'};
+  let provider:ReturnType<MediaProviderRegistry['get']>;
+  try{provider=this.service.registry.get(context.asset.provider);}catch(error){
+   // Sin la configuración del motor (p. ej. en local) las portadas publicadas se siguen sirviendo desde su copia exacta.
+   const backup=cacheable ? await this.posterBackup(context.asset,id) : null;
+   if(!backup)throw error;
+   return new Response(Buffer.from(backup),{headers:imageHeaders});
+  }
   if(provider.readAuxiliary){
    const mirror=cacheable ? await publishedPoster(context.asset).catch(()=>null) : null;
    const result=mirror ?? await provider.readAuxiliary(context).catch(async error=>{
-    // Copias exactas de portadas publicadas. Nunca servirlas sin autorización ni para borradores.
-    const {asset}=context;
-    if(!cacheable || asset.provider!=='r2' || asset.state!=='ready' ||
-       !['poster_h','poster_v'].includes(asset.role) || asset.metadata.mime!=='image/webp' ||
-       asset.id!==id || !z.string().uuid().safeParse(id).success) throw error;
-    const bytes=await readFile(path.join(process.cwd(),'lib/media/poster-backups',id+'.webp')).catch(()=>null);
-    if(!bytes || createHash('sha256').update(bytes).digest('hex')!==asset.metadata.normalized_sha256) throw error;
+    const bytes=cacheable ? await this.posterBackup(context.asset,id) : null;
+    if(!bytes)throw error;
     return {bytes,mimeType:'image/webp'};
    });
    if(result.bytes.byteLength>4*1024**2 || !['text/vtt','image/webp'].includes(result.mimeType))throw new MediaError('MEDIA_PLAYBACK_UNSUPPORTED');
-   return new Response(Buffer.from(result.bytes),{headers:{'Content-Type':result.mimeType,'Cache-Control':cacheable?PUBLIC_IMAGE_CACHE:'private, no-store','X-Content-Type-Options':'nosniff'}});}
+   return new Response(Buffer.from(result.bytes),{headers:{...imageHeaders,'Content-Type':result.mimeType}});}
   const delivery=await provider.getAuxiliaryDelivery(context);await this.registerDelivery(delivery.url,delivery.expiresAt,context,owner,null);
   return new Response(null,{status:307,headers:{'Cache-Control':cacheable?PUBLIC_IMAGE_CACHE:'private, no-store',Location:mediaUrlSchema.parse(delivery.url)}});
+ }
+ /** Copias exactas de portadas publicadas. Nunca servirlas sin autorización ni para borradores. */
+ private async posterBackup(asset:ProviderPlaybackContext['asset'],id:string):Promise<Buffer|null>{
+  if(asset.provider!=='r2' || asset.state!=='ready' || !['poster_h','poster_v'].includes(asset.role) || asset.metadata.mime!=='image/webp'
+   || asset.id!==id || !z.string().uuid().safeParse(id).success)return null;
+  const bytes=await readFile(path.join(process.cwd(),'lib/media/poster-backups',id+'.webp')).catch(()=>null);
+  return bytes && createHash('sha256').update(bytes).digest('hex')===asset.metadata.normalized_sha256 ? bytes : null;
  }
  async deliverHls(id:string,relative:string,owner:string|null):Promise<Response> {
   safeMediaPath(relative);const output=await this.repo.authorizedOutput(id,relative,owner);
