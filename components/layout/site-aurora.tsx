@@ -25,9 +25,13 @@ const BLOBS = [
   { name: "d", rgb: "34,177,107", alpha: 0.26, className: "-bottom-[18%] -right-[10%] h-[70vh] w-[55vw]" },
 ] as const;
 
-export function SiteAurora() {
+/** La mancha violeta: la bienvenida va sin ella (solo verdes y teal sobre el negro). */
+const VIOLET_BLOB = "b";
+
+export function SiteAurora({ withoutViolet = false }: { readonly withoutViolet?: boolean }) {
   const pathname = usePathname();
   if (hasOwnBackground(pathname)) return null;
+  const blobs = withoutViolet ? BLOBS.filter((blob) => blob.name !== VIOLET_BLOB) : BLOBS;
 
   return (
     <div
@@ -36,7 +40,7 @@ export function SiteAurora() {
       className="pointer-events-none fixed inset-0 -z-[1] overflow-hidden"
       style={{ contain: "strict" }}
     >
-      {BLOBS.map((blob) => (
+      {blobs.map((blob) => (
         <div
           key={blob.name}
           data-aurora-blob={blob.name}
