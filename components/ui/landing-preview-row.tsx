@@ -8,12 +8,40 @@ import { LandingSaveDialog } from "@/components/ui/landing-save-dialog";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import type { MovieMedia } from "@/types/catalog";
 
+/** Flechas de la fila: discretas (sin borde ni desenfoque ni saltos), con el área de toque de siempre. Al pasar el cursor
+ *  solo se iluminan; el foco de teclado conserva su anillo verde. */
 const ARROW_CLASS =
-  "group/arrow flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/[0.06] text-white backdrop-blur-sm transition-[transform,background-color,border-color,color] duration-200 hover:scale-105 hover:border-transparent hover:bg-white hover:text-gma-surface-2 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58D99B] motion-reduce:transition-none motion-reduce:hover:scale-100";
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors duration-150 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58D99B] motion-reduce:transition-none";
 /** Qué fracción del ancho visible avanza cada pulsación de flecha. */
 const PAGE_FRACTION = 0.92;
 /** Cuánto tras el último evento de scroll se considera que ya se ha asentado, para recolocar sin que se note. */
 const SETTLE_MS = 150;
+/** Holgura (px) en los bordes de la copia del medio: sin ella, el redondeo de anchos fraccionarios (34vw) hacía que
+ *  la recolocación y el ajuste del snap se corrigieran el uno al otro sin parar y la fila temblaba a izquierda y derecha. */
+const WRAP_TOLERANCE_PX = 2;
+
+/** Ancho exacto (fraccionario) de una tanda: de la primera portada de la copia 1 a la primera de la copia 2. */
+function measureSetWidth(el: HTMLElement, count: number): number {
+  const first = el.children[0] as HTMLElement | undefined;
+  const second = el.children[count] as HTMLElement | undefined;
+  if (!first || !second) return 0;
+  return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+}
+
+/** Coloca la fila sin animación y sin que el snap la vuelva a mover en ese mismo instante. */
+function jumpTo(el: HTMLElement, left: number) {
+  el.style.scrollSnapType = "none";
+  el.scrollLeft = left;
+  requestAnimationFrame(() => { el.style.scrollSnapType = ""; });
+}
+
+/** Lleva la fila a la posición equivalente de la copia del medio. */
+function wrapToMiddle(el: HTMLElement, setWidth: number) {
+  if (!setWidth) return;
+  const left = el.scrollLeft;
+  if (left >= setWidth * 2 - WRAP_TOLERANCE_PX) jumpTo(el, left - setWidth);
+  else if (left < setWidth - WRAP_TOLERANCE_PX) jumpTo(el, left + setWidth);
+}
 
 /** Una portada de la fila: en el móvil, tocarla pide acceso; en el ordenador, al pasar el cursor (con la misma
  *  espera y animación que en Inicio) se despliega la vista previa con la sinopsis y las dos formas de entrar. */
@@ -80,14 +108,23 @@ export function LandingPreviewRow({ name, title, subtitle, items, onRequestLogin
   useLayoutEffect(() => {
     const el = scrollRef.current;
     if (!el || !isLoop) return;
-    // Ancho real de una tanda: de la primera portada de la copia 1 a la primera de la copia 2 (incluye los huecos).
-    // scrollWidth/3 no sirve: cuenta también los márgenes laterales y dejaba la primera portada pegada al borde.
-    const first = el.children[0] as HTMLElement | undefined;
-    const second = el.children[items.length] as HTMLElement | undefined;
-    if (!first || !second) return;
-    const setWidth = second.offsetLeft - first.offsetLeft;
-    setWidthRef.current = setWidth;
-    el.scrollLeft = setWidth;
+    // Ancho real de una tanda (incluye los huecos). scrollWidth/3 no sirve: cuenta también los márgenes laterales y
+    // dejaba la primera portada pegada al borde. Se vuelve a medir si cambia el ancho (las portadas miden 34vw).
+    const place = () => {
+      const setWidth = measureSetWidth(el, items.length);
+      if (!setWidth) return;
+      setWidthRef.current = setWidth;
+      jumpTo(el, setWidth);
+    };
+    place();
+    let lastWidth = el.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === lastWidth) return;
+      lastWidth = el.clientWidth;
+      place();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [isLoop, items.length]);
 
   useEffect(() => {
@@ -95,12 +132,7 @@ export function LandingPreviewRow({ name, title, subtitle, items, onRequestLogin
     if (!el || !isLoop) return;
     function handleScroll() {
       if (settleTimer.current) clearTimeout(settleTimer.current);
-      settleTimer.current = setTimeout(() => {
-        const setWidth = setWidthRef.current;
-        if (!setWidth || !el) return;
-        if (el.scrollLeft >= setWidth * 2) el.scrollLeft -= setWidth;
-        else if (el.scrollLeft < setWidth) el.scrollLeft += setWidth;
-      }, SETTLE_MS);
+      settleTimer.current = setTimeout(() => { if (el) wrapToMiddle(el, setWidthRef.current); }, SETTLE_MS);
     }
     el.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
@@ -116,10 +148,7 @@ export function LandingPreviewRow({ name, title, subtitle, items, onRequestLogin
   // se acumula fuera de la copia del medio esperando a que el scroll "se asiente".
   function normalizePosition() {
     const el = scrollRef.current;
-    const setWidth = setWidthRef.current;
-    if (!el || !setWidth) return;
-    if (el.scrollLeft >= setWidth * 2) el.scrollLeft -= setWidth;
-    else if (el.scrollLeft < setWidth) el.scrollLeft += setWidth;
+    if (el) wrapToMiddle(el, setWidthRef.current);
   }
 
   function scrollPrev() {
@@ -139,16 +168,12 @@ export function LandingPreviewRow({ name, title, subtitle, items, onRequestLogin
           <h2 className="text-[clamp(1.35rem,2.6vw,1.95rem)] font-extrabold leading-tight tracking-[-.02em] text-white">{title}</h2>
           {subtitle && <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-[#B9C0BC] sm:text-[15px]">{subtitle}</p>}
         </div>
-        <div className="flex shrink-0 gap-2.5">
+        <div className="flex shrink-0 gap-1">
           <button type="button" onClick={scrollPrev} aria-label={`${name}: anterior`} className={ARROW_CLASS}>
-            <span className="transition-transform duration-200 group-hover/arrow:-translate-x-0.5 motion-reduce:transition-none">
-              <ArrowLeft size={18} aria-hidden="true" />
-            </span>
+            <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <button type="button" onClick={scrollNext} aria-label={`${name}: siguiente`} className={ARROW_CLASS}>
-            <span className="transition-transform duration-200 group-hover/arrow:translate-x-0.5 motion-reduce:transition-none">
-              <ArrowRight size={18} aria-hidden="true" />
-            </span>
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
       </div>

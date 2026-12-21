@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
 import { ArrowRight } from "@/components/ui/icons";
 
 import { TextRotate } from "@/components/ui/text-rotate";
-import { EdgeBlurMarqueeHero } from "@/components/ui/edge-blur-marquee-hero";
+import CylinderTunnelGallery from "@/components/ui/cylinder-tunnel-gallery";
 import { LoginCard } from "@/components/ui/login-card";
 import { RegisterCard } from "@/components/ui/register-card";
 import { CreatorRegisterCard } from "@/components/ui/creator-register-card";
@@ -46,7 +46,10 @@ function EnterLabel({ loading }: { readonly loading: boolean }) {
   );
 }
 
-const bandCtaClass = "inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[4px] bg-white px-6 text-[15px] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
+/** El «Ver gratis» del banner de largometrajes: más grande que el de las franjas, a juego con su titular. */
+const bannerCtaClass = "inline-flex h-14 w-fit min-w-[12rem] items-center justify-center gap-3 rounded-[4px] bg-white px-9 text-[17px] font-bold leading-none text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:text-[18px]";
+
+const bandCtaClass ="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[4px] bg-white px-6 text-[15px] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
 
 interface LandingHeroProps {
   readonly peliculas: readonly MovieMedia[];
@@ -99,19 +102,30 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
     }
   }
 
+  // Portadas del túnel del giro (cortos y películas). Memorizadas: una lista nueva reconstruiría toda la escena.
+  const tunnelImages = useMemo(
+    () => [...cortos, ...peliculas].flatMap(item => item.imageUrl ? [{ src: item.imageUrl, alt: item.title }] : []),
+    [cortos, peliculas],
+  );
+
   // Cada franja con mensaje usa de fondo una imagen real del catálogo que ya se está enseñando en las filas.
   const filmBandImage = peliculas[0]?.imageUrl ?? cortos[0]?.imageUrl;
+  // El banner de largometrajes va turnando las portadas de las tres primeras películas.
+  const filmBannerImages = useMemo(
+    () => peliculas.slice(0, 3).flatMap(item => item.imageUrl ? [item.imageUrl] : []),
+    [peliculas],
+  );
   const creatorsBandImage = cortos[0]?.imageUrl ?? peliculas[1]?.imageUrl ?? peliculas[0]?.imageUrl;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="text-white">
-        <SiteAurora />
-        <section className="relative isolate flex min-h-[100svh] w-full flex-col">
-          <EdgeBlurMarqueeHero
-            images={cortos.flatMap(item => item.imageUrl ? [{src: item.imageUrl, alt: item.title}] : [])}
-            paused={view !== "hero"}
-          >
+        <SiteAurora withoutViolet />
+        {/* El giro: el texto vive en la boca del túnel de portadas. Al bajar, la cámara viaja por el túnel, gira hacia la
+            pared y aterriza en la fila de cortos. Es una animación propia que dispara el primer scroll hacia abajo (no hace
+            falta seguir bajando); volver arriba del todo la rebobina. Con una pantalla de acceso abierta no hay viaje. */}
+        <section className="relative isolate w-full">
+          <CylinderTunnelGallery images={tunnelImages} mode="trigger" paused={view !== "hero"} overlayScroll={view !== "hero"}>
             <header className="relative flex min-h-[68px] items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8 lg:px-16">
               {/* El logo es también el camino de vuelta a la bienvenida cuando se está en una pantalla de acceso. */}
               <button type="button" onClick={() => changeView("hero")} disabled={view === "hero"} aria-label={view === "hero" ? "GMA Filmo" : "Volver a la bienvenida"}
@@ -172,24 +186,27 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </EdgeBlurMarqueeHero>
+          </CylinderTunnelGallery>
         </section>
 
         {/* Avance real del catálogo, franjas con mensaje y preguntas frecuentes: todo sigue aquí debajo pase lo que
             pase arriba (también con el panel de acceso abierto), como en las plataformas de streaming de referencia. */}
+        {/* Lo primero tras el túnel: el banner de largometrajes de borde a borde, y debajo la fila de cortos. */}
+        <LandingMessageBand
+          variant="banner"
+          title="Largometrajes independientes, sin publicidad"
+          description="Películas completas de cine independiente, de principio a fin, sin anuncios de por medio."
+          imageUrl={filmBandImage}
+          imageUrls={filmBannerImages}
+          cta={<button type="button" onClick={() => void enterGuest()} disabled={guestLoading} className={bannerCtaClass}>{guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Ver gratis"}</button>}
+        />
+
         <LandingPreviewRow
           name="Cortos"
           title="Descubre nuestros cortos"
           subtitle="Animación, ficción y experimentación de creadores reales."
           items={cortos}
           onRequestLogin={openLogin}
-        />
-
-        <LandingMessageBand
-          title="Largometrajes independientes, sin publicidad"
-          description="Películas completas de cine independiente, de principio a fin, sin anuncios de por medio."
-          imageUrl={filmBandImage}
-          cta={<button type="button" onClick={() => void enterGuest()} disabled={guestLoading} className={bandCtaClass}>{guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Ver gratis"}</button>}
         />
 
         <LandingPreviewRow
