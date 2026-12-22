@@ -8,7 +8,7 @@ import { NotificationsSubmenu } from "@/components/layout/navbar-parts/notificat
 import type { AppNotification } from "@/hooks/use-notifications";
 
 const ITEM_BASE =
-  "flex h-12 w-full cursor-pointer items-center gap-4 rounded-[6px] px-3 text-[16px] font-medium outline-none transition-colors data-[disabled]:opacity-50 data-[highlighted]:bg-white/10";
+  "flex h-12 w-full cursor-pointer items-center gap-4 rounded-[0.375rem] px-3 text-[1rem] font-medium outline-none transition-colors data-[disabled]:opacity-50 data-[highlighted]:bg-white/10";
 const ITEM_CLASS = `${ITEM_BASE} text-white`;
 const SIGN_OUT_CLASS = `${ITEM_BASE} text-[#BBBBBB] data-[highlighted]:text-[#FF6B6B]`;
 const ICON_PROPS = { width: 20, height: 20, strokeWidth: 1.8, "aria-hidden": true } as const;
@@ -52,7 +52,7 @@ export function AccountMenuContent({
         align="end"
         sideOffset={8}
         collisionPadding={12}
-        className="z-[200] w-[304px] max-w-[calc(100vw-24px)] rounded-[8px] bg-gma-border p-2 shadow-[0_18px_48px_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10"
+        className="z-[200] w-[19rem] max-w-[calc(100vw-1.5rem)] rounded-[0.5rem] bg-gma-border p-2 shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10"
       >
         {isGuest ? (
           <div className="px-3 pb-2 pt-3">
@@ -61,18 +61,18 @@ export function AccountMenuContent({
                 <User {...ICON_PROPS} />
               </div>
               <div className="min-w-0">
-                <div className="text-[16px] font-extrabold leading-tight text-white">Explorando como invitado</div>
-                <div className="text-[13px] text-[#BBBBBB]">Acceso limitado</div>
+                <div className="text-[1rem] font-extrabold leading-tight text-white">Explorando como invitado</div>
+                <div className="text-[0.8125rem] text-[#BBBBBB]">Acceso limitado</div>
               </div>
             </div>
-            <p className="mb-4 text-[13px] leading-[1.5] text-[#BBBBBB]">
+            <p className="mb-4 text-[0.8125rem] leading-[1.5] text-[#BBBBBB]">
               Crea una cuenta gratis para guardar favoritos, llevar tu historial y valorar cortos.
             </p>
             <div className="grid grid-cols-2 gap-2">
               <DropdownMenu.Item asChild>
                 <Link
                   href="/?register=1"
-                  className={`flex h-10 items-center justify-center rounded-[4px] bg-[#22B16B] text-[13px] font-extrabold uppercase text-[#031A0E] outline-none transition-colors hover:bg-[#2AC57A] ${PILL_FOCUS}`}
+                  className={`flex h-10 items-center justify-center rounded-[0.25rem] bg-[#22B16B] text-[0.8125rem] font-extrabold uppercase text-[#031A0E] outline-none transition-colors hover:bg-[#2AC57A] ${PILL_FOCUS}`}
                 >
                   Registrarse
                 </Link>
@@ -80,7 +80,7 @@ export function AccountMenuContent({
               <DropdownMenu.Item asChild>
                 <Link
                   href="/?login=1"
-                  className={`flex h-10 items-center justify-center rounded-[4px] border border-white/25 text-[13px] font-extrabold uppercase text-white outline-none transition-colors hover:bg-white/10 ${PILL_FOCUS}`}
+                  className={`flex h-10 items-center justify-center rounded-[0.25rem] border border-white/25 text-[0.8125rem] font-extrabold uppercase text-white outline-none transition-colors hover:bg-white/10 ${PILL_FOCUS}`}
                 >
                   Iniciar sesión
                 </Link>
@@ -91,13 +91,13 @@ export function AccountMenuContent({
           <DropdownMenu.Item asChild>
             <Link
               href="/perfiles"
-              className="flex items-center gap-4 rounded-[6px] p-3 outline-none transition-colors data-[highlighted]:bg-white/10"
+              className="flex items-center gap-4 rounded-[0.375rem] p-3 outline-none transition-colors data-[highlighted]:bg-white/10"
             >
               <UserAvatar name={displayName} color={avatarColor} imageUrl={avatarImageUrl} iconId={avatarIconId} />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[16px] font-extrabold leading-tight text-white">{displayName}</div>
-                {email && <div className="truncate text-[13px] text-[#BBBBBB]">{email}</div>}
-                <div className="mt-0.5 text-[12px] font-bold text-[#22B16B]">Cambiar de perfil</div>
+                <div className="truncate text-[1rem] font-extrabold leading-tight text-white">{displayName}</div>
+                {email && <div className="truncate text-[0.8125rem] text-[#BBBBBB]">{email}</div>}
+                <div className="mt-0.5 text-[0.75rem] font-bold text-[#22B16B]">Cambiar de perfil</div>
               </div>
               <NavArrowRight {...ICON_PROPS} className="shrink-0 text-[#BBBBBB]" />
             </Link>

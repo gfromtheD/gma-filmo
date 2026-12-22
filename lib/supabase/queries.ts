@@ -397,7 +397,7 @@ const ESTRENOS_COLECCION: Coleccion = {
   id: -1,
   slug: "estrenos",
   name: "Estrenos",
-  description: "Los últimos títulos añadidos a GMA Filmo",
+  description: "Los últimos títulos añadidos a Manzoo",
   r2_cover_url: null,
 };
 

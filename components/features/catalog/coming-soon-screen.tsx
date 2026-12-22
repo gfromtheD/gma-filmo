@@ -26,11 +26,11 @@ export function ComingSoonScreen({
       />
 
       <div className="relative z-10 flex min-w-0 flex-col items-center gap-4 px-4 py-12 text-center sm:gap-6 sm:px-8 sm:py-16">
-        <span className="text-lg font-semibold uppercase tracking-[0.12em] text-[#22B16B] sm:text-[26px]">
+        <span className="text-lg font-semibold uppercase tracking-[0.12em] text-[#22B16B] sm:text-[1.625rem]">
           Próximamente
         </span>
         <h1 className="max-w-full break-words text-[clamp(2rem,7vw,4rem)] font-extrabold leading-tight text-white">{title}</h1>
-        <p className="max-w-[640px] break-words text-lg leading-relaxed text-[#C4C4C4] sm:text-2xl lg:text-[30px]">
+        <p className="max-w-[40rem] break-words text-lg leading-relaxed text-[#C4C4C4] sm:text-2xl lg:text-[1.875rem]">
           {description}
         </p>
       </div>

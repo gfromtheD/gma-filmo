@@ -16,6 +16,9 @@ async function openCatalog(page: Page) {
 const firstCard = (page: Page) => page.locator("div.grid:has(> [class*='group/card']:nth-child(10)) > [class*='group/card']").first();
 const overlayOf = (card: ReturnType<typeof firstCard>) => card.locator("[data-card-overlay]");
 const titleOf = (card: ReturnType<typeof firstCard>) => card.locator("[data-poster-title]");
+/** Desenfoque del título: 3 px a escala 1, crece con la escala de la interfaz (raíz / 16). */
+const blurPx = (filter: string) => Number(/blur\(([\d.]+)px\)/.exec(filter)?.[1] ?? NaN);
+const unitOf = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16);
 const css = (locator: ReturnType<typeof overlayOf>, property: string) => locator.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
 
 test.describe("con movimiento normal", () => {
@@ -51,7 +54,8 @@ test.describe("con movimiento normal", () => {
     expect(await css(title, "filter")).toBe("none");
     expect(await css(title, "transition-property")).toContain("filter");
     await card.hover();
-    await expect.poll(() => css(title, "filter"), { timeout: 2000 }).toBe("blur(3px)");
+    const unit = await unitOf(page);
+    await expect.poll(async () => blurPx(await css(title, "filter")), { timeout: 2000 }).toBeCloseTo(3 * unit, 2);
     await page.mouse.move(2, 2);
     await expect.poll(() => css(title, "filter"), { timeout: 2000 }).toBe("none");
   });
@@ -76,7 +80,8 @@ test.describe("con movimiento reducido", () => {
     await expect.poll(async () => Number(await css(overlayOf(card), "opacity")), { timeout: 1000 }).toBe(1);
     expect(await css(overlayOf(card), "transition-property")).toBe("none"); // sin transición: el cambio es inmediato
     expect(await css(titleOf(card), "transition-property")).toBe("none");
-    await expect.poll(() => css(titleOf(card), "filter")).toBe("blur(3px)"); // pero el desenfoque sí se aplica
+    const unit = await unitOf(page);
+    await expect.poll(async () => blurPx(await css(titleOf(card), "filter"))).toBeCloseTo(3 * unit, 2); // pero el desenfoque sí se aplica
   });
 });
 
@@ -119,7 +124,7 @@ test.describe("nota media de la gente", () => {
     const s = (await score.boundingBox())!;
     const c = (await card.boundingBox())!;
     expect(s.x).toBeLessThan(c.x + c.width / 2); // a la izquierda: a la derecha va el botón de guardar
-    expect(s.y + s.height).toBeGreaterThan(c.y + c.height - 28); // abajo
+    expect(s.y + s.height).toBeGreaterThan(c.y + c.height - 28 * (await unitOf(page))); // abajo (28 px, con la escala)
   });
 
   test("la nota de la capa es la misma que la de la ficha (media de las valoraciones)", async ({ page }) => {

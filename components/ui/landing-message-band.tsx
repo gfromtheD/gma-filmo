@@ -36,7 +36,7 @@ function useTunnelArrivals(): number {
 
 /** Un bloque que sube desde debajo de su línea base cuando `shown` pasa a true (y vuelve a bajar, sin esperas, al salir).
  *  Quien decide es el banner entero: el propio bloque, recortado por su caja, nunca cuenta como visible. */
-function RiseIn({ index, shown, className = "", children }: { readonly index: number; readonly shown: boolean; readonly className?: string; readonly children: ReactNode }) {
+export function RiseIn({ index, shown, className = "", children }: { readonly index: number; readonly shown: boolean; readonly className?: string; readonly children: ReactNode }) {
   return (
     <div className={`overflow-hidden pb-[0.12em] ${className}`}>
       <motion.div
@@ -74,7 +74,7 @@ export function LandingMessageBand({ title, description, imageUrl, imageUrls, ct
   }
   return (
     <section className="px-6 py-10 sm:px-10 sm:py-14 lg:px-16">
-      <div className="relative isolate mx-auto min-h-[420px] max-w-6xl overflow-hidden rounded-3xl sm:min-h-[460px]">
+      <div className="relative isolate mx-auto min-h-[26.25rem] max-w-6xl overflow-hidden rounded-3xl sm:min-h-[28.75rem]">
         {imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={imageUrl} alt="" aria-hidden="true" loading="lazy" decoding="async"
@@ -85,7 +85,7 @@ export function LandingMessageBand({ title, description, imageUrl, imageUrls, ct
           <h2 className="max-w-xl text-[clamp(1.75rem,4vw,3rem)] font-extrabold leading-[1.08] tracking-[-.03em] text-white">
             {title}
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#DEE3E0] sm:text-base">{description}</p>
+          <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-[#DEE3E0] sm:text-base">{description}</p>
           <div className="mt-7">{cta}</div>
         </div>
       </div>
@@ -162,12 +162,12 @@ function BannerBand({ title, description, images, cta }: Pick<LandingMessageBand
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(6,7,7,0.92)_0%,rgba(6,7,7,0.86)_24%,rgba(6,7,7,0.6)_42%,rgba(6,7,7,0.18)_60%,rgba(6,7,7,0)_76%),radial-gradient(ellipse_48%_62%_at_20%_52%,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_100%),linear-gradient(180deg,rgba(7,7,9,0.6)_0%,rgba(7,7,9,0)_9%,rgba(7,7,9,0)_82%,#070709_100%)] max-sm:bg-[linear-gradient(90deg,rgba(6,7,7,0.82)_0%,rgba(6,7,7,0.6)_100%),linear-gradient(180deg,rgba(7,7,9,0.6)_0%,rgba(7,7,9,0)_9%,rgba(7,7,9,0)_82%,#070709_100%)]" />
       <div className="relative w-full px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
         <RiseIn index={0} shown={shown}>
-          <h2 className="max-w-3xl text-[clamp(2.5rem,6.2vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-.045em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
+          <h2 className="max-w-3xl text-[clamp(2.5rem,6.2vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-.045em] text-white [text-shadow:0_2px_1.5rem_rgba(0,0,0,0.45)]">
             {title}
           </h2>
         </RiseIn>
         <RiseIn index={1} shown={shown}>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E6EAE8] [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg">{description}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E6EAE8] [text-shadow:0_1px_0.75rem_rgba(0,0,0,0.5)] sm:text-lg">{description}</p>
         </RiseIn>
         {/* Margen extra para que el recorte no corte el anillo de foco del botón. */}
         <RiseIn index={2} shown={shown} className="-mx-2 px-2 pb-2">

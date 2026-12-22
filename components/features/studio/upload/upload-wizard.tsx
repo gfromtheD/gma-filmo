@@ -140,7 +140,7 @@ export function UploadWizard({ onGoToTitles, isActive = true }: UploadWizardProp
     setConfirmReset(false);
   }
 
-  if (!isReady) return <p role="status" className="py-10 text-[15px] text-[#A8A8A8]">Cargando tu borrador…</p>;
+  if (!isReady) return <p role="status" className="py-10 text-[0.9375rem] text-[#A8A8A8]">Cargando tu borrador…</p>;
 
   if (sent) {
     return (
@@ -179,10 +179,10 @@ export function UploadWizard({ onGoToTitles, isActive = true }: UploadWizardProp
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[15.625rem_minmax(0,1fr)] lg:items-start">
       <aside className="min-w-0 lg:sticky lg:top-24">
         <nav aria-label="Pasos de la subida">
-          <p className="mb-3 text-[13px] font-semibold text-[#A8A8A8]" aria-live="polite">
+          <p className="mb-3 text-[0.8125rem] font-semibold text-[#A8A8A8]" aria-live="polite">
             {completeCount} de {UPLOAD_STEPS.length} pasos completos
           </p>
           <ol className="relative flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
@@ -194,16 +194,16 @@ export function UploadWizard({ onGoToTitles, isActive = true }: UploadWizardProp
                 <li key={s.id} className="shrink-0 lg:shrink">
                   <button
                     type="button" onClick={() => goTo(i)} aria-current={active ? "step" : undefined}
-                    className={`flex min-h-11 w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left text-[14px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
+                    className={`flex min-h-11 w-full items-center gap-3 rounded-[0.5rem] px-3 py-2 text-left text-[0.875rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                       active ? "bg-white/10 text-white" : "text-[#C4C4C4] hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-[12px] font-semibold uppercase tracking-wide text-[#A8A8A8]">Paso {i + 1}</span>
+                      <span className="text-[0.75rem] font-semibold uppercase tracking-wide text-[#A8A8A8]">Paso {i + 1}</span>
                       <span className="whitespace-nowrap lg:whitespace-normal">{s.label}</span>
                     </span>
                     <span className="sr-only">{mark === "complete" ? " (completo)" : mark === "warning" ? " (incompleto)" : ""}</span>
-                    <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[13px] font-extrabold ${STATUS_CLASS[mark]}`}>
+                    <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[0.8125rem] font-extrabold ${STATUS_CLASS[mark]}`}>
                       {mark === "complete" ? "✓" : mark === "warning" ? "!" : "·"}
                     </span>
                   </button>
@@ -212,7 +212,7 @@ export function UploadWizard({ onGoToTitles, isActive = true }: UploadWizardProp
             })}
           </ol>
         </nav>
-        <div className="mt-4 hidden text-[12.5px] text-[#7C7C7C] lg:block">
+        <div className="mt-4 hidden text-[0.7812rem] text-[#7C7C7C] lg:block">
           <p aria-live="polite">{savedAt ? "Borrador guardado." : "El borrador se guarda solo."}</p>
           {confirmReset ? (
             <p className="mt-2">¿Borrar todo y empezar de cero?{" "}
@@ -227,7 +227,7 @@ export function UploadWizard({ onGoToTitles, isActive = true }: UploadWizardProp
 
       <div ref={panel} tabIndex={-1} className="min-w-0 outline-none">
         {showErrors && review.status === "incomplete" && (
-          <p role="alert" className="mb-5 rounded-[8px] border border-[#E8B84B]/30 bg-[#E8B84B]/10 p-3 text-[13.5px] leading-5 text-[#F0D58A]">
+          <p role="alert" className="mb-5 rounded-[0.5rem] border border-[#E8B84B]/30 bg-[#E8B84B]/10 p-3 text-[0.8438rem] leading-5 text-[#F0D58A]">
             Para completar este paso te falta: {review.missing.join(", ")}.
           </p>
         )}

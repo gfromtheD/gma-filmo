@@ -155,7 +155,7 @@ function BucketScene({ stage, percent, className }: { readonly stage: Stage; rea
   const gradientId = useId().replace(/:/g, "");
 
   return (
-    <div className={`relative isolate w-full max-w-[420px] ${className}`} style={{ aspectRatio: "655 / 352" }} role="status" aria-label={`${stage.title}. ${stage.description}`}>
+    <div className={`relative isolate w-full max-w-[26.25rem] ${className}`} style={{ aspectRatio: "655 / 352" }} role="status" aria-label={`${stage.title}. ${stage.description}`}>
       {/* Parte de atrás: asas, borde posterior y laterales */}
       <svg aria-hidden="true" viewBox="0 0 655 352" fill="none" className="absolute inset-0 z-0 size-full">
         <defs>
@@ -181,17 +181,17 @@ function BucketScene({ stage, percent, className }: { readonly stage: Stage; rea
               animate={{ y: 0, opacity: 1, scale: isNarrow ? 0.95 : 1.15 }}
               exit={reduceMotion ? undefined : { y: isNarrow ? 90 : 120, scale: 0.8, transition: { duration: 0.8 } }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="absolute flex w-[276px] max-w-[92%] origin-bottom items-center gap-2 rounded-full border border-white/12 bg-gma-surface p-2 shadow-[0_6px_20px_rgba(0,0,0,0.45)]"
+              className="absolute flex w-[17.25rem] max-w-[92%] origin-bottom items-center gap-2 rounded-full border border-white/12 bg-gma-surface p-2 shadow-[0_0.375rem_1.25rem_rgba(0,0,0,0.45)]"
             >
               <ProgressRing value={percent} label={stage.title} size={48} className="-m-1">
                 <span className="flex size-10 items-center justify-center rounded-full bg-[#22B16B]/15 text-[#2AC57A]">{stage.icon}</span>
               </ProgressRing>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="whitespace-nowrap text-[13px] font-bold leading-none text-white">{stage.title}</span>
-                  {percent !== null && <span className="whitespace-nowrap text-[12px] font-bold leading-none tabular-nums text-[#2AC57A]">{percent} %</span>}
+                  <span className="whitespace-nowrap text-[0.8125rem] font-bold leading-none text-white">{stage.title}</span>
+                  {percent !== null && <span className="whitespace-nowrap text-[0.75rem] font-bold leading-none tabular-nums text-[#2AC57A]">{percent} %</span>}
                 </span>
-                <span className="text-[11.5px] leading-snug text-[#A8A8A8]">{stage.description}</span>
+                <span className="text-[0.7188rem] leading-snug text-[#A8A8A8]">{stage.description}</span>
               </span>
             </motion.div>
           </AnimatePresence>

@@ -51,7 +51,7 @@ function PreviewTile({ item, onRequestLogin, onSaveRequest }: { readonly item: M
   return (
     <div
       ref={preview.anchorRef}
-      className="relative w-[clamp(260px,34vw,420px)] shrink-0 snap-start"
+      className="relative w-[clamp(16.25rem,34vw,26.25rem)] shrink-0 snap-start"
       onPointerEnter={preview.onPointerEnter}
       onPointerLeave={preview.onPointerLeave}
     >
@@ -59,7 +59,7 @@ function PreviewTile({ item, onRequestLogin, onSaveRequest }: { readonly item: M
         type="button"
         onClick={onRequestLogin}
         aria-label={`${item.title}: inicia sesión para ver`}
-        className="block w-full rounded-[6px] text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#22B16B]"
+        className="block w-full rounded-[0.375rem] text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#22B16B]"
       >
         <PosterArt style={item.style} title={item.title} kind={item.kind} ratio="landscape" imageUrl={item.imageUrl} />
       </button>
@@ -166,7 +166,7 @@ export function LandingPreviewRow({ name, title, subtitle, items, onRequestLogin
       <div className="relative z-10 flex items-end justify-between gap-6 px-6 sm:px-10 lg:px-16">
         <div className="min-w-0">
           <h2 className="text-[clamp(1.35rem,2.6vw,1.95rem)] font-extrabold leading-tight tracking-[-.02em] text-white">{title}</h2>
-          {subtitle && <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-[#B9C0BC] sm:text-[15px]">{subtitle}</p>}
+          {subtitle && <p className="mt-1.5 max-w-xl text-[0.875rem] leading-relaxed text-[#B9C0BC] sm:text-[0.9375rem]">{subtitle}</p>}
         </div>
         <div className="flex shrink-0 gap-1">
           <button type="button" onClick={scrollPrev} aria-label={`${name}: anterior`} className={ARROW_CLASS}>

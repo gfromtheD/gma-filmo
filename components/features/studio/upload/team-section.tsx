@@ -6,7 +6,7 @@ import { AddRowButton, ColumnHeads, RemoveRowButton } from "./sheet-row";
 import { errorIf, type StepProps } from "./step-props";
 import { DIRECTOR_ROLE } from "@/lib/studio/catalogs";
 
-const ROW = "sm:grid-cols-[200px_minmax(0,1fr)_44px]";
+const ROW = "sm:grid-cols-[12.5rem_minmax(0,1fr)_2.75rem]";
 
 /**
  * Créditos: papel y nombre de quienes salen en la ficha, en filas como los créditos de una película (papel a la
@@ -32,8 +32,8 @@ export function TeamSection({ draft, update, showErrors }: StepProps) {
           </li>
         ))}
       </ul>
-      {team.length === 0 && <p className="text-[14px] text-[#A8A8A8]">Todavía no hay nadie. La primera persona entra como dirección.</p>}
-      {showErrors && needsDirector && <p role="alert" className="mt-3 text-[13px] text-[#ff7b7b]">Añade al menos a una persona con el papel de director/a.</p>}
+      {team.length === 0 && <p className="text-[0.875rem] text-[#A8A8A8]">Todavía no hay nadie. La primera persona entra como dirección.</p>}
+      {showErrors && needsDirector && <p role="alert" className="mt-3 text-[0.8125rem] text-[#ff7b7b]">Añade al menos a una persona con el papel de director/a.</p>}
       <AddRowButton onClick={() => update({ team: [...team, { name: "", role: team.length === 0 ? DIRECTOR_ROLE : "" }] })}>
         Añadir persona
       </AddRowButton>

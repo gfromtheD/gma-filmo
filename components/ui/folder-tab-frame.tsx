@@ -17,7 +17,7 @@ export function FolderTabFrame({ color, children, className = "" }: { readonly c
       <motion.svg aria-hidden="true" viewBox="0 0 206 36" preserveAspectRatio="none"
         initial={reduceMotion ? false : { y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 320, damping: 26, delay: 0.05 }}
-        className="pointer-events-none absolute left-0 top-0 h-11 w-[clamp(170px,36%,250px)]">
+        className="pointer-events-none absolute left-0 top-0 h-11 w-[clamp(10.625rem,36%,15.625rem)]">
         <defs>
           <linearGradient id="folder-tab-fill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" style={{ stopColor: `color-mix(in srgb, ${color} 72%, white)` }} />

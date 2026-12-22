@@ -31,8 +31,8 @@ interface ExtrasPlayerDialogProps {
 const ARROW_COMMON =
   "group items-center justify-center rounded-xl transition-colors duration-150 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#22B16B]";
 
-const SIDE_ARROW = `${ARROW_COMMON} ${styles.sideArrow} absolute top-1/2 z-10 flex h-[min(220px,100%)] w-12 -translate-y-1/2 text-white/35`;
-const ROW_ARROW = `${ARROW_COMMON} flex h-11 w-14 shrink-0 rounded-[4px] text-white/85 hover:bg-white/10 disabled:pointer-events-none disabled:opacity-25 ${styles.chipItem}`;
+const SIDE_ARROW = `${ARROW_COMMON} ${styles.sideArrow} absolute top-1/2 z-10 flex h-[min(13.75rem,100%)] w-12 -translate-y-1/2 text-white/35`;
+const ROW_ARROW = `${ARROW_COMMON} flex h-11 w-14 shrink-0 rounded-[0.25rem] text-white/85 hover:bg-white/10 disabled:pointer-events-none disabled:opacity-25 ${styles.chipItem}`;
 
 function TallChevron({ direction, size, strokeWidth = 4.5 }: { readonly direction: "left" | "right"; readonly size: string; readonly strokeWidth?: number }) {
   return (
@@ -40,7 +40,7 @@ function TallChevron({ direction, size, strokeWidth = 4.5 }: { readonly directio
       viewBox="0 0 32 96"
       fill="none"
       aria-hidden="true"
-      className={`w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out group-active:scale-90 motion-reduce:transition-none ${size}`}
+      className={`w-auto drop-shadow-[0_2px_0.5rem_rgba(0,0,0,0.5)] transition-transform duration-200 ease-out group-active:scale-90 motion-reduce:transition-none ${size}`}
     >
       <path
         d={direction === "left" ? "M26 5 L6 48 L26 91" : "M6 5 L26 48 L6 91"}
@@ -53,7 +53,7 @@ function TallChevron({ direction, size, strokeWidth = 4.5 }: { readonly directio
   );
 }
 
-const SIDE_CHEVRON = "h-[55%] max-h-[120px] shrink-0 group-hover:scale-110";
+const SIDE_CHEVRON = "h-[55%] max-h-[7.5rem] shrink-0 group-hover:scale-110";
 const ROW_CHEVRON = "h-7";
 
 interface NavArrowProps {
@@ -64,7 +64,7 @@ interface NavArrowProps {
 
 function SideArrow({ direction, label, onClick }: NavArrowProps) {
   // Centrada en el hueco lateral (--g); con --g = 64 px queda a 8 px del vídeo y a 8 px del borde de la ventana.
-  const edge = direction === "left" ? "left-[calc((var(--g)_+_48px)_/_-2)]" : "right-[calc((var(--g)_+_48px)_/_-2)]";
+  const edge = direction === "left" ? "left-[calc((var(--g)_+_3rem)_/_-2)]" : "right-[calc((var(--g)_+_3rem)_/_-2)]";
   return (
     <button type="button" data-extra-nav aria-label={label} onClick={onClick} className={`${SIDE_ARROW} ${edge}`}>
       <TallChevron direction={direction} size={SIDE_CHEVRON} />
@@ -161,12 +161,12 @@ export function ExtrasPlayerDialog({ extras, index, onIndexChange, returnFocusRe
             event.preventDefault();
             returnFocusRef.current.focus();
           }}
-          className={`${styles.content} fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 max-h-[calc(100dvh-16px)] overflow-y-auto overscroll-contain px-[var(--g)] outline-none [scrollbar-width:thin] [--reserve:210px] [@media(max-height:500px)_and_(min-width:760px)]:[--reserve:104px] [@media(max-height:500px)_and_(max-width:759px)]:[--reserve:172px] [--g:clamp(0px,calc(40vw_-_240px),104px)] w-[min(calc(100vw-32px),calc(1040px+2*var(--g)),calc((100dvh-var(--reserve))*1.7778+2*var(--g)))]`}
+          className={`${styles.content} fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain px-[var(--g)] outline-none [scrollbar-width:thin] [--reserve:13.125rem] [@media(max-height:31.25rem)_and_(min-width:47.5rem)]:[--reserve:6.5rem] [@media(max-height:31.25rem)_and_(max-width:47.4375rem)]:[--reserve:10.75rem] [--g:clamp(0px,calc(40vw_-_15rem),6.5rem)] w-[min(calc(100vw-2rem),calc(65rem+2*var(--g)),calc((100dvh-var(--reserve))*1.7778+2*var(--g)))]`}
         >
           <p className="sr-only" aria-live="polite">{extra?.title}{counter ? `, ${counter}` : ""}</p>
           <div className="mb-3 flex items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#22B16B]">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#22B16B]">
                 {extra?.kindLabel}
                 {index !== null && extras.length > 1 && (
                   <span className="ml-2 font-medium normal-case tracking-normal text-white/50">
@@ -174,7 +174,7 @@ export function ExtrasPlayerDialog({ extras, index, onIndexChange, returnFocusRe
                   </span>
                 )}
               </p>
-              <Dialog.Title className="truncate text-[18px] font-semibold text-white">{extra?.title}</Dialog.Title>
+              <Dialog.Title className="truncate text-[1.125rem] font-semibold text-white">{extra?.title}</Dialog.Title>
             </div>
             <Dialog.Close
               aria-label="Cerrar extra"
@@ -218,7 +218,7 @@ export function ExtrasPlayerDialog({ extras, index, onIndexChange, returnFocusRe
               <div className={`${styles.chip} flex shrink-0 items-center justify-between overflow-hidden rounded-full border border-white/12 bg-white/[0.07] px-1 backdrop-blur-md`}>
                 <RowArrow direction="left" label="Extra anterior" onClick={goPrev} disabled={!hasPrev} />
                 {index !== null && extras.length > 1 && (
-                  <span className={`${styles.chipItem} text-[13px] tabular-nums text-white/70`} aria-hidden="true">
+                  <span className={`${styles.chipItem} text-[0.8125rem] tabular-nums text-white/70`} aria-hidden="true">
                     {index + 1} / {extras.length}
                   </span>
                 )}
@@ -235,7 +235,7 @@ export function ExtrasPlayerDialog({ extras, index, onIndexChange, returnFocusRe
                 aria-expanded={infoOpen}
                 aria-controls="extra-info"
                 onClick={() => setInfoOpen((open) => !open)}
-                className={`${styles.moreButton} mx-auto mb-1 mt-7 min-h-11 items-center gap-1.5 rounded-[4px] border border-white/15 bg-white/5 px-4 text-[13px] font-semibold text-white/70 backdrop-blur-md transition-[color,background-color,border-color] duration-300 hover:border-[#22B16B]/45 hover:bg-[#22B16B]/12 hover:text-[#22B16B] motion-reduce:transition-none [@media(hover:none)_and_(pointer:coarse)]:!mt-1 [@media(hover:none)_and_(pointer:coarse)]:!border-transparent [@media(hover:none)_and_(pointer:coarse)]:!bg-transparent [@media(hover:none)_and_(pointer:coarse)]:!backdrop-blur-none ${infoOpen ? "[@media(hover:none)_and_(pointer:coarse)]:!text-white/55" : "[@media(hover:none)_and_(pointer:coarse)]:!text-[#22B16B]"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B]`}
+                className={`${styles.moreButton} mx-auto mb-1 mt-7 min-h-11 items-center gap-1.5 rounded-[0.25rem] border border-white/15 bg-white/5 px-4 text-[0.8125rem] font-semibold text-white/70 backdrop-blur-md transition-[color,background-color,border-color] duration-300 hover:border-[#22B16B]/45 hover:bg-[#22B16B]/12 hover:text-[#22B16B] motion-reduce:transition-none [@media(hover:none)_and_(pointer:coarse)]:!mt-1 [@media(hover:none)_and_(pointer:coarse)]:!border-transparent [@media(hover:none)_and_(pointer:coarse)]:!bg-transparent [@media(hover:none)_and_(pointer:coarse)]:!backdrop-blur-none ${infoOpen ? "[@media(hover:none)_and_(pointer:coarse)]:!text-white/55" : "[@media(hover:none)_and_(pointer:coarse)]:!text-[#22B16B]"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B]`}
               >
                 <span className={`flex transition-transform duration-300 motion-reduce:transition-none ${infoOpen ? "rotate-45" : ""}`}>
                   <GmaIcon name="plus" size={24} strokeWidth={2.6} />
@@ -244,7 +244,7 @@ export function ExtrasPlayerDialog({ extras, index, onIndexChange, returnFocusRe
               </button>
               <div id="extra-info" className={styles.info} data-open={infoOpen}>
                 <div className={styles.infoInner}>
-                  <p lang="es" className={`mt-4 w-full md:max-w-[75ch] whitespace-pre-line break-words text-justify text-[15px] leading-[1.7] text-white/75 hyphens-auto md:text-left md:text-[16px] md:hyphens-none md:[text-wrap:pretty] [@media(max-height:500px)]:hidden`}>
+                  <p lang="es" className={`mt-4 w-full md:max-w-[75ch] whitespace-pre-line break-words text-justify text-[0.9375rem] leading-[1.7] text-white/75 hyphens-auto md:text-left md:text-[1rem] md:hyphens-none md:[text-wrap:pretty] [@media(max-height:31.25rem)]:hidden`}>
                     {extra.description}
                   </p>
                 </div>

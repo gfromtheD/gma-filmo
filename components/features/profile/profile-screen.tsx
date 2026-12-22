@@ -65,11 +65,11 @@ export function ProfileScreen() {
   }
 
   return (
-    <div className="mx-auto min-w-0 max-w-[680px] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto min-w-0 max-w-[42.5rem] px-4 py-8 sm:px-6 sm:py-12">
 
       {/* ── Profile card ─────────────────────────────────────────────── */}
       <div
-        className="relative overflow-hidden rounded-[16px] border border-gma-border p-5 sm:p-8"
+        className="relative overflow-hidden rounded-[1rem] border border-gma-border p-5 sm:p-8"
         style={{ background: "linear-gradient(135deg, var(--gma-surface-2) 0%, var(--gma-panel) 100%)" }}
       >
         <div className="pointer-events-none absolute -top-16 left-0 h-48 w-48 rounded-full opacity-15"
@@ -86,16 +86,16 @@ export function ProfileScreen() {
             className="relative group shrink-0"
           >
             {/* El mismo avatar que en el resto del sitio (foto, icono o inicial); el color solo cambia la inicial y el fondo. */}
-            <div className="h-20 w-20 overflow-hidden rounded-[16px]">
+            <div className="h-20 w-20 overflow-hidden rounded-[1rem]">
               <ProfileAvatar size="fill" name={displayName} url={avatarImageUrl || null} iconId={avatarIconId || null} color={avatarColor} />
             </div>
-            <span className="absolute inset-0 flex items-center justify-center rounded-[16px] bg-black/40 opacity-100 transition-opacity md:[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 text-[11px] font-bold text-white">
+            <span className="absolute inset-0 flex items-center justify-center rounded-[1rem] bg-black/40 opacity-100 transition-opacity md:[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 text-[0.6875rem] font-bold text-white">
               Color
             </span>
           </button>
 
           {/* Info */}
-          <div className="min-w-0 flex-1 basis-[160px]">
+          <div className="min-w-0 flex-1 basis-[10rem]">
             {editingName ? (
               <input
                 autoFocus
@@ -106,25 +106,25 @@ export function ProfileScreen() {
                   if (e.key === "Enter") void saveName();
                   if (e.key === "Escape") setEditingName(false);
                 }}
-                className="w-full max-w-xs rounded-[8px] border border-[#22B16B]/40 bg-gma-panel px-3 py-1.5 text-[22px] font-extrabold text-white outline-none"
+                className="w-full max-w-xs rounded-[0.5rem] border border-[#22B16B]/40 bg-gma-panel px-3 py-1.5 text-[1.375rem] font-extrabold text-white outline-none"
               />
             ) : (
               <button
                 type="button"
                 onClick={startEdit}
-                className="group flex max-w-full items-start gap-2 break-words text-left text-[22px] sm:text-[24px] font-extrabold tracking-[-0.02em] text-white transition-colors hover:text-[#22B16B]"
+                className="group flex max-w-full items-start gap-2 break-words text-left text-[1.375rem] sm:text-[1.5rem] font-extrabold tracking-[-0.02em] text-white transition-colors hover:text-[#22B16B]"
               >
                 <span className="min-w-0 break-words">{displayName}</span>
                 <Pencil size={14} className="shrink-0 opacity-60 transition-opacity" />
               </button>
             )}
 
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-[13px] text-[#7C7C7C]">
+            <div className="mt-1 flex flex-wrap items-center gap-3 text-[0.8125rem] text-[#7C7C7C]">
               {memberSince && <span>Miembro desde {formatSince(memberSince)}</span>}
               {email && (
                 <>
                   <span className="h-1 w-1 rounded-full bg-gma-border" />
-                  <span className="min-w-0 break-all text-[12px] font-medium text-[#22B16B]">{email}</span>
+                  <span className="min-w-0 break-all text-[0.75rem] font-medium text-[#22B16B]">{email}</span>
                 </>
               )}
             </div>
@@ -139,7 +139,7 @@ export function ProfileScreen() {
         </div>
         {/* Keep the palette in the card flow so small screens do not clip it. */}
         {colorPicker && (
-          <div id="profile-color-picker" aria-label="Color del perfil" className="relative mt-5 flex max-w-full flex-wrap gap-2 rounded-[12px] border border-gma-border bg-gma-surface-2 p-3">
+          <div id="profile-color-picker" aria-label="Color del perfil" className="relative mt-5 flex max-w-full flex-wrap gap-2 rounded-[0.75rem] border border-gma-border bg-gma-surface-2 p-3">
             {COLORS.map((c) => (
               <button
                 key={c.hex}
@@ -183,7 +183,7 @@ export function ProfileScreen() {
         type="button"
         onClick={() => void handleSignOut()}
         disabled={signingOut}
-        className="mt-8 flex w-full items-center justify-center gap-2 rounded-[4px] border border-gma-border py-3 text-[13px] font-semibold text-[#7C7C7C] transition-colors hover:border-[#ff5252]/40 hover:text-[#ff5252] disabled:opacity-50"
+        className="mt-8 flex w-full items-center justify-center gap-2 rounded-[0.25rem] border border-gma-border py-3 text-[0.8125rem] font-semibold text-[#7C7C7C] transition-colors hover:border-[#ff5252]/40 hover:text-[#ff5252] disabled:opacity-50"
       >
         {signingOut ? "Cerrando sesión…" : "Cerrar sesión"}
       </button>
@@ -196,8 +196,8 @@ export function ProfileScreen() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center gap-0.5 text-center">
-      <span className="text-[20px] font-extrabold leading-none text-white">{value}</span>
-      <span className="text-[11px] text-[#7C7C7C]">{label}</span>
+      <span className="text-[1.25rem] font-extrabold leading-none text-white">{value}</span>
+      <span className="text-[0.6875rem] text-[#7C7C7C]">{label}</span>
     </div>
   );
 }
@@ -220,14 +220,14 @@ function ActionRow({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-[12px] border border-gma-surface bg-gma-surface-2 px-5 py-4 text-left transition-[border-color,background] hover:border-gma-border hover:bg-gma-panel"
+      className="flex w-full items-center gap-4 rounded-[0.75rem] border border-gma-surface bg-gma-surface-2 px-5 py-4 text-left transition-[border-color,background] hover:border-gma-border hover:bg-gma-panel"
     >
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-gma-surface text-[#7C7C7C]">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.5rem] bg-gma-surface text-[#7C7C7C]">
         {iconMap[icon]}
       </div>
       <div className="min-w-0 flex-1 break-words">
-        <div className="text-[14px] font-semibold text-white">{label}</div>
-        <div className="text-[12px] text-[#585858]">{description}</div>
+        <div className="text-[0.875rem] font-semibold text-white">{label}</div>
+        <div className="text-[0.75rem] text-[#585858]">{description}</div>
       </div>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A4A5E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>

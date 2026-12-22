@@ -65,7 +65,7 @@ export function RemoveFromListButton({ onRemove, className = "", label = "Quitar
       type="button"
       onClick={handleClick}
       aria-label={label}
-      className={`flex h-11 w-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white ${className}`}
+      className={`flex h-11 w-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-0.375rem] focus-visible:outline-white ${className}`}
     >
       <span
         data-trash-visual

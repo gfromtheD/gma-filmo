@@ -146,12 +146,12 @@ export function renderExportHtml(data: UserExport): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mis datos · GMA Filmo</title>
+<title>Mis datos · Manzoo</title>
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
-<h1>Tus datos en GMA Filmo</h1>
+<h1>Tus datos en Manzoo</h1>
 <p class="lead">Copia de ${escapeHtml(who)} · ${date(data.exportedAt)}</p>
 <div class="summary">${summary}</div>
 ${body}

@@ -61,7 +61,7 @@ test.describe("ficha de Mi Estudio en la página pública", () => {
 
 test.describe("reclamar un perfil gestionado", () => {
   test("con correo del equipo, abre un email con el asunto ya escrito", () => {
-    expect(claimHref("Pablo Parés", "equipo@gma.example")).toBe("mailto:equipo@gma.example?subject=Reclamar%20mi%20perfil%20de%20GMA%20Filmo%3A%20Pablo%20Par%C3%A9s");
+    expect(claimHref("Pablo Parés", "equipo@gma.example")).toBe("mailto:equipo@gma.example?subject=Reclamar%20mi%20perfil%20de%20Manzoo%3A%20Pablo%20Par%C3%A9s");
   });
 
   test("sin correo configurado (o con uno mal escrito), lleva al Instagram de GMA", () => {

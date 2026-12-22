@@ -44,8 +44,8 @@ export function ExpandPoster({ item }: { readonly item: MovieMedia }) {
 
   const portrait = item.portraitImageUrl ?? item.imageUrl;
   return (
-    <span ref={ref} onMouseEnter={show} onMouseLeave={hide} className="relative block rounded-[10px] shadow-[0_0_0_1px_rgba(255,255,255,0.06)]">
-      <span className="block overflow-hidden rounded-[10px]">
+    <span ref={ref} onMouseEnter={show} onMouseLeave={hide} className="relative block rounded-[0.625rem] shadow-[0_0_0_1px_rgba(255,255,255,0.06)]">
+      <span className="block overflow-hidden rounded-[0.625rem]">
         <PosterArt style={item.style} title={item.title} kind="movie" ratio="portrait" imageUrl={portrait} />
       </span>
       <AnimatePresence>
@@ -53,7 +53,7 @@ export function ExpandPoster({ item }: { readonly item: MovieMedia }) {
           <motion.span key="amplia" aria-hidden="true"
             initial={{ width: open.width, x: 0 }} animate={{ width: open.wide, x: open.shift }} exit={{ width: open.width, x: 0, transition: { duration: 0.18 } }}
             transition={SPRING}
-            className="pointer-events-none absolute left-0 top-0 z-30 block h-full overflow-hidden rounded-[10px] shadow-[0_30px_60px_-16px_rgba(0,0,0,0.95)] ring-1 ring-white/25">
+            className="pointer-events-none absolute left-0 top-0 z-30 block h-full overflow-hidden rounded-[0.625rem] shadow-[0_1.875rem_3.75rem_-1rem_rgba(0,0,0,0.95)] ring-1 ring-white/25">
             <motion.span className="absolute inset-0 block" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
               <PosterArt fill style={item.style} title="" kind="movie" ratio="landscape" imageUrl={item.imageUrl} />
             </motion.span>

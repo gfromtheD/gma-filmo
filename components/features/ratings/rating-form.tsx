@@ -46,19 +46,19 @@ export function RatingForm({ title, initial, isSaving, errorMessage, onSubmit, o
         : "Guardar nota";
 
   return (
-    <section aria-labelledby="rating-form-title" className="mx-auto w-full max-w-[1100px]">
-      <h2 id="rating-form-title" className="text-center text-[clamp(22px,2.4vw,32px)] font-bold leading-tight text-white">
+    <section aria-labelledby="rating-form-title" className="mx-auto w-full max-w-[68.75rem]">
+      <h2 id="rating-form-title" className="text-center text-[clamp(1.375rem,2.4vw,2rem)] font-bold leading-tight text-white">
         ¿Cómo valoras {title}?
       </h2>
-      <p className="mb-6 mt-2 text-center text-[15px] font-medium text-white">
+      <p className="mb-6 mt-2 text-center text-[0.9375rem] font-medium text-white">
         Elige una nota del 1 al 10{score === null ? " para poder escribir un comentario" : ""}
       </p>
 
       <ScoreScale value={score} onChange={setScore} isDisabled={isSaving} />
 
       {score !== null && (
-        <div className="mx-auto mt-8 w-full max-w-[768px]">
-          <label htmlFor="rating-comment" className="mb-2 block text-[14px] font-bold text-white">
+        <div className="mx-auto mt-8 w-full max-w-[48rem]">
+          <label htmlFor="rating-comment" className="mb-2 block text-[0.875rem] font-bold text-white">
             Tu comentario <span className="font-medium text-[#909090]">(opcional)</span>
           </label>
           <textarea
@@ -70,14 +70,14 @@ export function RatingForm({ title, initial, isSaving, errorMessage, onSubmit, o
             rows={4}
             disabled={isSaving}
             placeholder="¿Qué te ha parecido? Cuéntanos sin destripar el final…"
-            className="w-full resize-y rounded-[8px] border-2 border-white/15 bg-black/40 px-4 py-3 text-[16px] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-60"
+            className="w-full resize-y rounded-[0.5rem] border-2 border-white/15 bg-black/40 px-4 py-3 text-[1rem] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-60"
           />
-          <div className="mt-2 flex items-center justify-between text-[13px] text-[#BBBBBB]">
+          <div className="mt-2 flex items-center justify-between text-[0.8125rem] text-[#BBBBBB]">
             <span aria-live="polite">{comment.length} / {MAX_COMMENT_CHARS.toLocaleString("es-ES")} caracteres</span>
           </div>
 
           {errorMessage && (
-            <p role="alert" className="mt-3 rounded-[6px] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[14px] font-medium text-red-200">
+            <p role="alert" className="mt-3 rounded-[0.375rem] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[0.875rem] font-medium text-red-200">
               {errorMessage}
             </p>
           )}
@@ -88,7 +88,7 @@ export function RatingForm({ title, initial, isSaving, errorMessage, onSubmit, o
                 type="button"
                 onClick={onCancel}
                 disabled={isSaving}
-                className="h-12 rounded-[4px] px-5 text-[15px] font-bold text-white transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
+                className="h-12 rounded-[0.25rem] px-5 text-[0.9375rem] font-bold text-white transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
               >
                 Cancelar
               </button>
@@ -97,7 +97,7 @@ export function RatingForm({ title, initial, isSaving, errorMessage, onSubmit, o
               type="button"
               onClick={() => onSubmit(score, comment.trim())}
               disabled={isSaving}
-              className="h-12 rounded-[4px] bg-[#22B16B] px-6 text-[15px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-12 rounded-[0.25rem] bg-[#22B16B] px-6 text-[0.9375rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitLabel}
             </button>

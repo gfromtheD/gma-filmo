@@ -22,13 +22,13 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 /** «Confirmar» sin color: se ilumina en verde solo al pasar el cursor o al enfocarlo con el teclado. */
 const CONFIRM_IDLE =
-  "inline-flex h-11 items-center justify-center rounded-[4px] border border-white/20 bg-transparent px-5 text-[14px] font-extrabold uppercase text-white transition-colors hover:border-[#22B16B] hover:bg-[#22B16B] hover:text-[#031A0E] focus-visible:border-[#22B16B] focus-visible:bg-[#22B16B] focus-visible:text-[#031A0E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex h-11 items-center justify-center rounded-[0.25rem] border border-white/20 bg-transparent px-5 text-[0.875rem] font-extrabold uppercase text-white transition-colors hover:border-[#22B16B] hover:bg-[#22B16B] hover:text-[#031A0E] focus-visible:border-[#22B16B] focus-visible:bg-[#22B16B] focus-visible:text-[#031A0E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 /** Ya confirmado: el mismo botón queda iluminado en verde (sin tick ni «Confirmado»). */
 const CONFIRM_DONE =
-  "inline-flex h-11 cursor-default items-center justify-center rounded-[4px] border border-[#22B16B] bg-[#22B16B] px-5 text-[14px] font-extrabold uppercase text-[#031A0E]";
+  "inline-flex h-11 cursor-default items-center justify-center rounded-[0.25rem] border border-[#22B16B] bg-[#22B16B] px-5 text-[0.875rem] font-extrabold uppercase text-[#031A0E]";
 /** «Selecciona»: aviso apagado mientras no se ha tocado la rueda. */
 const SELECT_HINT =
-  "inline-flex h-11 cursor-default items-center justify-center rounded-[4px] border border-dashed border-white/15 bg-transparent px-5 text-[14px] font-bold text-[#8A8A8A]";
+  "inline-flex h-11 cursor-default items-center justify-center rounded-[0.25rem] border border-dashed border-white/15 bg-transparent px-5 text-[0.875rem] font-bold text-[#8A8A8A]";
 
 /**
  * Años de la rueda, del año actual hacia atrás (el primero es el actual y se baja hacia los antiguos, igual que la
@@ -66,7 +66,7 @@ interface WheelProps {
  * efectos se aplican directamente al DOM en cada fotograma de scroll (sin re-renderizar 130 años) y el año del centro
  * se anuncia cuando la rueda se para.
  */
-function Wheel({ id, label, years, initial, onSettle, onEnter, onInteract, valueText = String, itemClassName = "text-[21px] font-bold tabular-nums" }: WheelProps) {
+function Wheel({ id, label, years, initial, onSettle, onEnter, onInteract, valueText = String, itemClassName = "text-[1.3125rem] font-bold tabular-nums" }: WheelProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
   const settleTimer = useRef<number | null>(null);
@@ -145,7 +145,7 @@ function Wheel({ id, label, years, initial, onSettle, onEnter, onInteract, value
     <div className="relative w-full shrink-0" style={{ height: VISIBLE * ITEM_H }}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 z-0 rounded-[10px] border-y border-[#22B16B]/50 bg-[#22B16B]/10"
+        className="pointer-events-none absolute inset-x-0 z-0 rounded-[0.625rem] border-y border-[#22B16B]/50 bg-[#22B16B]/10"
         style={{ top: (ITEM_H - BAND_H) / 2, height: BAND_H }}
       />
       <div
@@ -153,7 +153,7 @@ function Wheel({ id, label, years, initial, onSettle, onEnter, onInteract, value
         aria-valuemin={Math.min(years[0]!, years[years.length - 1]!)} aria-valuemax={Math.max(years[0]!, years[years.length - 1]!)} aria-valuenow={years[active]} aria-valuetext={valueText(years[active]!)}
         onScroll={handleScroll} onKeyDown={(event) => { onInteract?.(); handleKeyDown(event); }}
         onPointerDown={onInteract} onWheel={onInteract} onTouchStart={onInteract}
-        className="relative z-[1] h-full snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[10px] outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-white/60 [&::-webkit-scrollbar]:hidden"
+        className="relative z-[1] h-full snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[0.625rem] outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-white/60 [&::-webkit-scrollbar]:hidden"
         style={{
           maskImage: "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
           WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
@@ -206,7 +206,7 @@ interface WheelStripProps {
  * Tira estrecha con la rueda arriba y el botón de confirmar debajo, al estilo del selector del iPhone. El valor solo
  * cuenta cuando se confirma (con el botón o con Intro). La comparten el año de estreno y la duración.
  */
-function WheelStrip({ label, values, value, initial, onChange, format, summary, widthClass = "w-[190px]", itemClassName, required, hint, error }: WheelStripProps) {
+function WheelStrip({ label, values, value, initial, onChange, format, summary, widthClass = "w-[11.875rem]", itemClassName, required, hint, error }: WheelStripProps) {
   const id = useId();
   const [pending, setPending] = useState<number>(() => value ?? initial);
   // Hasta que se toca la rueda, el botón solo invita a elegir; al empezar a girarla pasa a «Confirmar».
@@ -224,7 +224,7 @@ function WheelStrip({ label, values, value, initial, onChange, format, summary, 
     <div className={`${widthClass} max-w-full`}>
     <FieldShell id={id} label={label} required={required} hint={hint} error={error}>
       <div
-        className={`flex w-full flex-col items-stretch gap-1 rounded-[10px] border bg-black/40 px-3 pb-3 pt-2 ${
+        className={`flex w-full flex-col items-stretch gap-1 rounded-[0.625rem] border bg-black/40 px-3 pb-3 pt-2 ${
           error ? "border-[#ff5252]/60" : isDone ? "border-[#22B16B]/50" : "border-white/15"
         }`}
       >
@@ -238,7 +238,7 @@ function WheelStrip({ label, values, value, initial, onChange, format, summary, 
         >
           {canConfirm || isDone ? "Confirmar" : "Selecciona"}
         </button>
-        <p aria-live="polite" className="text-center text-[12.5px] leading-5 text-[#A8A8A8]">
+        <p aria-live="polite" className="text-center text-[0.7812rem] leading-5 text-[#A8A8A8]">
           {value !== null ? <>{summary}: <strong className="tabular-nums text-white">{format(value)}</strong></> : "Gira la rueda y confirma."}
         </p>
       </div>

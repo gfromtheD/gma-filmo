@@ -59,7 +59,7 @@ export function DetailTabs<T extends string>({ tabs, activeId, onChange, idPrefi
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`relative h-[60px] shrink-0 px-1 text-[16px] font-extrabold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-[#22B16B] ${
+            className={`relative h-[3.75rem] shrink-0 px-1 text-[1rem] font-extrabold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-0.25rem] focus-visible:outline-white after:absolute after:inset-x-0 after:bottom-0 after:h-[0.1875rem] after:bg-[#22B16B] ${
               isActive ? "text-white after:opacity-100" : "text-white/70 hover:text-white after:opacity-0"
             }`}
           >

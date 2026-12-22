@@ -77,6 +77,11 @@ export interface IconProps extends Omit<IconoirProps, "ref"> {
   readonly size?: number | string;
 }
 
+/** Un lado en px (número) pasa a rem para que el icono crezca con la escala de la interfaz (ver `html` en globals.css). */
+export function iconSize(size: number | string): string {
+  return typeof size === "number" ? `${size / 16}rem` : size;
+}
+
 /**
  * Adapta un icono de Iconoir a la API `size` que usa el resto del proyecto.
  * Decorativo por defecto (aria-hidden) salvo que se pase `aria-label`.
@@ -84,7 +89,7 @@ export interface IconProps extends Omit<IconoirProps, "ref"> {
 function createIcon(Icon: ComponentType<IconoirProps>) {
   return function AppIcon({ size = 24, ...rest }: IconProps) {
     const labelled = rest["aria-label"] !== undefined;
-    return <Icon width={size} height={size} aria-hidden={labelled ? undefined : true} {...rest} />;
+    return <Icon width={iconSize(size)} height={iconSize(size)} aria-hidden={labelled ? undefined : true} {...rest} />;
   };
 }
 

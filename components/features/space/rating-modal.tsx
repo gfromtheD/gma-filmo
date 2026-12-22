@@ -143,7 +143,7 @@ export function RatingModal({
     >
       <div
         role="dialog" aria-modal="true" aria-labelledby="valorar-titulo" ref={dialogRef} tabIndex={-1}
-        className="relative w-full max-w-[920px] overflow-y-auto overscroll-y-contain rounded-[18px] border border-white/10 bg-[#0B0F0D]/95 px-5 pb-6 pt-10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:px-10 sm:pb-9"
+        className="relative w-full max-w-[57.5rem] overflow-y-auto overscroll-y-contain rounded-[1.125rem] border border-white/10 bg-[#0B0F0D]/95 px-5 pb-6 pt-10 shadow-[0_1.875rem_5rem_-1.875rem_rgba(0,0,0,0.95)] backdrop-blur-xl sm:px-10 sm:pb-9"
         style={{ maxHeight: "calc(var(--visible-viewport-height, 100dvh) - 32px)", animation: "modalIn 0.25s ease both" }}
       >
         <button type="button" onClick={onClose} aria-label="Cerrar valoración"
@@ -151,35 +151,35 @@ export function RatingModal({
           <X size={18} strokeWidth={1.75} />
         </button>
 
-        <h2 id="valorar-titulo" className="text-center text-[clamp(22px,2.4vw,30px)] font-bold leading-tight text-white">
+        <h2 id="valorar-titulo" className="text-center text-[clamp(1.375rem,2.4vw,1.875rem)] font-bold leading-tight text-white">
           ¿Cómo valoras {item.title}?
         </h2>
-        <p className="mb-6 mt-2 text-center text-[15px] font-medium text-white">
+        <p className="mb-6 mt-2 text-center text-[0.9375rem] font-medium text-white">
           Elige una nota del 1 al 10{score === null ? " para poder escribir un comentario" : ""}
         </p>
 
         <ScoreScale value={score} onChange={setScore} />
 
         {score !== null && (
-          <div className="mx-auto mt-8 w-full max-w-[720px]">
-            <label htmlFor="valorar-comentario" className="mb-2 block text-[14px] font-bold text-white">
+          <div className="mx-auto mt-8 w-full max-w-[45rem]">
+            <label htmlFor="valorar-comentario" className="mb-2 block text-[0.875rem] font-bold text-white">
               Tu comentario <span className="font-medium text-[#909090]">(opcional)</span>
             </label>
             <textarea
               id="valorar-comentario" value={review} onChange={(e) => setReview(e.target.value)}
               maxLength={MAX_COMMENT_CHARS} rows={4}
               placeholder="¿Qué te ha parecido? Cuéntanos sin destripar el final…"
-              className="w-full resize-y rounded-[8px] border-2 border-white/15 bg-black/40 px-4 py-3 text-[16px] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B]"
+              className="w-full resize-y rounded-[0.5rem] border-2 border-white/15 bg-black/40 px-4 py-3 text-[1rem] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B]"
             />
-            <p aria-live="polite" className="mt-2 text-[13px] text-[#BBBBBB]">{review.length} / {MAX_COMMENT_CHARS.toLocaleString("es-ES")} caracteres</p>
+            <p aria-live="polite" className="mt-2 text-[0.8125rem] text-[#BBBBBB]">{review.length} / {MAX_COMMENT_CHARS.toLocaleString("es-ES")} caracteres</p>
 
             <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
               <button type="button" onClick={onClose}
-                className="h-12 rounded-[4px] px-5 text-[15px] font-bold text-white transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                className="h-12 rounded-[0.25rem] px-5 text-[0.9375rem] font-bold text-white transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 Cancelar
               </button>
               <button type="button" onClick={() => onSave(score / 2, review.trim())}
-                className="h-12 rounded-[4px] bg-[#22B16B] px-6 text-[15px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                className="h-12 rounded-[0.25rem] bg-[#22B16B] px-6 text-[0.9375rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {submitLabel}
               </button>
             </div>

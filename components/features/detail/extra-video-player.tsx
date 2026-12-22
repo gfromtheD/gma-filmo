@@ -20,9 +20,9 @@ interface ExtraVideoPlayerProps {
 
 /** Botones táctiles de 44 px en el móvil; más compactos cuando el reproductor es ancho. */
 const ROUND_BUTTON =
-  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/65 transition-[background-color,color] duration-150 hover:bg-[#22B16B]/15 hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B] [@media(pointer:fine)]:@[640px]:h-9 [@media(pointer:fine)]:@[640px]:w-9";
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/65 transition-[background-color,color] duration-150 hover:bg-[#22B16B]/15 hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B] [@media(pointer:fine)]:@[40rem]:h-9 [@media(pointer:fine)]:@[40rem]:w-9";
 const TIME_BUTTON =
-  "min-h-11 [@media(pointer:fine)]:min-h-0 text-[12px] tabular-nums text-white/60 transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B] @[640px]:text-[13px] @[640px]:text-white/50";
+  "min-h-11 [@media(pointer:fine)]:min-h-0 text-[0.75rem] tabular-nums text-white/60 transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B] @[40rem]:text-[0.8125rem] @[40rem]:text-white/50";
 
 /**
  * Reproductor de un extra con los controles y atajos del reproductor principal
@@ -163,9 +163,9 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
       />
       {managed.error && (
         <div role="alert" className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/80 px-6 text-center">
-          <p className="max-w-xs text-[14px] font-semibold text-white/85">{managed.error}</p>
+          <p className="max-w-xs text-[0.875rem] font-semibold text-white/85">{managed.error}</p>
           {!managed.revoked && (
-            <button type="button" onClick={managed.retry} className="rounded-[4px] bg-[#22B16B] px-5 py-2 text-[13px] font-bold text-[#031A0E] hover:bg-[#2AC57A]">Reintentar</button>
+            <button type="button" onClick={managed.retry} className="rounded-[0.25rem] bg-[#22B16B] px-5 py-2 text-[0.8125rem] font-bold text-[#031A0E] hover:bg-[#2AC57A]">Reintentar</button>
           )}
         </div>
       )}
@@ -174,19 +174,19 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
           sobre el vídeo si es horizontal (el contenedor ocupa toda la pantalla). */}
       {isFullscreen && heading && (
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/80 to-transparent px-4 pb-8 pt-[max(12px,env(safe-area-inset-top))] transition-opacity duration-300 motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/80 to-transparent px-4 pb-8 pt-[max(0.75rem,env(safe-area-inset-top))] transition-opacity duration-300 motion-reduce:transition-none"
           style={{ opacity: controlsVisible ? 1 : 0 }}
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22B16B]">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#22B16B]">
             {heading.kind}
             {heading.counter && <span className="ml-2 font-medium normal-case tracking-normal text-white/60">{heading.counter}</span>}
           </p>
-          <p className="line-clamp-2 text-[16px] font-semibold leading-snug text-white">{heading.title}</p>
+          <p className="line-clamp-2 text-[1rem] font-semibold leading-snug text-white">{heading.title}</p>
         </div>
       )}
 
       <div
-        className="absolute inset-x-0 bottom-0 px-3 pb-1.5 pt-12 transition-opacity duration-300 @[640px]:px-5 @[640px]:pb-4 @[640px]:pt-20 motion-reduce:transition-none"
+        className="absolute inset-x-0 bottom-0 px-3 pb-1.5 pt-12 transition-opacity duration-300 @[40rem]:px-5 @[40rem]:pb-4 @[40rem]:pt-20 motion-reduce:transition-none"
         style={{
           background: "linear-gradient(0deg, rgba(0,0,0,0.92) 0%, transparent 100%)",
           opacity: controlsVisible ? 1 : 0,
@@ -195,15 +195,15 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
         onFocusCapture={revealControls}
       >
         {/* Tiempo: arriba a la derecha en un reproductor ancho; en el móvil va en la fila de controles. */}
-        <div className="mb-1 hidden justify-end @[640px]:flex">
+        <div className="mb-1 hidden justify-end @[40rem]:flex">
           <button type="button" aria-label="Alternar tiempo" onClick={() => setShowRemaining((value) => !value)} className={TIME_BUTTON}>
             {timeLabel}
           </button>
         </div>
 
-        <div className="flex flex-col @[640px]:flex-row @[640px]:items-center @[640px]:gap-2">
+        <div className="flex flex-col @[40rem]:flex-row @[40rem]:items-center @[40rem]:gap-2">
           {/* Progreso: en el móvil ocupa su propia fila (arriba); en ancho va en línea tras el volumen. */}
-          <div className="order-first min-w-0 @[640px]:order-5 @[640px]:flex-1">
+          <div className="order-first min-w-0 @[40rem]:order-5 @[40rem]:flex-1">
             <DragSlider
               variant="progress"
               label="Progreso del vídeo"
@@ -217,8 +217,8 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
             />
           </div>
 
-          <div className="flex items-center gap-1 @[640px]:contents">
-            <button type="button" onClick={() => skip(-SKIP_SECONDS)} aria-label="Retroceder 10s" className={`${ROUND_BUTTON} @[640px]:order-1`}>
+          <div className="flex items-center gap-1 @[40rem]:contents">
+            <button type="button" onClick={() => skip(-SKIP_SECONDS)} aria-label="Retroceder 10s" className={`${ROUND_BUTTON} @[40rem]:order-1`}>
               <Skip10 direction="back" />
             </button>
 
@@ -226,18 +226,18 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
               type="button"
               onClick={togglePlay}
               aria-label={playing ? "Pausar" : "Reproducir"}
-              className="flex h-12 w-12 shrink-0 items-center justify-center text-white outline-none transition-transform duration-100 hover:scale-110 focus-visible:outline-2 focus-visible:outline-[#22B16B] active:scale-95 motion-reduce:transition-none motion-reduce:transform-none @[640px]:order-2 @[640px]:h-[52px] @[640px]:w-[52px]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center text-white outline-none transition-transform duration-100 hover:scale-110 focus-visible:outline-2 focus-visible:outline-[#22B16B] active:scale-95 motion-reduce:transition-none motion-reduce:transform-none @[40rem]:order-2 @[40rem]:h-[3.25rem] @[40rem]:w-[3.25rem]"
             >
               {playing ? <GmaIcon name="pause" size={24} /> : <PlayTriangle size={28} />}
             </button>
 
-            <button type="button" onClick={() => skip(SKIP_SECONDS)} aria-label="Avanzar 10s" className={`${ROUND_BUTTON} @[640px]:order-3`}>
+            <button type="button" onClick={() => skip(SKIP_SECONDS)} aria-label="Avanzar 10s" className={`${ROUND_BUTTON} @[40rem]:order-3`}>
               <Skip10 direction="forward" />
             </button>
 
             {/* Volumen: solo con ratón y reproductor ancho (en el móvil se usa el volumen del dispositivo). */}
             <div
-              className="hidden shrink-0 @[640px]:order-4 items-center gap-0.5 rounded-full border border-white/12 px-1.5 py-0.5 backdrop-blur-md @[640px]:flex @[640px]:items-center [@media(hover:none)]:!hidden"
+              className="hidden shrink-0 @[40rem]:order-4 items-center gap-0.5 rounded-full border border-white/12 px-1.5 py-0.5 backdrop-blur-md @[40rem]:flex @[40rem]:items-center [@media(hover:none)]:!hidden"
               style={{ background: "rgba(255,255,255,0.07)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" }}
             >
               <button
@@ -258,11 +258,11 @@ export function ExtraVideoPlayer({ src, managedEndpoint, poster, heading }: Extr
               />
             </div>
 
-            <button type="button" aria-label="Alternar tiempo" onClick={() => setShowRemaining((value) => !value)} className={`${TIME_BUTTON} ml-auto min-h-11 px-2 @[640px]:hidden`}>
+            <button type="button" aria-label="Alternar tiempo" onClick={() => setShowRemaining((value) => !value)} className={`${TIME_BUTTON} ml-auto min-h-11 px-2 @[40rem]:hidden`}>
               {timeLabel}
             </button>
 
-            <button type="button" onClick={toggleFullscreen} aria-label="Pantalla completa" className={`${ROUND_BUTTON} @[640px]:order-6`}>
+            <button type="button" onClick={toggleFullscreen} aria-label="Pantalla completa" className={`${ROUND_BUTTON} @[40rem]:order-6`}>
               <GmaIcon name="fullscreen" size={20} />
             </button>
           </div>

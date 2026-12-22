@@ -93,7 +93,7 @@ function TimestampPill({ secs, movieSlug }: { secs: number; movieSlug: string })
     <button
       type="button"
       onClick={() => router.push(`/ver/${movieSlug}?t=${secs}`)}
-      className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[12px] font-bold text-[#22B16B] transition-colors hover:bg-[#22B16B]/20 ${FOCUS}`}
+      className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.75rem] font-bold text-[#22B16B] transition-colors hover:bg-[#22B16B]/20 ${FOCUS}`}
       style={{ background: "rgba(34,177,107,0.10)", fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}
       title={`Ir al minuto ${formatTimestamp(secs)}`}
     >
@@ -187,7 +187,7 @@ function CommentForm({
   return (
     <div className={compact ? "" : "mb-8"}>
       {replyTo && (
-        <p className="mb-2 text-[13px] text-[#BBBBBB]">
+        <p className="mb-2 text-[0.8125rem] text-[#BBBBBB]">
           Respondiendo a <span className="font-semibold text-[#22B16B]">@{replyTo.name}</span>
         </p>
       )}
@@ -203,14 +203,14 @@ function CommentForm({
         maxLength={1000}
         rows={compact ? 2 : 3}
         disabled={submitting}
-        className="w-full resize-y rounded-[8px] border-2 border-white/15 bg-black/40 px-4 py-3 text-[16px] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-60"
+        className="w-full resize-y rounded-[0.5rem] border-2 border-white/15 bg-black/40 px-4 py-3 text-[1rem] leading-[1.5] text-white placeholder-[#909090] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-60"
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {!parentId && (
           showTs ? (
             <div className="flex items-center gap-2">
-              <span className="text-[13px] text-[#BBBBBB]">⏱</span>
+              <span className="text-[0.8125rem] text-[#BBBBBB]">⏱</span>
               <input
                 value={tsInput}
                 onChange={(e) => setTsInput(e.target.value)}
@@ -218,11 +218,11 @@ function CommentForm({
                 inputMode="numeric"
                 aria-label={`Momento ${noun.del} (minutos:segundos)`}
                 maxLength={8}
-                className="w-24 rounded-[6px] border border-white/15 bg-black/40 px-2 py-1.5 text-center text-[15px] font-semibold tabular-nums tracking-[0.08em] text-white outline-none placeholder:font-normal placeholder:text-white/20 focus:border-[#22B16B]"
+                className="w-24 rounded-[0.375rem] border border-white/15 bg-black/40 px-2 py-1.5 text-center text-[0.9375rem] font-semibold tabular-nums tracking-[0.08em] text-white outline-none placeholder:font-normal placeholder:text-white/20 focus:border-[#22B16B]"
                 style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}
               />
               {validation && !validation.ok && (
-                <span role="alert" className="text-[12px] text-red-300">
+                <span role="alert" className="text-[0.75rem] text-red-300">
                   {validation.reason === "beyond"
                     ? `${noun.article} ${noun.name} dura ${formatTimestamp(validation.maxSeconds)}`
                     : "Formato: m:ss"}
@@ -232,7 +232,7 @@ function CommentForm({
                 type="button"
                 onClick={() => { setShowTs(false); setTsInput(""); }}
                 aria-label={`Quitar el momento ${noun.del}`}
-                className={`text-[12px] text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+                className={`text-[0.75rem] text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
               >
                 ✕
               </button>
@@ -241,7 +241,7 @@ function CommentForm({
             <button
               type="button"
               onClick={() => setShowTs(true)}
-              className={`flex items-center gap-1.5 text-[13px] text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+              className={`flex items-center gap-1.5 text-[0.8125rem] text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
             >
               <span aria-hidden="true">⏱</span>
               <span>Añadir momento {noun.del}</span>
@@ -251,7 +251,7 @@ function CommentForm({
 
         <div className="flex-1" />
 
-        <span className="text-[12px] text-[#BBBBBB]" aria-live="polite">
+        <span className="text-[0.75rem] text-[#BBBBBB]" aria-live="polite">
           {content.length} / 1.000
         </span>
 
@@ -259,7 +259,7 @@ function CommentForm({
           <button
             type="button"
             onClick={onCancel}
-            className={`h-10 rounded-[4px] px-4 text-[14px] font-bold text-white transition-colors hover:text-[#22B16B] ${FOCUS}`}
+            className={`h-10 rounded-[0.25rem] px-4 text-[0.875rem] font-bold text-white transition-colors hover:text-[#22B16B] ${FOCUS}`}
           >
             Cancelar
           </button>
@@ -269,14 +269,14 @@ function CommentForm({
           type="button"
           onClick={() => void handleSubmit()}
           disabled={!canSubmit}
-          className={`h-10 rounded-[4px] bg-[#22B16B] px-5 text-[14px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`}
+          className={`h-10 rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.875rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`}
         >
           {submitting ? "Publicando…" : "Publicar"}
         </button>
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 rounded-[6px] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[14px] font-medium text-red-200">
+        <p role="alert" className="mt-3 rounded-[0.375rem] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[0.875rem] font-medium text-red-200">
           {error}
         </p>
       )}
@@ -297,9 +297,9 @@ const THREAD_LINE = "border-[#3A3A52]";
 function ThreadItem({ isLast, elbowY, children }: { isLast: boolean; elbowY: number; children: React.ReactNode }) {
   return (
     <div className="relative">
-      <span aria-hidden="true" className={`pointer-events-none absolute -left-[35.5px] top-0 w-[31px] rounded-bl-[14px] border-b-2 border-l-2 ${THREAD_LINE}`} style={{ height: elbowY }} />
+      <span aria-hidden="true" className={`pointer-events-none absolute -left-[2.2188rem] top-0 w-[1.9375rem] rounded-bl-[0.875rem] border-b-2 border-l-2 ${THREAD_LINE}`} style={{ height: elbowY }} />
       {!isLast && (
-        <span aria-hidden="true" className={`pointer-events-none absolute -bottom-4 -left-[35.5px] border-l-2 ${THREAD_LINE}`} style={{ top: elbowY }} />
+        <span aria-hidden="true" className={`pointer-events-none absolute -bottom-4 -left-[2.2188rem] border-l-2 ${THREAD_LINE}`} style={{ top: elbowY }} />
       )}
       {children}
     </div>
@@ -447,7 +447,7 @@ function CommentCard({
   return (
     <div
       id={commentAnchorId(comment.id)}
-      className={`scroll-mt-24 transition-shadow duration-500 ${isReply ? "flex gap-3 rounded-[8px]" : "grid grid-cols-[45px_minmax(0,1fr)] gap-x-3 rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md p-4 sm:p-6"} ${highlightId === comment.id ? "shadow-[0_0_0_2px_#22B16B]" : ""}`}
+      className={`scroll-mt-24 transition-shadow duration-500 ${isReply ? "flex gap-3 rounded-[0.5rem]" : "grid grid-cols-[2.8125rem_minmax(0,1fr)] gap-x-3 rounded-[0.5rem] border border-white/10 bg-black/40 backdrop-blur-md p-4 sm:p-6"} ${highlightId === comment.id ? "shadow-[0_0_0_2px_#22B16B]" : ""}`}
     >
       {isReply ? (
         <ProfileAvatar name={comment.display_name} color={comment.avatar_color} url={comment.avatar_url} iconId={comment.avatar_icon_id} size={32} />
@@ -461,24 +461,24 @@ function CommentCard({
 
       <div className={`min-w-0 flex-1 ${replyCount > 0 && !isReply ? "pb-3" : ""}`}>
         <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-[14px] font-bold text-white">{comment.display_name}</span>
+          <span className="text-[0.875rem] font-bold text-white">{comment.display_name}</span>
           {comment.is_creator && (
-            <span className="rounded bg-[#22B16B]/20 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#22B16B]" title="Creador de esta obra">Creador</span>
+            <span className="rounded bg-[#22B16B]/20 px-1.5 py-0.5 text-[0.6875rem] font-extrabold uppercase tracking-wide text-[#22B16B]" title="Creador de esta obra">Creador</span>
           )}
-          {isOwn && <span className="text-[12px] font-bold uppercase text-[#22B16B]">Tú</span>}
+          {isOwn && <span className="text-[0.75rem] font-bold uppercase text-[#22B16B]">Tú</span>}
           <a
             href={`#${commentAnchorId(comment.id)}`}
             title="Enlace a este comentario"
-            className={`text-[13px] font-bold uppercase text-[#BBBBBB] transition-colors hover:text-white hover:underline ${FOCUS}`}
+            className={`text-[0.8125rem] font-bold uppercase text-[#BBBBBB] transition-colors hover:text-white hover:underline ${FOCUS}`}
           >
             <time dateTime={comment.created_at}>{timeAgo(comment.created_at)}</time>
           </a>
-          {editedAt && <span className="text-[12px] text-[#909090]">(editado)</span>}
+          {editedAt && <span className="text-[0.75rem] text-[#909090]">(editado)</span>}
           {pinned && !isReply && (
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white/80">Fijado</span>
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide text-white/80">Fijado</span>
           )}
           {hearted && (
-            <span className="flex items-center gap-1 text-[12px] font-semibold text-[#22B16B]" title="Le gusta al creador de la obra">
+            <span className="flex items-center gap-1 text-[0.75rem] font-semibold text-[#22B16B]" title="Le gusta al creador de la obra">
               <GmaIcon name="heart" size={12} strokeWidth={0} style={{ fill: "#22B16B" }} />
               Del creador
             </span>
@@ -498,29 +498,29 @@ function CommentCard({
               maxLength={1000}
               rows={3}
               disabled={isSaving}
-              className="w-full resize-y rounded-[8px] border-2 border-white/15 bg-black/40 px-3 py-2 text-[16px] leading-[1.5] text-white outline-none focus:border-[#22B16B] disabled:opacity-60"
+              className="w-full resize-y rounded-[0.5rem] border-2 border-white/15 bg-black/40 px-3 py-2 text-[1rem] leading-[1.5] text-white outline-none focus:border-[#22B16B] disabled:opacity-60"
             />
             <div className="mt-2 flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => void handleSaveEdit()}
                 disabled={isSaving || draft.trim() === ""}
-                className={`h-9 rounded-[4px] bg-[#22B16B] px-4 text-[13px] font-extrabold uppercase text-[#031A0E] disabled:opacity-40 ${FOCUS}`}
+                className={`h-9 rounded-[0.25rem] bg-[#22B16B] px-4 text-[0.8125rem] font-extrabold uppercase text-[#031A0E] disabled:opacity-40 ${FOCUS}`}
               >
                 {isSaving ? "Guardando…" : "Guardar"}
               </button>
               <button
                 type="button"
                 onClick={() => { setIsEditing(false); setDraft(text); setEditError(null); }}
-                className={`text-[13px] font-bold text-[#BBBBBB] hover:text-white ${FOCUS}`}
+                className={`text-[0.8125rem] font-bold text-[#BBBBBB] hover:text-white ${FOCUS}`}
               >
                 Cancelar
               </button>
-              {editError && <span role="alert" className="text-[13px] text-red-200">{editError}</span>}
+              {editError && <span role="alert" className="text-[0.8125rem] text-red-200">{editError}</span>}
             </div>
           </div>
         ) : (
-          <CommentText text={text} movieSlug={movieSlug} durationSeconds={durationSeconds} mention={mention} mentionNames={isReply && !mention ? names : undefined} className="text-[16px] leading-[1.5] text-white" />
+          <CommentText text={text} movieSlug={movieSlug} durationSeconds={durationSeconds} mention={mention} mentionNames={isReply && !mention ? names : undefined} className="text-[1rem] leading-[1.5] text-white" />
         )}
 
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -530,14 +530,14 @@ function CommentCard({
               onClick={() => void handleLike()}
               aria-pressed={liked}
               aria-label={likeButtonLabel({ count, isReply, liked })}
-              className={`flex items-center gap-1.5 text-[13px] font-bold transition-colors ${FOCUS} ${liked ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
+              className={`flex items-center gap-1.5 text-[0.8125rem] font-bold transition-colors ${FOCUS} ${liked ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
             >
               <GmaIcon name="heart" size={14} strokeWidth={liked ? 0 : 1.8} style={{ fill: liked ? "#22B16B" : "none" }} />
               {count > 0 && <span>{formatCompactCount(count)}</span>}
               <span>De acuerdo</span>
             </button>
           ) : count > 0 ? (
-            <span className="flex items-center gap-1.5 text-[13px] text-[#BBBBBB]" aria-label={`${count} ${count === 1 ? "persona está" : "personas están"} de acuerdo`}>
+            <span className="flex items-center gap-1.5 text-[0.8125rem] text-[#BBBBBB]" aria-label={`${count} ${count === 1 ? "persona está" : "personas están"} de acuerdo`}>
               <GmaIcon name="heart" size={14} strokeWidth={1.8} />
               <span>{formatCompactCount(count)}</span>
             </span>
@@ -548,7 +548,7 @@ function CommentCard({
               type="button"
               onClick={() => setShowReplyForm((v) => !v)}
               aria-expanded={showReplyForm}
-              className={`text-[13px] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+              className={`text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
             >
               ↩ Responder
             </button>
@@ -558,7 +558,7 @@ function CommentCard({
             <button
               type="button"
               onClick={() => { setDraft(text); setIsEditing(true); }}
-              className={`flex items-center gap-1.5 text-[13px] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+              className={`flex items-center gap-1.5 text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
             >
               <EditPencil size={13} strokeWidth={1.8} aria-hidden="true" />
               Editar
@@ -571,7 +571,7 @@ function CommentCard({
                 type="button"
                 onClick={() => void handleCreatorAction(hearted ? "unheart" : "heart")}
                 aria-pressed={hearted}
-                className={`text-[13px] font-bold transition-colors ${FOCUS} ${hearted ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
+                className={`text-[0.8125rem] font-bold transition-colors ${FOCUS} ${hearted ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
               >
                 {hearted ? "Quitar corazón" : "Dar corazón"}
               </button>
@@ -580,7 +580,7 @@ function CommentCard({
                   type="button"
                   onClick={() => void handleCreatorAction(pinned ? "unpin" : "pin")}
                   aria-pressed={pinned}
-                  className={`text-[13px] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+                  className={`text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
                 >
                   {pinned ? "Quitar fijado" : "Fijar"}
                 </button>
@@ -597,7 +597,7 @@ function CommentCard({
 
           {isOwn && (
             isConfirmingDelete ? (
-              <span className="flex items-center gap-3 text-[13px] font-bold">
+              <span className="flex items-center gap-3 text-[0.8125rem] font-bold">
                 <span className="text-white">¿Eliminar este comentario?</span>
                 <button
                   type="button"
@@ -619,7 +619,7 @@ function CommentCard({
               <button
                 type="button"
                 onClick={() => setIsConfirmingDelete(true)}
-                className={`flex items-center gap-1.5 text-[13px] font-bold text-[#BBBBBB] transition-colors hover:text-red-300 ${FOCUS}`}
+                className={`flex items-center gap-1.5 text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-red-300 ${FOCUS}`}
               >
                 <Trash size={13} strokeWidth={1.8} aria-hidden="true" />
                 Eliminar
@@ -629,11 +629,11 @@ function CommentCard({
         </div>
 
         {creatorError && (
-          <p role="alert" className="mt-3 text-[13px] font-medium text-red-200">{creatorError}</p>
+          <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{creatorError}</p>
         )}
 
         {deleteError && (
-          <p role="alert" className="mt-3 text-[13px] font-medium text-red-200">{deleteError}</p>
+          <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{deleteError}</p>
         )}
 
         {showReplyForm && (
@@ -663,7 +663,7 @@ function CommentCard({
               type="button"
               onClick={() => setShowReplies((v) => !v)}
               aria-expanded={showReplies}
-              className={`flex min-h-7 items-center gap-1.5 text-[13px] font-bold text-[#22B16B] transition-opacity hover:opacity-80 ${FOCUS}`}
+              className={`flex min-h-7 items-center gap-1.5 text-[0.8125rem] font-bold text-[#22B16B] transition-opacity hover:opacity-80 ${FOCUS}`}
             >
               <svg
                 width="12" height="12" viewBox="0 0 12 12"
@@ -705,7 +705,7 @@ function CommentCard({
               <button
                 type="button"
                 onClick={() => setRepliesShown((n) => n + REPLY_PAGE_SIZE)}
-                className={`min-h-7 text-[13px] font-bold text-[#22B16B] transition-opacity hover:opacity-80 ${FOCUS}`}
+                className={`min-h-7 text-[0.8125rem] font-bold text-[#22B16B] transition-opacity hover:opacity-80 ${FOCUS}`}
               >
                 Mostrar más respuestas
               </button>
@@ -813,10 +813,10 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
   const viewerIsCreator = comments.some((c) => c.viewer_is_creator);
 
   return (
-    <section className="mx-auto w-full max-w-[768px]">
+    <section className="mx-auto w-full max-w-[48rem]">
       <div className="mb-6 flex flex-wrap items-center gap-x-8 gap-y-2">
         {/* El recuento manda: número grande, como en YouTube. */}
-        <h2 className="text-[clamp(26px,3vw,36px)] font-extrabold leading-none text-white">
+        <h2 className="text-[clamp(1.625rem,3vw,2.25rem)] font-extrabold leading-none text-white">
           {comments.length > 0 ? (
             <>
               <span className="tabular-nums">{countComments(comments)}</span>{" "}
@@ -840,22 +840,22 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
       {loading ? (
         <div aria-busy="true" aria-label="Cargando comentarios" className="flex flex-col gap-4">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[120px] animate-pulse rounded-[8px] bg-white/5 motion-reduce:animate-none" />
+            <div key={i} className="h-[7.5rem] animate-pulse rounded-[0.5rem] bg-white/5 motion-reduce:animate-none" />
           ))}
         </div>
       ) : hasError ? (
-        <div role="alert" className="rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center">
-          <p className="text-[16px] font-medium text-white">No se pudieron cargar los comentarios.</p>
+        <div role="alert" className="rounded-[0.5rem] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center">
+          <p className="text-[1rem] font-medium text-white">No se pudieron cargar los comentarios.</p>
           <button
             type="button"
             onClick={() => setReloadKey((k) => k + 1)}
-            className={`mt-4 h-10 rounded-[4px] bg-white/10 px-5 text-[14px] font-bold text-white transition-colors hover:bg-white/20 ${FOCUS}`}
+            className={`mt-4 h-10 rounded-[0.25rem] bg-white/10 px-5 text-[0.875rem] font-bold text-white transition-colors hover:bg-white/20 ${FOCUS}`}
           >
             Reintentar
           </button>
         </div>
       ) : comments.length === 0 ? (
-        <p className="rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center text-[16px] text-[#BBBBBB]">
+        <p className="rounded-[0.5rem] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center text-[1rem] text-[#BBBBBB]">
           Aún no hay comentarios. ¡Sé el primero en comentar!
         </p>
       ) : (
@@ -879,7 +879,7 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
             <button
               type="button"
               onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-              className={`mx-auto h-12 rounded-[4px] border-2 border-[#3A3A52] px-6 text-[15px] font-bold text-white transition-colors hover:border-white/70 ${FOCUS}`}
+              className={`mx-auto h-12 rounded-[0.25rem] border-2 border-[#3A3A52] px-6 text-[0.9375rem] font-bold text-white transition-colors hover:border-white/70 ${FOCUS}`}
             >
               Ver más comentarios
             </button>

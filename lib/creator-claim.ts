@@ -7,6 +7,6 @@ const FALLBACK_CONTACT = "https://www.instagram.com/genartmal/";
  */
 export function claimHref(creatorName: string, email = process.env.NEXT_PUBLIC_GMA_CONTACT_EMAIL): string {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return FALLBACK_CONTACT;
-  const subject = encodeURIComponent(`Reclamar mi perfil de GMA Filmo: ${creatorName}`);
+  const subject = encodeURIComponent(`Reclamar mi perfil de Manzoo: ${creatorName}`);
   return `mailto:${email}?subject=${subject}`;
 }

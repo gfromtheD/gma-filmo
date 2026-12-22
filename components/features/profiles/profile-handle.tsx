@@ -19,10 +19,10 @@ export function ProfileHandle() {
   if (!username) return null;
 
   const isLocked = Boolean(nextChange);
-  const fieldTone = isEditing && shownError ? "border-[#ff7b7b]/70 shadow-[0_0_0_3px_rgba(255,123,123,0.14)]"
-    : isEditing && availability === "free" ? "border-[#5FD39A] shadow-[0_0_0_3px_rgba(95,211,154,0.16)]"
+  const fieldTone = isEditing && shownError ? "border-[#ff7b7b]/70 shadow-[0_0_0_0.1875rem_rgba(255,123,123,0.14)]"
+    : isEditing && availability === "free" ? "border-[#5FD39A] shadow-[0_0_0_0.1875rem_rgba(95,211,154,0.16)]"
       : isLocked ? "border-white/10"
-        : "border-white/15 focus-within:border-[#5FD39A] focus-within:shadow-[0_0_0_3px_rgba(95,211,154,0.16)]";
+        : "border-white/15 focus-within:border-[#5FD39A] focus-within:shadow-[0_0_0_0.1875rem_rgba(95,211,154,0.16)]";
   const shown = isEditing ? draft : username;
   const length = isEditing ? candidate.length : username.length;
 
@@ -34,20 +34,20 @@ export function ProfileHandle() {
   else hint = "Letras sin tilde, números y «_», de 3 a 20.";
 
   return (
-    <form onSubmit={(e) => void editor.submit(e)} className="-mt-2 flex w-full max-w-[340px] flex-col items-center gap-2.5">
+    <form onSubmit={(e) => void editor.submit(e)} className="-mt-2 flex w-full max-w-[21.25rem] flex-col items-center gap-2.5">
       <div className="flex w-full items-center gap-2">
         <label className={`flex min-w-0 flex-1 items-center gap-0.5 rounded-full border bg-white/[0.06] py-1 pl-4 pr-3 transition-[border-color,box-shadow] duration-200 ${fieldTone}`}>
-          <span aria-hidden="true" className="select-none text-[18px] font-bold text-[#5FD39A]">@</span>
+          <span aria-hidden="true" className="select-none text-[1.125rem] font-bold text-[#5FD39A]">@</span>
           <input value={shown} readOnly={isLocked} onChange={(e) => editor.setDraft(e.target.value)}
             onFocus={() => { if (!isEditing && !isLocked) editor.start(); }}
             onKeyDown={(e) => { if (e.key === "Escape" && isEditing) { e.stopPropagation(); editor.cancel(); } }}
             maxLength={USERNAME_MAX + 1} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username" placeholder="tu_nombre"
             aria-label={isEditing ? "Nuevo nombre de usuario" : "Nombre de usuario"} aria-invalid={isEditing && shownError ? true : undefined} aria-describedby={hintId}
-            className="min-w-0 flex-1 bg-transparent py-1.5 text-[18px] font-bold text-white placeholder-white/25 outline-none read-only:cursor-not-allowed read-only:text-white/70" />
+            className="min-w-0 flex-1 bg-transparent py-1.5 text-[1.125rem] font-bold text-white placeholder-white/25 outline-none read-only:cursor-not-allowed read-only:text-white/70" />
           {isLocked ? (
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-white/45"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" /></svg>
           ) : (
-            <span aria-hidden="true" className={`shrink-0 text-[12px] font-semibold tabular-nums ${length > USERNAME_MAX ? "text-[#ff7b7b]" : "text-white/45"}`}>{length}/{USERNAME_MAX}</span>
+            <span aria-hidden="true" className={`shrink-0 text-[0.75rem] font-semibold tabular-nums ${length > USERNAME_MAX ? "text-[#ff7b7b]" : "text-white/45"}`}>{length}/{USERNAME_MAX}</span>
           )}
         </label>
         {isEditing && (
@@ -65,7 +65,7 @@ export function ProfileHandle() {
           </>
         )}
       </div>
-      <p id={hintId} role="status" className={`text-center text-[12.5px] leading-snug ${isEditing && shownError ? "text-[#ff7b7b]" : isEditing && availability === "free" ? "text-[#5FD39A]" : "text-white/60"}`}>
+      <p id={hintId} role="status" className={`text-center text-[0.7812rem] leading-snug ${isEditing && shownError ? "text-[#ff7b7b]" : isEditing && availability === "free" ? "text-[#5FD39A]" : "text-white/60"}`}>
         {hint}
       </p>
     </form>

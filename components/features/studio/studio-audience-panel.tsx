@@ -30,15 +30,15 @@ function monthLabel(key: string): string {
 function EmptyNote({ children }: { readonly children: ReactNode }) {
   return (
     <div className="absolute inset-0 grid place-items-center p-4">
-      <p className="max-w-[44ch] rounded-full border border-white/10 bg-black/60 px-4 py-2 text-center text-[13px] text-[#C4C4C4] backdrop-blur-md">{children}</p>
+      <p className="max-w-[44ch] rounded-full border border-white/10 bg-black/60 px-4 py-2 text-center text-[0.8125rem] text-[#C4C4C4] backdrop-blur-md">{children}</p>
     </div>
   );
 }
 
 function BigFigure({ value, unit }: { readonly value: string; readonly unit: string }) {
   return (
-    <p className="text-[34px] font-semibold tabular-nums tracking-[-0.02em] text-white">
-      {value} <span className="text-[15px] font-medium text-[#8A8A8A]">{unit}</span>
+    <p className="text-[2.125rem] font-semibold tabular-nums tracking-[-0.02em] text-white">
+      {value} <span className="text-[0.9375rem] font-medium text-[#8A8A8A]">{unit}</span>
     </p>
   );
 }
@@ -58,8 +58,8 @@ function ViewersView({ totalViewers, trend }: { readonly totalViewers: number | 
   return (
     <div className="flex h-full flex-col">
       <BigFigure value={totalViewers === null ? "—" : number(totalViewers)} unit={totalViewers === 1 ? "espectador" : "espectadores"} />
-      <p className="mt-1 text-[12.5px] text-[#7C7C7C]">Personas distintas que han visto alguna de tus obras, tú incluido. Cada persona cuenta una vez.</p>
-      <div className="relative mt-5 min-h-[170px] flex-1">
+      <p className="mt-1 text-[0.7812rem] text-[#7C7C7C]">Personas distintas que han visto alguna de tus obras, tú incluido. Cada persona cuenta una vez.</p>
+      <div className="relative mt-5 min-h-[10.625rem] flex-1">
         <svg aria-hidden="true" className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 600 170">
           <defs>
             <linearGradient id="aud-fill" x1="0" x2="0" y1="0" y2="1">
@@ -74,7 +74,7 @@ function ViewersView({ totalViewers, trend }: { readonly totalViewers: number | 
         {totalViewers === null && <EmptyNote>No se han podido cargar tus espectadores. Recarga la página para reintentarlo</EmptyNote>}
         {totalViewers === 0 && <EmptyNote>Aún no hay espectadores: aparecerán aquí en cuanto alguien vea tus obras</EmptyNote>}
       </div>
-      <div className="mt-2 flex justify-between text-[12px] text-[#7C7C7C]">{trend.map((p) => <span key={p.m} title={`${number(p.v)} ${p.v === 1 ? "persona activa" : "personas activas"} en el mes`}>{monthLabel(p.m)}</span>)}</div>
+      <div className="mt-2 flex justify-between text-[0.75rem] text-[#7C7C7C]">{trend.map((p) => <span key={p.m} title={`${number(p.v)} ${p.v === 1 ? "persona activa" : "personas activas"} en el mes`}>{monthLabel(p.m)}</span>)}</div>
     </div>
   );
 }
@@ -85,21 +85,21 @@ function TitlesView({ titles }: { readonly titles: readonly StudioTitle[] }) {
   const max = Math.max(1, ...ranked.map((t) => t.views ?? 0));
   const hasViews = ranked.some((t) => (t.views ?? 0) > 0);
   if (ranked.length === 0) {
-    return <div className="relative h-full min-h-[220px]"><EmptyNote>Cuando subas obras, aquí verás cuál se ve más</EmptyNote></div>;
+    return <div className="relative h-full min-h-[13.75rem]"><EmptyNote>Cuando subas obras, aquí verás cuál se ve más</EmptyNote></div>;
   }
   return (
     <div className="flex h-full flex-col">
       <BigFigure value={number(titles.length)} unit={titles.length === 1 ? "obra" : "obras"} />
-      <p className="mt-1 text-[12.5px] text-[#7C7C7C]">Espectadores distintos de cada obra, de más a menos.</p>
+      <p className="mt-1 text-[0.7812rem] text-[#7C7C7C]">Espectadores distintos de cada obra, de más a menos.</p>
       <ol className="mt-4 flex flex-col gap-2.5">
         {ranked.map((t, i) => (
           <li key={t.id} className="flex items-center gap-3">
-            <span className="w-4 text-right text-[13px] font-semibold tabular-nums text-[#7C7C7C]">{i + 1}</span>
+            <span className="w-4 text-right text-[0.8125rem] font-semibold tabular-nums text-[#7C7C7C]">{i + 1}</span>
             <span className="w-8 shrink-0"><Poster data={t.poster} imageUrl={t.r2PosterUrl} title="" rounded={6} /></span>
             <span className="min-w-0 flex-1">
               <span className="flex items-baseline justify-between gap-3">
-                <span className="truncate text-[14px] font-semibold text-white">{t.title}</span>
-                <span className="shrink-0 text-[13px] tabular-nums text-[#A8A8A8]">{number(t.views ?? 0)}</span>
+                <span className="truncate text-[0.875rem] font-semibold text-white">{t.title}</span>
+                <span className="shrink-0 text-[0.8125rem] tabular-nums text-[#A8A8A8]">{number(t.views ?? 0)}</span>
               </span>
               <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
                 <span className="block h-full rounded-full bg-[#22B16B]" style={{ width: `${((t.views ?? 0) / max) * 100}%` }} />
@@ -108,7 +108,7 @@ function TitlesView({ titles }: { readonly titles: readonly StudioTitle[] }) {
           </li>
         ))}
       </ol>
-      {!hasViews && <p className="mt-4 text-[12.5px] text-[#7C7C7C]">Todavía ninguna tiene visualizaciones.</p>}
+      {!hasViews && <p className="mt-4 text-[0.7812rem] text-[#7C7C7C]">Todavía ninguna tiene visualizaciones.</p>}
     </div>
   );
 }
@@ -136,13 +136,13 @@ function RatingView({ titles }: { readonly titles: readonly StudioTitle[] }) {
         {titles.length > 0 && <OptionPicker small label="Obra" value={selectedId} options={options} onChange={setSelectedId} />}
       </div>
 
-      <div className="relative mt-4 min-h-[170px] flex-1">
+      <div className="relative mt-4 min-h-[10.625rem] flex-1">
         {!selected && rated.length > 0 ? (
           <ul className="flex flex-col gap-1">
             {titles.map((t) => (
               <li key={t.id}>
                 <button type="button" onClick={() => setSelectedId(t.id)}
-                  className="flex w-full items-center gap-3 rounded-[10px] px-2 py-1.5 text-left text-[13.5px] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-white">
+                  className="flex w-full items-center gap-3 rounded-[0.625rem] px-2 py-1.5 text-left text-[0.8438rem] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-white">
                   <span className="min-w-0 flex-1 truncate text-white">{t.title}</span>
                   <span className="tabular-nums text-[#A8A8A8]">{t.ratingCount ? `${fmtRating(t.rating ?? 0)} (${number(t.ratingCount)})` : "Sin votos"}</span>
                 </button>
@@ -153,7 +153,7 @@ function RatingView({ titles }: { readonly titles: readonly StudioTitle[] }) {
           <>
             <ul aria-hidden={rated.length === 0} className="flex flex-col gap-2.5">
               {["9–10", "7–8", "5–6", "3–4", "1–2"].map((range) => (
-                <li key={range} className="flex items-center gap-3 text-[12.5px] text-[#7C7C7C]">
+                <li key={range} className="flex items-center gap-3 text-[0.7812rem] text-[#7C7C7C]">
                   <span className="w-20">{range} puntos</span>
                   <span className="h-1.5 flex-1 rounded-full bg-white/[0.06]" />
                 </li>
@@ -175,11 +175,11 @@ function CommentsView({ titles }: { readonly titles: readonly StudioTitle[] }) {
   return (
     <div className="flex h-full flex-col">
       <BigFigure value={number(total)} unit={total === 1 ? "comentario" : "comentarios"} />
-      <div className="relative mt-4 min-h-[170px] flex-1">
+      <div className="relative mt-4 min-h-[10.625rem] flex-1">
         {withComments.length > 0 ? (
           <ul className="flex flex-col gap-2.5">
             {withComments.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-3 text-[13.5px]">
+              <li key={t.id} className="flex items-center justify-between gap-3 text-[0.8438rem]">
                 <span className="truncate text-white">{t.title}</span>
                 <span className="shrink-0 tabular-nums text-[#A8A8A8]">{number(t.comments ?? 0)}</span>
               </li>
@@ -202,21 +202,21 @@ function OptionPicker<T extends string>({ value, options, onChange, label, small
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         aria-label={`${label}: ${current.label}`}
-        className={`group inline-flex max-w-full items-center gap-1.5 rounded-[6px] font-semibold text-[#C4C4C4] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white data-[state=open]:text-white ${small ? "min-h-8 text-[13px]" : "min-h-9 text-[14px]"}`}
+        className={`group inline-flex max-w-full items-center gap-1.5 rounded-[0.375rem] font-semibold text-[#C4C4C4] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white data-[state=open]:text-white ${small ? "min-h-8 text-[0.8125rem]" : "min-h-9 text-[0.875rem]"}`}
       >
         <span className="truncate">{current.label}</span>
         <NavArrowDown aria-hidden="true" className="size-4 shrink-0 text-[#A8A8A8] transition-transform duration-200 group-data-[state=open]:rotate-180" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={8}
-          className="z-50 max-h-[320px] min-w-[240px] overflow-y-auto rounded-[16px] border border-white/10 bg-[#0C1611]/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+          className="z-50 max-h-[20rem] min-w-[15rem] overflow-y-auto rounded-[1rem] border border-white/10 bg-[#0C1611]/95 p-1.5 shadow-[0_1.5rem_3.75rem_-1.25rem_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
           <DropdownMenu.RadioGroup value={value} onValueChange={(v) => onChange(v as T)}>
             {options.map((o) => (
               <DropdownMenu.RadioItem key={o.id} value={o.id}
-                className="flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 outline-none transition-colors data-[highlighted]:bg-white/[0.08]">
+                className="flex cursor-pointer items-center gap-3 rounded-[0.625rem] px-3 py-2 outline-none transition-colors data-[highlighted]:bg-white/[0.08]">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-semibold text-white">{o.label}</span>
-                  {o.hint && <span className="block text-[12px] text-[#8A8A8A]">{o.hint}</span>}
+                  <span className="block truncate text-[0.875rem] font-semibold text-white">{o.label}</span>
+                  {o.hint && <span className="block text-[0.75rem] text-[#8A8A8A]">{o.hint}</span>}
                 </span>
                 <DropdownMenu.ItemIndicator><Check aria-hidden="true" className="size-4 text-[#5FD39A]" /></DropdownMenu.ItemIndicator>
               </DropdownMenu.RadioItem>
@@ -239,9 +239,9 @@ export function AudiencePanel({ titles, totalViewers, trend }: {
   const [view, setView] = useState<AudienceView>("espectadores");
 
   return (
-    <div className="flex h-full min-h-[360px] flex-col p-6">
+    <div className="flex h-full min-h-[22.5rem] flex-col p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[17px] font-semibold text-white">Tu audiencia</h2>
+        <h2 className="text-[1.0625rem] font-semibold text-white">Tu audiencia</h2>
         <OptionPicker label="Ver" value={view} options={VIEWS} onChange={setView} />
       </div>
       <div className="relative mt-1 flex-1">

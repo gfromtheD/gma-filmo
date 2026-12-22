@@ -43,12 +43,12 @@ export function UploadProgress({ phase, progress, sizeBytes, estimate = null }: 
   const estimated = phase === "processing" && estimate ? estimate.percent : null;
 
   return (
-    <div className="w-full max-w-[420px] text-left" aria-hidden="true">
+    <div className="w-full max-w-[26.25rem] text-left" aria-hidden="true">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[34px] font-extrabold leading-none tabular-nums text-white">
+        <span className="text-[2.125rem] font-extrabold leading-none tabular-nums text-white">
           {known ? `${Math.round(progress)} %` : estimated !== null ? `${estimated} %` : formatElapsed(elapsed)}
         </span>
-        <span className="text-[12.5px] font-semibold text-[#2AC57A]">{phase === "queued" ? "En cola" : PHASES.find((p) => p.id === phase)?.label}</span>
+        <span className="text-[0.7812rem] font-semibold text-[#2AC57A]">{phase === "queued" ? "En cola" : PHASES.find((p) => p.id === phase)?.label}</span>
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-1.5">
@@ -65,23 +65,23 @@ export function UploadProgress({ phase, progress, sizeBytes, estimate = null }: 
                   <div className="h-full rounded-full bg-[#22B16B] transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${fill}%` }} />
                 )}
               </div>
-              <p className={`mt-1 text-[11.5px] font-semibold ${active ? "text-white" : fill === 100 ? "text-[#2AC57A]" : "text-[#6F6F6F]"}`}>{label}</p>
+              <p className={`mt-1 text-[0.7188rem] font-semibold ${active ? "text-white" : fill === 100 ? "text-[#2AC57A]" : "text-[#6F6F6F]"}`}>{label}</p>
             </div>
           );
         })}
       </div>
 
       {phase === "uploading" && (
-        <p className="mt-2 text-[12.5px] tabular-nums text-[#BBBBBB]">
+        <p className="mt-2 text-[0.7812rem] tabular-nums text-[#BBBBBB]">
           {formatMegabytes(loaded)} de {formatMegabytes(sizeBytes)}
           {rate !== null && <> · {formatRate(rate)}</>}
           {eta !== null && <> · {formatEta(eta)}</>}
         </p>
       )}
-      {phase === "checking" && <p className="mt-2 text-[12.5px] text-[#BBBBBB]">Verificando que el archivo está entero antes de enviarlo…</p>}
-      {phase === "queued" && <p className="mt-2 text-[12.5px] text-[#BBBBBB]">{QUEUED_NOTE}</p>}
+      {phase === "checking" && <p className="mt-2 text-[0.7812rem] text-[#BBBBBB]">Verificando que el archivo está entero antes de enviarlo…</p>}
+      {phase === "queued" && <p className="mt-2 text-[0.7812rem] text-[#BBBBBB]">{QUEUED_NOTE}</p>}
       {phase === "processing" && (
-        <p className="mt-2 text-[12.5px] tabular-nums text-[#BBBBBB]">
+        <p className="mt-2 text-[0.7812rem] tabular-nums text-[#BBBBBB]">
           {estimate
             ? estimate.remainingSeconds > 0 ? `Quedan ${formatEta(estimate.remainingSeconds).replace("≈ ", "unos ")} · ` : "Ya casi está · "
             : null}

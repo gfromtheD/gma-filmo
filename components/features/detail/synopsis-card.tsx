@@ -53,18 +53,18 @@ export function SynopsisCard({ movie, expanded, onToggle, targetHeight }: Synops
         expanded={expanded}
         onToggle={onToggle}
         targetHeight={targetHeight}
-        className="whitespace-pre-line break-words text-[15px] leading-[1.7] text-white"
+        className="whitespace-pre-line break-words text-[0.9375rem] leading-[1.7] text-white"
       />
 
       {/* Aviso de IA + invitación a proponer una sinopsis mejor */}
       {sent ? (
-        <p className="mt-4 flex items-center gap-2 text-[13px] font-semibold text-[#22B16B]">
+        <p className="mt-4 flex items-center gap-2 text-[0.8125rem] font-semibold text-[#22B16B]">
           <Check size={16} strokeWidth={2} aria-hidden="true" />
           Gracias por tu aportación: la revisaremos pronto.
         </p>
       ) : (
         <>
-          <p className="mt-4 text-[11px] leading-[1.5] text-[#7C7C7C]">
+          <p className="mt-4 text-[0.6875rem] leading-[1.5] text-[#7C7C7C]">
             <span>Sinopsis generada con IA.</span>{" "}
             ¿No encaja con el corto?{" "}
             <button
@@ -78,29 +78,29 @@ export function SynopsisCard({ movie, expanded, onToggle, targetHeight }: Synops
           </p>
 
           {open && (
-            <div className="mt-4 flex flex-col gap-3 rounded-[12px] border border-white/10 bg-black/30 p-4">
+            <div className="mt-4 flex flex-col gap-3 rounded-[0.75rem] border border-white/10 bg-black/30 p-4">
               <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 aria-label="Tu propuesta de sinopsis"
                 placeholder="Escribe aquí la sinopsis correcta para este corto…"
                 rows={4}
-                className="w-full resize-none rounded-[8px] border border-white/10 bg-gma-surface px-3 py-2.5 text-base leading-[1.6] text-[#DDE3DF] placeholder-[#7C7C7C] outline-none transition-colors focus:border-[#22B16B]/60 sm:text-[14px]"
+                className="w-full resize-none rounded-[0.5rem] border border-white/10 bg-gma-surface px-3 py-2.5 text-base leading-[1.6] text-[#DDE3DF] placeholder-[#7C7C7C] outline-none transition-colors focus:border-[#22B16B]/60 sm:text-[0.875rem]"
               />
-              {error && <p role="alert" className="text-[12px] text-[#ff7b7b]">{error}</p>}
+              {error && <p role="alert" className="text-[0.75rem] text-[#ff7b7b]">{error}</p>}
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => void submit()}
                   disabled={!text.trim() || sending}
-                  className="min-h-10 rounded-[4px] bg-[#22B16B] px-5 py-1.5 text-[13px] font-bold text-[#03200F] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-10 rounded-[0.25rem] bg-[#22B16B] px-5 py-1.5 text-[0.8125rem] font-bold text-[#03200F] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {sending ? "Enviando…" : "Enviar propuesta"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="min-h-10 rounded-[4px] px-4 py-1.5 text-[13px] font-semibold text-[#BBBBBB] transition-colors hover:text-white"
+                  className="min-h-10 rounded-[0.25rem] px-4 py-1.5 text-[0.8125rem] font-semibold text-[#BBBBBB] transition-colors hover:text-white"
                 >
                   Cancelar
                 </button>

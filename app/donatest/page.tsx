@@ -135,14 +135,14 @@ function LoginGate({
       >
         <div className="mb-5 flex items-start justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "#22B16B" }}>
-              GMA Filmo
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-widest" style={{ color: "#22B16B" }}>
+              Manzoo
             </p>
-            <h2 className="mt-1 text-[18px] font-bold leading-snug text-white">
+            <h2 className="mt-1 text-[1.125rem] font-bold leading-snug text-white">
               Para donar en {platform}
             </h2>
-            <p className="mt-1 text-[13px]" style={{ color: "#7C7C7C" }}>
-              Inicia sesión con tu cuenta GMA primero.
+            <p className="mt-1 text-[0.8125rem]" style={{ color: "#7C7C7C" }}>
+              Inicia sesión con tu cuenta Manzoo primero.
             </p>
           </div>
           <button
@@ -159,15 +159,15 @@ function LoginGate({
           type="button"
           onClick={() => void onGoogleLogin()}
           disabled={loading}
-          className="flex w-full items-center justify-center gap-3 rounded-[4px] border border-white/12 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/[0.07] disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-3 rounded-[0.25rem] border border-white/12 py-3.5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-white/[0.07] disabled:opacity-50"
           style={{ background: "rgba(255,255,255,0.04)" }}
         >
           <GoogleIcon />
           {loading ? "Redirigiendo…" : "Continuar con Google"}
         </button>
 
-        <p className="mt-4 text-center text-[12px]" style={{ color: "#3A4A5E" }}>
-          Tu cuenta GMA verifica que eres parte de la comunidad
+        <p className="mt-4 text-center text-[0.75rem]" style={{ color: "#3A4A5E" }}>
+          Tu cuenta Manzoo verifica que eres parte de la comunidad
         </p>
       </motion.div>
     </motion.div>
@@ -231,13 +231,13 @@ export default function DonaTestPage() {
             flexShrink: 0,
           }}
         >
-          {/* GMA badge top-right */}
+          {/* Manzoo badge top-right */}
           <div className="absolute right-4 top-4">
             <span
-              className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
+              className="rounded-full px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-wider"
               style={{ background: "rgba(34,177,107,0.15)", color: "#22B16B", border: "1px solid rgba(34,177,107,0.25)" }}
             >
-              GMA Filmo
+              Manzoo
             </span>
           </div>
         </div>
@@ -246,7 +246,7 @@ export default function DonaTestPage() {
         <div className="relative px-5" style={{ marginTop: -44 }}>
           {/* Avatar */}
           <div
-            className="h-[88px] w-[88px] overflow-hidden rounded-full border-4"
+            className="h-[5.5rem] w-[5.5rem] overflow-hidden rounded-full border-4"
             style={{ borderColor: "var(--gma-surface-2)" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -258,11 +258,11 @@ export default function DonaTestPage() {
           </div>
 
           <div className="mt-3">
-            <h1 className="text-[22px] font-extrabold text-white">Carlos Mendoza</h1>
-            <p className="mt-0.5 text-[13px] font-medium" style={{ color: "#22B16B" }}>
+            <h1 className="text-[1.375rem] font-extrabold text-white">Carlos Mendoza</h1>
+            <p className="mt-0.5 text-[0.8125rem] font-medium" style={{ color: "#22B16B" }}>
               @carlos.mendoza
             </p>
-            <p className="mt-3 text-[14px] leading-relaxed" style={{ color: "#999999" }}>
+            <p className="mt-3 text-[0.875rem] leading-relaxed" style={{ color: "#999999" }}>
               Documentalista independiente. Cuento historias que otros prefieren
               no ver. Cada contribución hace posible el próximo proyecto.
             </p>
@@ -278,7 +278,7 @@ export default function DonaTestPage() {
         {/* ── Donation section (fills remaining space) ─────────────────── */}
         <div className="flex flex-1 flex-col px-5 pt-5 pb-8">
           <p
-            className="mb-4 text-[11px] font-semibold uppercase tracking-widest"
+            className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-widest"
             style={{ color: "#585858" }}
           >
             Apoya el trabajo de Carlos
@@ -298,10 +298,10 @@ export default function DonaTestPage() {
               >
                 {opt.logo}
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-bold" style={{ color: opt.labelColor }}>
+                  <p className="text-[0.9375rem] font-bold" style={{ color: opt.labelColor }}>
                     {opt.name}
                   </p>
-                  <p className="truncate text-[12px]" style={{ color: "#686868" }}>
+                  <p className="truncate text-[0.75rem]" style={{ color: "#686868" }}>
                     {opt.detail}
                   </p>
                 </div>
@@ -322,8 +322,8 @@ export default function DonaTestPage() {
 
           {/* Spacer + footer pinned to bottom */}
           <div className="mt-auto pt-10">
-            <p className="text-center text-[11px]" style={{ color: "#2A3A4A" }}>
-              Página de prueba — GMA Filmo
+            <p className="text-center text-[0.6875rem]" style={{ color: "#2A3A4A" }}>
+              Página de prueba — Manzoo
             </p>
           </div>
         </div>

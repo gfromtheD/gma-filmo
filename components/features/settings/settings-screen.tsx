@@ -25,11 +25,11 @@ import { UsernameField } from "./username-field";
 type Feedback = { readonly text: string; readonly danger?: boolean } | null;
 
 const GLASS =
-  "rounded-[22px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.012))] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl";
+  "rounded-[1.375rem] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.012))] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl";
 const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-[4px] bg-white/[0.07] px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/[0.13] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center rounded-[0.25rem] bg-white/[0.07] px-4 text-[0.8438rem] font-semibold text-white transition-colors hover:bg-white/[0.13] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
 const DANGER_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#ff5252]/12 px-4 text-[13.5px] font-semibold text-[#ff7b7b] transition-colors hover:bg-[#ff5252]/22 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center rounded-[0.25rem] bg-[#ff5252]/12 px-4 text-[0.8438rem] font-semibold text-[#ff7b7b] transition-colors hover:bg-[#ff5252]/22 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
 
 function formatMemberSince(date: Date | null): string {
   return date ? date.toLocaleDateString("es-ES", { month: "long", year: "numeric" }) : "";
@@ -38,10 +38,10 @@ function formatMemberSince(date: Date | null): string {
 /** Una fila del pliego de ajustes: qué es a la izquierda, el control a la derecha (apilado en móvil). */
 function Row({ title, description, centered = false, children }: { readonly title: string; readonly description: string; readonly centered?: boolean; readonly children: ReactNode }) {
   return (
-    <div className={`grid gap-4 px-5 py-6 sm:px-7 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8 ${centered ? "md:items-center" : ""}`}>
+    <div className={`grid gap-4 px-5 py-6 sm:px-7 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-8 ${centered ? "md:items-center" : ""}`}>
       <div>
-        <h3 className="text-[15.5px] font-semibold text-white">{title}</h3>
-        <p className="mt-1 text-[13px] leading-5 text-[#8A8A8A]">{description}</p>
+        <h3 className="text-[0.9688rem] font-semibold text-white">{title}</h3>
+        <p className="mt-1 text-[0.8125rem] leading-5 text-[#8A8A8A]">{description}</p>
       </div>
       <div className="min-w-0 md:pt-0.5">{children}</div>
     </div>
@@ -67,7 +67,7 @@ function LockedRow({ title, description, buttonLabel, lock, onLocked }: {
       {/* Un solo candado, grande, en el hueco de la derecha; el botón no repite el icono. */}
       <div className="flex items-center justify-between gap-4 md:justify-end md:gap-5">
         <button type="button" onClick={() => onLocked(lock)} className={`${BUTTON} min-w-44`}>{buttonLabel}</button>
-        <span aria-label="Requiere cuenta" role="img" className="flex size-11 shrink-0 items-center justify-center rounded-[4px] bg-white/[0.06] text-[#9AA39E]">
+        <span aria-label="Requiere cuenta" role="img" className="flex size-11 shrink-0 items-center justify-center rounded-[0.25rem] bg-white/[0.06] text-[#9AA39E]">
           <Lock width={22} height={22} strokeWidth={1.8} aria-hidden="true" />
         </span>
       </div>
@@ -80,7 +80,7 @@ function FeedbackText({ feedback }: { readonly feedback: Feedback }) {
     <AnimatePresence>
       {feedback && (
         <motion.p role="status" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-          className={`mt-2 text-[12.5px] ${feedback.danger ? "text-[#ff7b7b]" : "text-[#5FD39A]"}`}>
+          className={`mt-2 text-[0.7812rem] ${feedback.danger ? "text-[#ff7b7b]" : "text-[#5FD39A]"}`}>
           {feedback.text}
         </motion.p>
       )}
@@ -105,9 +105,9 @@ function EmailRow({ email }: { readonly email: string | null }) {
   }
 
   return (
-    <Row title="Correo electrónico" description="Con el que entras en GMA Filmo y recibes los avisos de tu cuenta.">
+    <Row title="Correo electrónico" description="Con el que entras en Manzoo y recibes los avisos de tu cuenta.">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="min-w-0 break-all text-[14.5px] text-[#D0D0D0]">{email ?? "—"}</span>
+        <span className="min-w-0 break-all text-[0.9062rem] text-[#D0D0D0]">{email ?? "—"}</span>
         <button type="button" onClick={() => { setIsEditing((v) => !v); setFeedback(null); }} className={BUTTON}>
           {isEditing ? "Cancelar" : "Cambiar"}
         </button>
@@ -117,8 +117,8 @@ function EmailRow({ email }: { readonly email: string | null }) {
           <motion.form onSubmit={(e) => void handleSubmit(e)} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }} className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input type="email" autoFocus required value={value} onChange={(e) => setValue(e.target.value)} placeholder="nuevo@correo.com" aria-label="Nuevo correo"
-              className="min-w-0 flex-1 rounded-[10px] border border-white/15 bg-black/40 px-3.5 py-2.5 text-base text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B] sm:text-[14px]" />
-            <button type="submit" className="min-h-11 rounded-[4px] bg-[#22B16B] px-5 text-[13.5px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A]">
+              className="min-w-0 flex-1 rounded-[0.625rem] border border-white/15 bg-black/40 px-3.5 py-2.5 text-base text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B] sm:text-[0.875rem]" />
+            <button type="submit" className="min-h-11 rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.8438rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A]">
               Enviar enlace
             </button>
           </motion.form>
@@ -176,28 +176,28 @@ function DeleteAccountCard() {
   }
 
   return (
-    <section aria-labelledby="eliminar-cuenta" className="rounded-[22px] border border-[#ff5252]/20 bg-[#ff5252]/[0.04] px-5 py-6 sm:px-7">
-      <div className="grid gap-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8">
+    <section aria-labelledby="eliminar-cuenta" className="rounded-[1.375rem] border border-[#ff5252]/20 bg-[#ff5252]/[0.04] px-5 py-6 sm:px-7">
+      <div className="grid gap-4 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-8">
         <div>
-          <h2 id="eliminar-cuenta" className="text-[15.5px] font-semibold text-white">Eliminar cuenta</h2>
-          <p className="mt-1 text-[13px] leading-5 text-[#8A8A8A]">Borra tu cuenta y todos tus datos para siempre.</p>
+          <h2 id="eliminar-cuenta" className="text-[0.9688rem] font-semibold text-white">Eliminar cuenta</h2>
+          <p className="mt-1 text-[0.8125rem] leading-5 text-[#8A8A8A]">Borra tu cuenta y todos tus datos para siempre.</p>
         </div>
         <div className="min-w-0">
           {!isConfirming ? (
             <button type="button" onClick={() => { setIsConfirming(true); setInput(""); setFeedback(null); }} className={DANGER_BUTTON}>Eliminar mi cuenta</button>
           ) : (
             <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-3">
-              <p className="text-[13.5px] leading-5 text-[#ffb3b3]">
+              <p className="text-[0.8438rem] leading-5 text-[#ffb3b3]">
                 Se borrarán tus listas, tu historial, tus valoraciones, tus comentarios y tu cuenta. No se puede deshacer.
                 Escribe <strong className="font-bold text-white">eliminar cuenta</strong> para confirmar.
               </p>
               <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="eliminar cuenta" aria-label="Escribe eliminar cuenta para confirmar"
-                className="w-full rounded-[10px] border border-white/15 bg-black/40 px-3.5 py-2.5 text-base text-white placeholder-[#5A5A5A] outline-none focus:border-[#ff5252] sm:text-[14px]" />
+                className="w-full rounded-[0.625rem] border border-white/15 bg-black/40 px-3.5 py-2.5 text-base text-white placeholder-[#5A5A5A] outline-none focus:border-[#ff5252] sm:text-[0.875rem]" />
               <div className="flex flex-wrap justify-end gap-2">
                 <button type="button" disabled={isDeleting} onClick={() => { setIsConfirming(false); setInput(""); setFeedback(null); }}
-                  className="min-h-11 rounded-[4px] px-4 text-[13.5px] font-semibold text-[#C4C4C4] hover:text-white disabled:opacity-40">Cancelar</button>
+                  className="min-h-11 rounded-[0.25rem] px-4 text-[0.8438rem] font-semibold text-[#C4C4C4] hover:text-white disabled:opacity-40">Cancelar</button>
                 <button type="button" disabled={isDeleting || !canDelete} onClick={() => void handleDelete()}
-                  className="min-h-11 rounded-[4px] bg-[#ff5252] px-5 text-[13.5px] font-bold text-white transition-colors hover:bg-[#ff6b6b] disabled:opacity-40">
+                  className="min-h-11 rounded-[0.25rem] bg-[#ff5252] px-5 text-[0.8438rem] font-bold text-white transition-colors hover:bg-[#ff6b6b] disabled:opacity-40">
                   {isDeleting ? "Eliminando…" : "Eliminar para siempre"}
                 </button>
               </div>
@@ -212,9 +212,9 @@ function DeleteAccountCard() {
 
 const SUBTITLE_SIZES: readonly { id: SubtitleSize; label: string }[] = [{ id: "s", label: "Pequeño" }, { id: "m", label: "Mediano" }, { id: "l", label: "Grande" }];
 const SUBTITLE_BACKGROUNDS: readonly { id: SubtitleBackground; label: string }[] = [{ id: "shadow", label: "Sombra" }, { id: "box", label: "Caja" }, { id: "none", label: "Nada" }];
-const PREVIEW_SIZE: Record<SubtitleSize, string> = { s: "text-[13px]", m: "text-[16px]", l: "text-[21px]" };
+const PREVIEW_SIZE: Record<SubtitleSize, string> = { s: "text-[0.8125rem]", m: "text-[1rem]", l: "text-[1.3125rem]" };
 const PREVIEW_BACKGROUND: Record<SubtitleBackground, string> = {
-  shadow: "[text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_6px_rgba(0,0,0,0.8)]",
+  shadow: "[text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_0.375rem_rgba(0,0,0,0.8)]",
   box: "bg-black/80 px-2 py-0.5",
   none: "",
 };
@@ -224,21 +224,21 @@ function SubtitlesRow() {
   return (
     <Row title="Subtítulos" description="Cómo se ven y si salen puestos al empezar una obra que los tenga. Siempre puedes cambiarlo desde el reproductor.">
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[14px] text-[#D0D0D0]">Ponerlos al empezar</span>
+        <span className="text-[0.875rem] text-[#D0D0D0]">Ponerlos al empezar</span>
         <Switch label="Poner los subtítulos al empezar" checked={prefs.subtitlesOn} onChange={(v) => set("subtitlesOn", v)} />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="flex items-center gap-3">
-          <span className="text-[13px] text-[#8A8A8A]">Tamaño</span>
+          <span className="text-[0.8125rem] text-[#8A8A8A]">Tamaño</span>
           <Segmented label="Tamaño de los subtítulos" value={prefs.subtitleSize} options={SUBTITLE_SIZES} onChange={(v) => set("subtitleSize", v)} />
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[13px] text-[#8A8A8A]">Fondo</span>
+          <span className="text-[0.8125rem] text-[#8A8A8A]">Fondo</span>
           <Segmented label="Fondo de los subtítulos" value={prefs.subtitleBackground} options={SUBTITLE_BACKGROUNDS} onChange={(v) => set("subtitleBackground", v)} />
         </div>
       </div>
-      <div aria-hidden="true" className="relative mt-4 flex aspect-[21/7] items-end justify-center overflow-hidden rounded-[14px] bg-[radial-gradient(120%_120%_at_30%_10%,#3d5a4a_0%,#16231c_45%,#070b09_100%)] p-4">
-        <span className={`rounded-[3px] text-center font-semibold leading-snug text-white transition-all duration-200 ${PREVIEW_SIZE[prefs.subtitleSize]} ${PREVIEW_BACKGROUND[prefs.subtitleBackground]}`}>
+      <div aria-hidden="true" className="relative mt-4 flex aspect-[21/7] items-end justify-center overflow-hidden rounded-[0.875rem] bg-[radial-gradient(120%_120%_at_30%_10%,#3d5a4a_0%,#16231c_45%,#070b09_100%)] p-4">
+        <span className={`rounded-[0.1875rem] text-center font-semibold leading-snug text-white transition-all duration-200 ${PREVIEW_SIZE[prefs.subtitleSize]} ${PREVIEW_BACKGROUND[prefs.subtitleBackground]}`}>
           —¿Adónde van todos esos pájaros?
         </span>
       </div>
@@ -263,18 +263,18 @@ function HistoryRow() {
   return (
     <Row title="Historial" description="Lo que ves se guarda para que puedas seguir donde lo dejaste. Es de este perfil.">
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[14px] text-[#D0D0D0]">{prefs.pauseHistory ? "En pausa en este navegador" : "Guardando lo que ves"}</span>
+        <span className="text-[0.875rem] text-[#D0D0D0]">{prefs.pauseHistory ? "En pausa en este navegador" : "Guardando lo que ves"}</span>
         <Switch label="Pausar el historial" checked={prefs.pauseHistory} onChange={(v) => set("pauseHistory", v)} />
       </div>
-      <p className="mt-1 text-[12.5px] text-[#7C7C7C]">Con el historial en pausa no se apunta nada nuevo, ni en «Seguir viendo».</p>
+      <p className="mt-1 text-[0.7812rem] text-[#7C7C7C]">Con el historial en pausa no se apunta nada nuevo, ni en «Seguir viendo».</p>
       <div className="mt-3">
         {!isConfirming ? (
           <button type="button" onClick={() => { setIsConfirming(true); setFeedback(null); }} className={BUTTON}>Borrar historial</button>
         ) : (
-          <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-2 text-[13.5px] text-[#D0D0D0]">
+          <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-2 text-[0.8438rem] text-[#D0D0D0]">
             ¿Borrar todo lo visto de este perfil?
-            <button type="button" onClick={() => setIsConfirming(false)} className="min-h-10 rounded-[4px] px-3 font-semibold text-[#A8A8A8] hover:text-white">No</button>
-            <button type="button" onClick={() => void handleClear()} className="min-h-10 rounded-[4px] bg-white px-4 font-bold text-[#06170E] hover:bg-white/90">Borrar</button>
+            <button type="button" onClick={() => setIsConfirming(false)} className="min-h-10 rounded-[0.25rem] px-3 font-semibold text-[#A8A8A8] hover:text-white">No</button>
+            <button type="button" onClick={() => void handleClear()} className="min-h-10 rounded-[0.25rem] bg-white px-4 font-bold text-[#06170E] hover:bg-white/90">Borrar</button>
           </motion.div>
         )}
         <FeedbackText feedback={feedback} />
@@ -326,18 +326,18 @@ function DataExportRow() {
         {isChoosing && (
           <motion.div role="group" aria-label="Elige el formato de la descarga"
             initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
-            <p className="text-[13.5px] font-semibold text-white">¿En qué formato lo quieres?</p>
+            <p className="text-[0.8438rem] font-semibold text-white">¿En qué formato lo quieres?</p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {EXPORT_FORMATS.map((option) => (
                 <button key={option.id} type="button" disabled={exporting !== null} onClick={() => void handleExport(option.id)}
-                  className="rounded-[14px] border border-white/10 bg-white/[0.04] p-3.5 text-left transition-colors hover:border-[#22B16B]/60 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50">
-                  <span className="block text-[14.5px] font-semibold text-white">{exporting === option.id ? "Preparando…" : option.title}</span>
-                  <span className="mt-1 block text-[12.5px] leading-5 text-[#8A8A8A]">{option.explanation}</span>
+                  className="rounded-[0.875rem] border border-white/10 bg-white/[0.04] p-3.5 text-left transition-colors hover:border-[#22B16B]/60 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50">
+                  <span className="block text-[0.9062rem] font-semibold text-white">{exporting === option.id ? "Preparando…" : option.title}</span>
+                  <span className="mt-1 block text-[0.7812rem] leading-5 text-[#8A8A8A]">{option.explanation}</span>
                 </button>
               ))}
             </div>
             <button type="button" disabled={exporting !== null} onClick={() => setIsChoosing(false)}
-              className="mt-2 min-h-10 rounded-[4px] px-3 text-[13px] font-semibold text-[#A8A8A8] hover:text-white disabled:opacity-50">Cancelar</button>
+              className="mt-2 min-h-10 rounded-[0.25rem] px-3 text-[0.8125rem] font-semibold text-[#A8A8A8] hover:text-white disabled:opacity-50">Cancelar</button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -378,7 +378,7 @@ function CreatorNotificationsRow() {
   return (
     <Row title="Notificaciones" description="Te avisamos en el menú de tu cuenta cuando alguien valora una de tus obras.">
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[14px] text-[#D0D0D0]">{isEnabled ? "Avisarme de las valoraciones" : "Sin avisos de valoraciones"}</span>
+        <span className="text-[0.875rem] text-[#D0D0D0]">{isEnabled ? "Avisarme de las valoraciones" : "Sin avisos de valoraciones"}</span>
         <Switch label="Avisarme cuando valoren mis obras" checked={isEnabled} onChange={(v) => void handleChange(v)} />
       </div>
       <FeedbackText feedback={feedback} />
@@ -387,7 +387,7 @@ function CreatorNotificationsRow() {
 }
 
 function SectionTitle({ children }: { readonly children: ReactNode }) {
-  return <h2 className="mt-3 px-1 text-[13.5px] font-semibold text-[#8A8A8A]">{children}</h2>;
+  return <h2 className="mt-3 px-1 text-[0.8438rem] font-semibold text-[#8A8A8A]">{children}</h2>;
 }
 
 /** Cabecera con el perfil activo: editarlo aquí mismo o cambiar a otro perfil. */
@@ -417,14 +417,14 @@ function ProfileCard() {
       <section aria-label="Tu perfil" className={`${GLASS} relative overflow-clip p-5 sm:p-7`}>
         <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 size-64 rounded-full opacity-40 blur-3xl" style={{ background: avatarColor }} />
         <div className="relative flex flex-wrap items-center gap-5">
-          <div className="size-[72px] shrink-0 overflow-hidden rounded-full ring-2 ring-white/10">
+          <div className="size-[4.5rem] shrink-0 overflow-hidden rounded-full ring-2 ring-white/10">
             <ProfileAvatar name={displayName} color={avatarColor} url={avatarImageUrl || null} iconId={avatarIconId || null} size="fill" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="break-words text-[22px] font-semibold leading-tight text-white">{displayName}</p>
-            {profile.username && <p className="mt-0.5 break-all text-[14px] font-medium text-[#5FD39A]">{formatHandle(profile.username)}</p>}
-            <p className="mt-1 text-[13.5px] text-[#8A8A8A]">
-              {isSubProfile ? "Perfil de tu cuenta" : profile.memberSince ? `En GMA Filmo desde ${formatMemberSince(profile.memberSince)}` : "Perfil principal"}
+            <p className="break-words text-[1.375rem] font-semibold leading-tight text-white">{displayName}</p>
+            {profile.username && <p className="mt-0.5 break-all text-[0.875rem] font-medium text-[#5FD39A]">{formatHandle(profile.username)}</p>}
+            <p className="mt-1 text-[0.8438rem] text-[#8A8A8A]">
+              {isSubProfile ? "Perfil de tu cuenta" : profile.memberSince ? `En Manzoo desde ${formatMemberSince(profile.memberSince)}` : "Perfil principal"}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -443,12 +443,12 @@ function GuestProfileCard({ onLocked }: { readonly onLocked: OnLocked }) {
     <section aria-label="Tu perfil" className={`${GLASS} relative overflow-clip p-5 sm:p-7`}>
       <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 size-64 rounded-full bg-[#5B3FD1] opacity-30 blur-3xl" />
       <div className="relative flex flex-wrap items-center gap-5">
-        <div className="flex size-[72px] shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[#C4C4C4] ring-2 ring-white/10">
+        <div className="flex size-[4.5rem] shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[#C4C4C4] ring-2 ring-white/10">
           <User width={32} height={32} strokeWidth={1.6} aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[22px] font-semibold leading-tight text-white">Invitado</p>
-          <p className="mt-1 max-w-md text-[13.5px] leading-5 text-[#8A8A8A]">
+          <p className="text-[1.375rem] font-semibold leading-tight text-white">Invitado</p>
+          <p className="mt-1 max-w-md text-[0.8438rem] leading-5 text-[#8A8A8A]">
             Estás explorando sin cuenta. Crea una, gratis, para tener tu perfil, tu lista y tu historial.
           </p>
         </div>
@@ -457,7 +457,7 @@ function GuestProfileCard({ onLocked }: { readonly onLocked: OnLocked }) {
             <Lock width={15} height={15} strokeWidth={2} aria-hidden="true" />
             Editar perfil
           </button>
-          <Link href="/?login=1" className="inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#22B16B] px-5 text-[13.5px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white">
+          <Link href="/?login=1" className="inline-flex min-h-11 items-center justify-center rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.8438rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white">
             Iniciar sesión
           </Link>
         </div>
@@ -485,10 +485,10 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
 
   return (
     <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}
-      className="mx-auto flex max-w-[900px] flex-col gap-5 px-4 pb-24 pt-10 sm:px-6">
+      className="mx-auto flex max-w-[56.25rem] flex-col gap-5 px-4 pb-24 pt-10 sm:px-6">
       <motion.header variants={rise} className="mb-2">
-        <h1 className="text-[30px] font-semibold leading-tight text-white sm:text-[36px]">Configuración</h1>
-        <p className="mt-1.5 text-[15px] text-[#A8A8A8]">Tu perfil, tu cuenta y cómo se comporta GMA Filmo contigo.</p>
+        <h1 className="text-[1.875rem] font-semibold leading-tight text-white sm:text-[2.25rem]">Configuración</h1>
+        <p className="mt-1.5 text-[0.9375rem] text-[#A8A8A8]">Tu perfil, tu cuenta y cómo se comporta Manzoo contigo.</p>
       </motion.header>
 
       <motion.div variants={rise}>{isGuest ? <GuestProfileCard onLocked={setLock} /> : <ProfileCard />}</motion.div>
@@ -501,7 +501,7 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
               description="Tu @ es público: es como te ven los demás en comentarios y valoraciones. Tu nombre personal solo lo ves tú."
               lock={{ title: "Inicia sesión para elegir tu @", description: "Tu @ es lo que ven los demás en tus comentarios y valoraciones. Para tenerlo necesitas una cuenta." }} />
             <LockedRow title="Correo electrónico" buttonLabel="Añadir correo" onLocked={setLock}
-              description="Con el que entras en GMA Filmo y recibes los avisos de tu cuenta."
+              description="Con el que entras en Manzoo y recibes los avisos de tu cuenta."
               lock={{ title: "Inicia sesión para gestionar tu correo", description: "El correo es el de tu cuenta: sin cuenta, todavía no hay ninguno que cambiar." }} />
             <LockedRow title="Contraseña" buttonLabel="Crear contraseña" onLocked={setLock}
               description="Cámbiala aquí mismo, sin esperar ningún correo."
@@ -526,7 +526,7 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
         <SubtitlesRow />
         <Row title="Vistas previas" description="Reproduce el tráiler de la portada al cabo de unos segundos. Nunca se activa si tu dispositivo pide reducir el movimiento o ahorrar datos.">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-[14px] text-[#D0D0D0]">{prefs.autoPreviews ? "Activadas" : "Desactivadas"}</span>
+            <span className="text-[0.875rem] text-[#D0D0D0]">{prefs.autoPreviews ? "Activadas" : "Desactivadas"}</span>
             <Switch label="Reproducir vistas previas" checked={prefs.autoPreviews} onChange={(v) => set("autoPreviews", v)} />
           </div>
         </Row>

@@ -17,7 +17,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/_next/") ||
     pathname === "/intro-gma-v6.mp4" ||
     pathname.startsWith("/favicon") ||
-    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2?|mp3)$/.test(pathname)
+    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2?|mp3|webmanifest)$/.test(pathname)
   ) {
     return NextResponse.next();
   }
@@ -101,6 +101,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|webmanifest)$).*)",
   ],
 };

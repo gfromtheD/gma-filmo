@@ -1,7 +1,7 @@
 import { socialUrl } from "@/lib/social-links";
 
 /**
- * Redes oficiales de GMA Filmo / Generación Maldita para el pie de página.
+ * Redes oficiales de Manzoo / Generación Maldita para el pie de página.
  *
  * X e Instagram son las que enlaza la web de Generación Maldita (generacionmaldita.com). TikTok y YouTube se activan
  * al definir `NEXT_PUBLIC_SOCIAL_TIKTOK` y `NEXT_PUBLIC_SOCIAL_YOUTUBE` (usuario con @ o dirección completa): hasta

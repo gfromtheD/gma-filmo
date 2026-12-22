@@ -11,7 +11,7 @@ export default function TerminosPage() {
       <div style={{ textAlign: "center", marginBottom: 64 }}>
         <Link href="/" style={{ display: "inline-block", marginBottom: 24, opacity: 0.9 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-gma.png" alt="GMA Filmo" width={140} height={44} style={{ height: 44, width: "auto" }} />
+          <img src="/images/logo-manzoo.svg" alt="Manzoo" width={76} height={56} style={{ height: "3.5rem", width: "auto" }} />
         </Link>
         <h1 style={{ fontSize: "clamp(36px, 6vw, 56px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, margin: 0 }}>
           Condiciones de uso
@@ -23,7 +23,7 @@ export default function TerminosPage() {
 
       {/* Intro */}
       <p style={{ fontSize: 15, lineHeight: 1.75, color: "#BBBBBB", marginBottom: 48, marginTop: 0 }}>
-        GMA Filmo es una plataforma gratuita y sin publicidad creada por Generación Maldita para que
+        Manzoo es una plataforma gratuita y sin publicidad creada por Generación Maldita para que
         directores, guionistas y creadores audiovisuales independientes puedan distribuir su obra y
         llegar a nuevos públicos. Estas condiciones explican cómo funciona, qué se espera de quienes
         la usan y qué responsabilidades asume cada parte. Intentamos ser lo más claros posible.
@@ -32,8 +32,8 @@ export default function TerminosPage() {
       {/* Sections */}
       <div style={{ display: "flex", flexDirection: "column", gap: 40, fontSize: 15, lineHeight: 1.75, color: "#BBBBBB" }}>
 
-        <Section title="1. Qué es GMA Filmo">
-          GMA Filmo es un servicio de distribución y descubrimiento de cine independiente. No producimos
+        <Section title="1. Qué es Manzoo">
+          Manzoo es un servicio de distribución y descubrimiento de cine independiente. No producimos
           contenido, no vendemos licencias y no obtenemos ningún beneficio económico de la plataforma.
           Somos un espacio: facilitamos que los creadores suban su obra y que el público la encuentre y
           disfrute de forma completamente gratuita.
@@ -48,23 +48,23 @@ export default function TerminosPage() {
         </Section>
 
         <Section title="3. Responsabilidad del creador sobre el contenido">
-          Cada creador es el único responsable del contenido que sube. Al publicar una obra en GMA Filmo,
+          Cada creador es el único responsable del contenido que sube. Al publicar una obra en Manzoo,
           el creador garantiza que es titular de todos los derechos necesarios —o dispone de las
-          autorizaciones pertinentes— para distribuirla en esta plataforma. GMA Filmo no verifica la
+          autorizaciones pertinentes— para distribuirla en esta plataforma. Manzoo no verifica la
           titularidad de los derechos de cada pieza antes de su publicación, por lo que cualquier
           reclamación derivada de infracciones de propiedad intelectual o de derechos de terceros es
           responsabilidad exclusiva del creador que subió el contenido.
         </Section>
 
         <Section title="4. Licencia que nos concedes al publicar">
-          Cuando subes contenido a GMA Filmo, nos concedes una licencia no exclusiva, gratuita y
+          Cuando subes contenido a Manzoo, nos concedes una licencia no exclusiva, gratuita y
           revocable para alojarlo, reproducirlo y distribuirlo dentro de la plataforma durante el tiempo
           que tu cuenta permanezca activa. Conservas todos tus derechos sobre tu obra. Nosotros no
-          podemos venderla, cederla a terceros ni explotarla fuera de GMA Filmo sin tu permiso expreso.
+          podemos venderla, cederla a terceros ni explotarla fuera de Manzoo sin tu permiso expreso.
         </Section>
 
         <Section title="5. Uso promocional opcional">
-          Si quieres que tu obra llegue a más gente, puedes autorizar que GMA Filmo use fragmentos o
+          Si quieres que tu obra llegue a más gente, puedes autorizar que Manzoo use fragmentos o
           clips de tu contenido en nuestras redes sociales oficiales con fines promocionales —siempre
           mencionando tu autoría. Esta autorización es completamente voluntaria, no forma parte de las
           condiciones de uso generales y puedes revocarla en cualquier momento desde la configuración de
@@ -72,19 +72,19 @@ export default function TerminosPage() {
         </Section>
 
         <Section title="6. Contenido prohibido y moderación">
-          GMA Filmo está pensada exclusivamente para obra audiovisual independiente: cortometrajes,
+          Manzoo está pensada exclusivamente para obra audiovisual independiente: cortometrajes,
           largometrajes, series, documentales y proyectos similares cuyos derechos pertenecen al
           creador. Está terminantemente prohibido subir contenido pornográfico, violento sin contexto
           artístico, que incite al odio, ilegal o que infrinja derechos de autor de terceros —incluyendo
           contenido de plataformas comerciales como Netflix, Prime o similares.
           <br /><br />
-          Contamos con un equipo de moderación humana que revisa el contenido publicado. GMA Filmo se
+          Contamos con un equipo de moderación humana que revisa el contenido publicado. Manzoo se
           reserva el derecho de retirar cualquier pieza sin previo aviso si considera que vulnera estas
           normas, así como de suspender o eliminar la cuenta del creador responsable.
         </Section>
 
         <Section title="7. Modelo de donaciones">
-          GMA Filmo no cobra al espectador, no cobra al creador ni se queda con un porcentaje de las
+          Manzoo no cobra al espectador, no cobra al creador ni se queda con un porcentaje de las
           donaciones. El sistema de donaciones es directo: los espectadores que quieran apoyar
           económicamente a un creador lo hacen a través de los enlaces que el propio creador facilita
           (PayPal, Patreon, Bitcoin u otros). Nosotros no gestionamos ni procesamos ningún pago. Todo
@@ -92,7 +92,7 @@ export default function TerminosPage() {
         </Section>
 
         <Section title="8. Cooperación con autoridades">
-          GMA Filmo no comparte datos de usuarios con terceros salvo cuando así lo exija una obligación
+          Manzoo no comparte datos de usuarios con terceros salvo cuando así lo exija una obligación
           legal o una orden judicial firme. Si una autoridad competente nos requiere información
           vinculada a un contenido potencialmente ilegal o a una infracción denunciada formalmente,
           cooperaremos dentro de lo que establezca la ley. El usuario que haga un uso indebido de la
@@ -101,8 +101,8 @@ export default function TerminosPage() {
 
         <Section title="9. Modificaciones de estas condiciones">
           Podemos actualizar estas condiciones cuando sea necesario. Si los cambios son significativos,
-          lo comunicaremos dentro de la plataforma con suficiente antelación. El uso continuado de GMA
-          Filmo tras la notificación implica la aceptación de los nuevos términos. Si no estás de
+          lo comunicaremos dentro de la plataforma con suficiente antelación. El uso continuado de Manzoo
+          tras la notificación implica la aceptación de los nuevos términos. Si no estás de
           acuerdo con los cambios, puedes eliminar tu cuenta desde la configuración.
         </Section>
 

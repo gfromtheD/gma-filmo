@@ -25,7 +25,7 @@ const gateway = 'http://127.0.0.1:4319';
 async function enterStudio(page: Page, password: string) {
   await page.goto('/');
   await page.waitForTimeout(800);
-  await page.getByRole('button', { name: 'Entrar a GMA Filmo' }).click();
+  await page.getByRole('button', { name: 'Entrar a Manzoo' }).click();
   await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).first().click();
   await page.getByRole('button', { name: 'Continuar con tu correo' }).click();
   await page.getByPlaceholder('Correo electrónico').fill('gma.creator-b@example.invalid');

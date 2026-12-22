@@ -82,7 +82,7 @@ export function ClampedText({ text, expanded, onToggle, targetHeight, className 
             type="button"
             onClick={onToggle}
             aria-expanded={expanded}
-            className="rounded-sm text-[13px] font-semibold text-[#22B16B] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="rounded-sm text-[0.8125rem] font-semibold text-[#22B16B] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {expanded ? "Menos" : "Más"}
           </button>

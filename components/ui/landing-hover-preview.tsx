@@ -7,7 +7,7 @@ import { SaveIcon } from "@/components/ui/save-icon";
 import { LoadingLabel } from "@/components/ui/loading-label";
 import { enterAsGuest } from "@/lib/auth/guest-access";
 import { workPath } from "@/lib/catalog/work-path";
-import { computePreviewLayout, previewWidth, type PreviewLayout } from "@/lib/hover-preview-layout";
+import { computePreviewLayout, interfaceUnit, previewWidth, type PreviewLayout } from "@/lib/hover-preview-layout";
 import type { MovieMedia } from "@/types/catalog";
 
 interface LandingHoverPreviewProps {
@@ -65,7 +65,7 @@ export function LandingHoverPreview({
     if (!panel) return;
     setPanelHeight(panel.offsetHeight);
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-    setLayout(computePreviewLayout(anchorBox, panel.offsetHeight, { width: window.innerWidth, height: window.innerHeight }, headerBottom));
+    setLayout(computePreviewLayout(anchorBox, panel.offsetHeight, { width: window.innerWidth, height: window.innerHeight }, headerBottom, interfaceUnit()));
   }, [anchorBox, item.numericId]);
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export function LandingHoverPreview({
     onRequestLogin();
   }
 
-  const width = layout?.width ?? previewWidth(anchorBox.width);
+  const width = layout?.width ?? previewWidth(anchorBox.width, interfaceUnit());
   const from = layout?.from;
   const transform = isClosing
     ? "translateY(-4px) scale(0.985)"
@@ -120,7 +120,7 @@ export function LandingHoverPreview({
       aria-label={`Vista previa: ${item.title}`}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="fixed z-[45] cursor-default select-none overflow-hidden rounded-[6px] text-white shadow-[0_18px_48px_rgba(0,0,0,0.7)] ring-1 ring-white/10 motion-reduce:!transition-none"
+      className="fixed z-[45] cursor-default select-none overflow-hidden rounded-[0.375rem] text-white shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] ring-1 ring-white/10 motion-reduce:!transition-none"
       style={{
         left: layout?.left ?? 0,
         top: layout?.top ?? 0,
@@ -161,7 +161,7 @@ export function LandingHoverPreview({
       >
         <div className="relative z-10 flex gap-2">
           <button type="button" onClick={() => void watchAsGuest()} disabled={guestLoading}
-            className="inline-flex h-10 flex-1 items-center justify-center rounded-[4px] bg-[#22B16B] px-4 text-[14px] font-bold leading-none text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60">
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-[0.25rem] bg-[#22B16B] px-4 text-[0.875rem] font-bold leading-none text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60">
             {guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Ver como invitado"}
           </button>
           <button type="button" onClick={requestSave} aria-label="Guardar en mi lista"
@@ -169,25 +169,25 @@ export function LandingHoverPreview({
             <SaveIcon saved={flashSaved} size={20} />
           </button>
         </div>
-        {guestError && <p role="alert" className="relative z-10 -mt-1 text-[12px] text-red-300">No se pudo entrar. Inténtalo de nuevo.</p>}
+        {guestError && <p role="alert" className="relative z-10 -mt-1 text-[0.75rem] text-red-300">No se pudo entrar. Inténtalo de nuevo.</p>}
 
-        <p className="relative z-10 self-start text-[15px] font-bold leading-tight">{item.title}</p>
+        <p className="relative z-10 self-start text-[0.9375rem] font-bold leading-tight">{item.title}</p>
 
-        <div className="flex flex-wrap items-center gap-2 text-[14px] font-medium">
+        <div className="flex flex-wrap items-center gap-2 text-[0.875rem] font-medium">
           <span>{meta.join(" · ")}</span>
         </div>
 
         {genres.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {genres.map((g) => (
-              <li key={g} className="rounded-[3px] border border-white/70 px-2 py-0.5 text-[11px] font-extrabold uppercase">
+              <li key={g} className="rounded-[0.1875rem] border border-white/70 px-2 py-0.5 text-[0.6875rem] font-extrabold uppercase">
                 {g}
               </li>
             ))}
           </ul>
         )}
 
-        {item.synopsis && <p className="line-clamp-5 text-[14px] leading-[1.5] text-[#DDE3DF]">{item.synopsis}</p>}
+        {item.synopsis && <p className="line-clamp-5 [@media(max-height:820px)]:line-clamp-3 text-[0.875rem] leading-[1.5] text-[#DDE3DF]">{item.synopsis}</p>}
       </div>
     </div>,
     document.body,

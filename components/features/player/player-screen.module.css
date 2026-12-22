@@ -1,24 +1,24 @@
 .screen {
   height: 100dvh;
-  --player-header-space: 80px;
-  --player-controls-space: 158px;
+  --player-header-space: 5rem;
+  --player-controls-space: 9.875rem;
 }
 
 .topBar {
-  padding-top: max(16px, env(safe-area-inset-top, 0px));
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
 }
 
 .bottomControls {
-  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
 }
 
 .pausedContent {
   bottom: calc(var(--player-controls-space) + env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 12px);
+  max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 0.75rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
@@ -35,23 +35,23 @@
 }
 
 .supportBanner {
-  top: calc(var(--player-header-space) + 8px);
-  max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 20px);
+  top: calc(var(--player-header-space) + 0.5rem);
+  max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 1.25rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
 
 .settingsPanel {
-  max-width: calc(100% - 32px);
-  max-height: calc(100dvh - 88px - env(safe-area-inset-bottom, 0px));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 5.5rem - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .autoplayPanel {
-  max-width: calc(100% - 32px);
-  max-height: calc(100dvh - 172px - env(safe-area-inset-bottom, 0px));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 10.75rem - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -61,59 +61,59 @@
   .topButton,
   .volumeButton,
   .dismissButton {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     flex-shrink: 0;
   }
 
   .scrubber,
   .volumeTrack,
   .brightnessTrack {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .settingsPanel button {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .creditName {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 2.75rem;
     align-items: center;
   }
 
   .speedOptions {
-    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    grid-template-columns: repeat(3, minmax(2.75rem, 1fr));
   }
 }
 
 @media (max-width: 767px), (max-height: 500px) {
   .screen {
-    --player-header-space: calc(76px + env(safe-area-inset-top, 0px));
-    --player-controls-space: 212px;
+    --player-header-space: calc(4.75rem + env(safe-area-inset-top, 0px));
+    --player-controls-space: 13.25rem;
   }
 
   .topBar {
-    gap: 4px;
-    padding: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
+    gap: 0.25rem;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.75rem, env(safe-area-inset-right, 0px)) 0.5rem max(0.75rem, env(safe-area-inset-left, 0px));
   }
 
   .topActions {
-    gap: 4px;
+    gap: 0.25rem;
   }
 
   .topButton,
   .playerButton,
   .volumeButton,
   .dismissButton {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     flex-shrink: 0;
   }
 
   .topTitle {
     max-width: 100%;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 
   .ccBadge {
@@ -121,7 +121,7 @@
   }
 
   .bottomControls {
-    padding: 0 max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    padding: 0 max(0.75rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
   }
 
   .timeRow {
@@ -129,13 +129,13 @@
   }
 
   .timeButton {
-    min-width: 64px;
-    min-height: 44px;
+    min-width: 4rem;
+    min-height: 2.75rem;
   }
 
   .playRow {
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 0.25rem;
     justify-content: center;
   }
 
@@ -145,7 +145,7 @@
   }
 
   .scrubber {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .volumeChip {
@@ -153,18 +153,18 @@
   }
 
   .volumeTrack {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .secondaryActions {
     min-width: 0;
-    gap: 4px;
+    gap: 0.25rem;
   }
 
   .secondaryActions button {
-    min-height: 44px;
-    padding-inline: 6px;
-    font-size: 10px;
+    min-height: 2.75rem;
+    padding-inline: 0.375rem;
+    font-size: 0.625rem;
     letter-spacing: 0.04em;
   }
 
@@ -173,35 +173,35 @@
   }
 
   .pausedContent {
-    padding: 0 16px;
+    padding: 0 1rem;
   }
 
   .creditName {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 2.75rem;
     align-items: center;
   }
 
   .speedOptions {
-    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    grid-template-columns: repeat(3, minmax(2.75rem, 1fr));
   }
 
   .supportBanner {
-    left: max(12px, env(safe-area-inset-left, 0px));
-    max-width: calc(100% - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px)));
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+    max-width: calc(100% - max(0.75rem, env(safe-area-inset-left, 0px)) - max(0.75rem, env(safe-area-inset-right, 0px)));
   }
 
   .pausedTitle {
-    font-size: clamp(26px, 6vw, 48px);
+    font-size: clamp(1.625rem, 6vw, 3rem);
   }
 
   .credits {
-    gap: 8px;
-    padding: 8px;
+    gap: 0.5rem;
+    padding: 0.5rem;
   }
 
   .creditsList {
-    gap: 10px;
+    gap: 0.625rem;
   }
 
   .creditsList > div {
@@ -210,19 +210,19 @@
   }
 
   .settingsPanel {
-    top: max(68px, calc(60px + env(safe-area-inset-top, 0px)));
-    right: max(12px, env(safe-area-inset-right, 0px));
-    max-height: calc(100dvh - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    top: max(4.25rem, calc(3.75rem + env(safe-area-inset-top, 0px)));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   }
 
   .settingsPanel button {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .autoplayPanel {
-    right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: calc(var(--player-controls-space) + env(safe-area-inset-bottom, 0px) + 8px);
-    max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 20px);
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--player-controls-space) + env(safe-area-inset-bottom, 0px) + 0.5rem);
+    max-height: calc(100dvh - var(--player-header-space) - var(--player-controls-space) - env(safe-area-inset-bottom, 0px) - 1.25rem);
   }
 
   .hint {
@@ -232,7 +232,7 @@
 
 @media (max-width: 479px) {
   .screen {
-    --player-header-space: calc(108px + env(safe-area-inset-top, 0px));
+    --player-header-space: calc(6.75rem + env(safe-area-inset-top, 0px));
   }
 
   .topBar {
@@ -256,32 +256,32 @@
 
   .settingsPanel {
     top: var(--player-header-space);
-    max-height: calc(100dvh - var(--player-header-space) - env(safe-area-inset-bottom, 0px) - 12px);
+    max-height: calc(100dvh - var(--player-header-space) - env(safe-area-inset-bottom, 0px) - 0.75rem);
   }
 }
 
 @media (max-height: 500px) {
   .pausedTitle {
-    font-size: clamp(26px, 4vw, 32px);
+    font-size: clamp(1.625rem, 4vw, 2rem);
   }
 
   .autoplayPanel {
-    top: max(68px, calc(60px + env(safe-area-inset-top, 0px)));
+    top: max(4.25rem, calc(3.75rem + env(safe-area-inset-top, 0px)));
     bottom: auto;
-    max-height: calc(100dvh - 84px - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 5.25rem - env(safe-area-inset-bottom, 0px));
   }
 }
 
 /* Landscape phones keep the clickable credits alongside the paused title. */
 @media (min-width: 640px) and (max-height: 500px) {
-  .screen { --player-controls-space: 192px; }
+  .screen { --player-controls-space: 12rem; }
   .pausedContent {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    column-gap: 16px;
+    column-gap: 1rem;
     align-items: start;
   }
-  .pausedTitle { grid-column: 1; font-size: clamp(22px, 2.6vw, 30px); }
+  .pausedTitle { grid-column: 1; font-size: clamp(1.375rem, 2.6vw, 1.875rem); }
   .pausedContent > :nth-child(2) { grid-column: 1; }
   .credits { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .credits > p, .credits > :nth-child(2) { display: none; }
@@ -291,6 +291,6 @@
 .subsSmall::cue  { font-size: 80%; }
 .subsMedium::cue { font-size: 100%; }
 .subsLarge::cue  { font-size: 135%; }
-.subsShadow::cue { background: transparent; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.8); }
+.subsShadow::cue { background: transparent; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 0.375rem rgba(0, 0, 0, 0.8); }
 .subsBox::cue    { background: rgba(0, 0, 0, 0.78); text-shadow: none; }
 .subsNone::cue   { background: transparent; text-shadow: none; }

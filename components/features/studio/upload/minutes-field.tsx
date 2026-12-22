@@ -8,10 +8,10 @@ const MAX_TOTAL = 12 * 60 + 59;
 
 /** Contenedor con el mismo aspecto que el resto de campos; se ilumina al enfocar cualquiera de sus dos partes. */
 const BOX =
-  "flex w-full items-center gap-4 rounded-[8px] border border-white/15 bg-black/40 px-3.5 py-2.5 transition-colors focus-within:border-[#22B16B]";
+  "flex w-full items-center gap-4 rounded-[0.5rem] border border-white/15 bg-black/40 px-3.5 py-2.5 transition-colors focus-within:border-[#22B16B]";
 
 const PART_INPUT =
-  "w-[2.6ch] bg-transparent text-right text-[15px] leading-6 tabular-nums text-white outline-none placeholder:text-[#5E5E5E]";
+  "w-[2.6ch] bg-transparent text-right text-[0.9375rem] leading-6 tabular-nums text-white outline-none placeholder:text-[#5E5E5E]";
 
 const ARROW =
   "grid h-3 w-4 place-items-center text-[#22B16B]/55 transition-colors hover:text-[#5FD39A] disabled:cursor-not-allowed disabled:opacity-25";
@@ -54,7 +54,7 @@ function Part({ id, label, unit, value, max, isEmpty, onType, onStep, canUp, can
         }}
         className={PART_INPUT}
       />
-      <span aria-hidden="true" className="text-[14px] text-[#8A8A8A]">{unit}</span>
+      <span aria-hidden="true" className="text-[0.875rem] text-[#8A8A8A]">{unit}</span>
       {/* Las flechas solo aparecen al pasar el cursor por esta parte (o al escribir en ella); el hueco se reserva para que nada se mueva. */}
       <span className="ml-0.5 flex flex-col opacity-0 transition-opacity duration-150 group-hover/part:opacity-100 group-focus-within/part:opacity-100 motion-reduce:transition-none">
         <button type="button" tabIndex={-1} className={ARROW} onClick={() => onStep(1)} disabled={!canUp} aria-label={`Más ${label.toLowerCase()}`}><Chevron up /></button>

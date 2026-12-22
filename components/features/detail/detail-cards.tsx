@@ -16,8 +16,8 @@ const FORMAT_DESC: Record<string, string> = {
 
 export function DetailCard({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section data-detail-card className={`rounded-[12px] border border-white/10 bg-black/40 p-6 backdrop-blur-md sm:p-8 ${className}`}>
-      <h2 className="mb-4 text-[20px] font-semibold text-[#949494]">{title}</h2>
+    <section data-detail-card className={`rounded-[0.75rem] border border-white/10 bg-black/40 p-6 backdrop-blur-md sm:p-8 ${className}`}>
+      <h2 className="mb-4 text-[1.25rem] font-semibold text-[#949494]">{title}</h2>
       {children}
     </section>
   );
@@ -25,7 +25,7 @@ export function DetailCard({ title, children, className = "" }: { title: string;
 
 export function InfoLine({ label, children, accent = false }: { label: string; children: ReactNode; accent?: boolean }) {
   return (
-    <p className="text-[15px] leading-[1.8] text-white">
+    <p className="text-[0.9375rem] leading-[1.8] text-white">
       <span className="text-[#949494]">{label}:</span>{" "}
       <span className={accent ? "font-semibold text-[#22B16B]" : undefined}>{children}</span>
     </p>
@@ -157,7 +157,7 @@ export function FichaThemesAwardsCard({ ficha }: { ficha: PublicFicha | null }) 
       {ficha.themes.length > 0 && (
         <ul className="mb-4 flex flex-wrap gap-2" aria-label="Temas">
           {ficha.themes.map((theme) => (
-            <li key={theme} className="rounded-[3px] border border-white/30 px-2 py-0.5 text-[12px] font-bold uppercase text-white">
+            <li key={theme} className="rounded-[0.1875rem] border border-white/30 px-2 py-0.5 text-[0.75rem] font-bold uppercase text-white">
               {theme}
             </li>
           ))}

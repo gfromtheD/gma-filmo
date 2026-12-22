@@ -23,7 +23,7 @@ function AvatarFill({ name, color, iconId, imageUrl }: { name: string; color: st
   }
   if (iconId && isValidIconId(iconId)) return <div className="size-full overflow-hidden rounded-full">{renderAvatar(iconId, color)}</div>;
   return (
-    <div className="flex size-full items-center justify-center rounded-full text-[44px] font-extrabold text-[#03200F]" style={{ background: color }}>
+    <div className="flex size-full items-center justify-center rounded-full text-[2.75rem] font-extrabold text-[#03200F]" style={{ background: color }}>
       {(name.trim()[0] ?? "?").toUpperCase()}
     </div>
   );
@@ -173,7 +173,7 @@ export function ProfileEditModal({ onClose, title, initialValues, onSave, onDele
       onClick={onClose}
     >
       <motion.div
-        className="relative w-full max-w-[420px]"
+        className="relative w-full max-w-[26.25rem]"
         style={{ height: "min(580px, calc(var(--visible-viewport-height, 100dvh) - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom))))" }}
         initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
         // En escritorio, al salir la hoja el editor se desplaza a la izquierda para que el conjunto siga centrado.
@@ -183,14 +183,14 @@ export function ProfileEditModal({ onClose, title, initialValues, onSave, onDele
       >
       <div
         ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId}
-        className="relative z-10 flex h-full flex-col overflow-hidden rounded-[28px] bg-[#0A0E0C] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] outline-none"
+        className="relative z-10 flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#0A0E0C] shadow-[0_1.875rem_5rem_-1.25rem_rgba(0,0,0,0.9)] outline-none"
       >
         {/* El color de acento tiñe todo el fondo desde arriba */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-55 transition-colors duration-500"
           style={{ background: color, maskImage: "radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 72%)", WebkitMaskImage: "radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 72%)" }} />
 
         <div className="relative flex shrink-0 items-center justify-between px-5 pt-4">
-          <h2 id={titleId} className="text-[13px] font-semibold text-white/70">{title ?? "Editar perfil"}</h2>
+          <h2 id={titleId} className="text-[0.8125rem] font-semibold text-white/70">{title ?? "Editar perfil"}</h2>
           <button type="button" onClick={onClose} tabIndex={tab} aria-label="Cerrar edición de perfil"
             className="-mr-2 flex size-11 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -200,23 +200,23 @@ export function ProfileEditModal({ onClose, title, initialValues, onSave, onDele
         {/* El perfil, tal como se verá */}
         <motion.div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-5 px-6" aria-hidden={isSheetOpen || undefined}
           animate={{ y: !isSide && isSheetOpen ? "-15dvh" : 0, scale: !isSide && isSheetOpen ? 0.88 : 1 }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 36 }}>
-          <div className="relative aspect-square w-[clamp(96px,24dvh,148px)]">
+          <div className="relative aspect-square w-[clamp(6rem,24dvh,9.25rem)]">
             <button type="button" ref={(el) => { handleRefs.current.photo = el; }} tabIndex={tab} onClick={() => setSheet("photo")} aria-label="Cambiar foto o icono"
               className="block size-full rounded-full transition-[box-shadow,transform] duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
               style={{ boxShadow: `0 18px 50px -8px ${color}99, 0 0 0 3px ${color}` }}>
               <AvatarFill name={shownName} color={color} iconId={iconId} imageUrl={imageUrl} />
             </button>
             <button type="button" ref={(el) => { handleRefs.current.color = el; }} tabIndex={tab} onClick={() => setSheet("color")} aria-label="Cambiar color de acento"
-              className="absolute -bottom-1 -left-1 size-10 rounded-full ring-[3px] ring-[#0A0E0C] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+              className="absolute -bottom-1 -left-1 size-10 rounded-full ring-[0.1875rem] ring-[#0A0E0C] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               style={{ background: color, boxShadow: "inset 0 0 0 2px rgba(255,255,255,0.35)" }} />
             <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setSheet("photo")}
-              className="absolute -bottom-1 -right-1 grid size-10 place-items-center rounded-full bg-white text-[#0A0E0C] ring-[3px] ring-[#0A0E0C] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
+              className="absolute -bottom-1 -right-1 grid size-10 place-items-center rounded-full bg-white text-[#0A0E0C] ring-[0.1875rem] ring-[#0A0E0C] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
               {PENCIL}
             </button>
           </div>
 
           {isEditingName ? (
-            <div className="flex w-full max-w-[320px] items-center gap-2.5">
+            <div className="flex w-full max-w-[20rem] items-center gap-2.5">
               <input autoFocus value={nameDraft} maxLength={NAME_MAX} aria-label="Nombre del perfil" placeholder="¿Cómo te llamamos?"
                 onChange={(e) => setNameDraft(e.target.value)} onFocus={(e) => e.currentTarget.select()} onBlur={commitNameEdit}
                 // preventDefault: al terminar, el foco vuelve al botón del nombre y este mismo Intro lo volvería a pulsar.
@@ -230,7 +230,7 @@ export function ProfileEditModal({ onClose, title, initialValues, onSave, onDele
             </div>
           ) : (
             <button type="button" ref={nameButtonRef} tabIndex={tab} onClick={startNameEdit} aria-label={`Cambiar nombre: ${shownName}`}
-              className="group flex max-w-full items-center gap-2.5 rounded-[4px] px-3 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              className="group flex max-w-full items-center gap-2.5 rounded-[0.25rem] px-3 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               <span className="min-w-0 break-words text-center text-[clamp(1.6rem,6dvh,2.1rem)] leading-tight text-white" style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontStyle: "italic" }}>
                 {shownName}
               </span>
@@ -244,23 +244,23 @@ export function ProfileEditModal({ onClose, title, initialValues, onSave, onDele
         {/* Acciones */}
         <div className="relative flex shrink-0 flex-wrap items-center gap-2 px-5 pb-5 pt-2" aria-hidden={isSheetOpen || undefined}>
           {onDelete && (isConfirmingDelete ? (
-            <div role="alert" className="flex flex-wrap items-center gap-1 text-[13px] text-[#ffb3b3]">
+            <div role="alert" className="flex flex-wrap items-center gap-1 text-[0.8125rem] text-[#ffb3b3]">
               ¿Eliminar este perfil?
-              <button type="button" tabIndex={tab} onClick={() => setIsConfirmingDelete(false)} className="min-h-10 rounded-[4px] px-3 font-semibold text-white/80 hover:text-white">No</button>
-              <button type="button" tabIndex={tab} onClick={onDelete} className="min-h-10 rounded-[4px] bg-[#ff5252] px-4 font-bold text-white hover:bg-[#ff6b6b]">Eliminar</button>
+              <button type="button" tabIndex={tab} onClick={() => setIsConfirmingDelete(false)} className="min-h-10 rounded-[0.25rem] px-3 font-semibold text-white/80 hover:text-white">No</button>
+              <button type="button" tabIndex={tab} onClick={onDelete} className="min-h-10 rounded-[0.25rem] bg-[#ff5252] px-4 font-bold text-white hover:bg-[#ff6b6b]">Eliminar</button>
             </div>
           ) : (
-            <button type="button" tabIndex={tab} onClick={() => setIsConfirmingDelete(true)} className="min-h-11 rounded-[4px] px-3 text-[13px] font-semibold text-[#ff8a8a] transition-colors hover:bg-[#ff5252]/10">
+            <button type="button" tabIndex={tab} onClick={() => setIsConfirmingDelete(true)} className="min-h-11 rounded-[0.25rem] px-3 text-[0.8125rem] font-semibold text-[#ff8a8a] transition-colors hover:bg-[#ff5252]/10">
               Eliminar perfil
             </button>
           ))}
           <div className="ml-auto flex items-center gap-2">
             <button type="button" tabIndex={tab} onClick={onClose}
-              className="min-h-11 rounded-[4px] px-4 text-[13.5px] font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+              className="min-h-11 rounded-[0.25rem] px-4 text-[0.8438rem] font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white">
               Cancelar
             </button>
             <button type="button" tabIndex={tab} onClick={() => void handleSave()} disabled={saving}
-              className="min-h-11 rounded-[4px] bg-white px-6 text-[13.5px] font-bold text-[#0A0E0C] transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              className="min-h-11 rounded-[0.25rem] bg-white px-6 text-[0.8438rem] font-bold text-[#0A0E0C] transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               {saving ? "Guardando…" : "Guardar cambios"}
             </button>
           </div>

@@ -263,7 +263,7 @@ const MOTIFS: Record<MotifName, MotifFn> = {
 
 /** Título que se desenfoca (3 px) al pasar el cursor; entra en 350 ms y sale en 250 ms, como el fundido de la capa. */
 const TITLE_BLUR_CLASS =
-  "transition-[filter] duration-[250ms] ease-out group-hover/card:blur-[3px] group-hover/card:duration-[350ms] group-has-[:focus-visible]/card:blur-[3px] motion-reduce:transition-none";
+  "transition-[filter] duration-[250ms] ease-out group-hover/card:blur-[0.1875rem] group-hover/card:duration-[350ms] group-has-[:focus-visible]/card:blur-[0.1875rem] motion-reduce:transition-none";
 
 interface PosterArtProps {
   readonly style: PosterStyle;
@@ -292,7 +292,7 @@ export function PosterArt({ style, title, kind, genre, ratio = "portrait", image
 
   return (
     <div
-      className="group/poster relative isolate overflow-hidden rounded-[6px]"
+      className="group/poster relative isolate overflow-hidden rounded-[0.375rem]"
       style={fill ? { width: "100%", height: "100%" } : { aspectRatio: aspect, width: "100%" }}
     >
       {/* Gradient background — always present as fallback */}
@@ -338,14 +338,14 @@ export function PosterArt({ style, title, kind, genre, ratio = "portrait", image
       {!fill && (
         <div
           data-poster-title
-          className={`absolute bottom-0 left-0 right-0 px-[14px] pb-[12px] pt-[14px] ${blurTitleOnHover ? TITLE_BLUR_CLASS : ""}`}
+          className={`absolute bottom-0 left-0 right-0 px-[0.875rem] pb-[0.75rem] pt-[0.875rem] ${blurTitleOnHover ? TITLE_BLUR_CLASS : ""}`}
           style={{ zIndex: 2 }}
         >
           {label && (
-            <div className="mb-[6px] break-words text-[11px] font-bold uppercase tracking-[0.16em] text-white/55">{label}</div>
+            <div className="mb-[0.375rem] break-words text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-white/55">{label}</div>
           )}
           <div
-            className="line-clamp-3 break-words text-[16px] font-extrabold leading-[1.1] tracking-[-0.01em] text-white"
+            className="line-clamp-3 break-words text-[1rem] font-extrabold leading-[1.1] tracking-[-0.01em] text-white"
             style={{ textShadow: "0 2px 18px rgba(0,0,0,0.6)" }}
           >
             {title}

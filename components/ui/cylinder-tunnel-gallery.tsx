@@ -147,6 +147,25 @@ function roundedMask(THREE: typeof Three) {
   return new THREE.CanvasTexture(c)
 }
 
+/** Columns across each tile: enough for the bend to read as a smooth curve, not as facets. */
+const TILE_SEGMENTS = 24
+
+/** A tile bent onto the wall: every column lies on the tube's circle instead of on a flat chord.
+ * Local axes as in `basis`: x along the wall, y along the tube, z toward the axis. */
+function bentTile(THREE: typeof Three, w: number, h: number, radius: number) {
+  const geo = new THREE.PlaneGeometry(w, h, TILE_SEGMENTS, 1)
+  const pos = geo.attributes.position
+  if (!pos) return geo
+  for (let k = 0; k < pos.count; k++) {
+    const a = pos.getX(k) / radius
+    pos.setX(k, radius * Math.sin(a))
+    pos.setZ(k, radius * (1 - Math.cos(a)))
+  }
+  pos.needsUpdate = true
+  geo.computeBoundingSphere()
+  return geo
+}
+
 /** Crop the texture like `object-fit: cover` so posters are never stretched onto the tile. */
 function coverFit(texture: Three.Texture, tileAspect: number) {
   const image = texture.image as { width?: number; height?: number } | undefined
@@ -246,9 +265,9 @@ function mountTunnel(
   const tube = new THREE.Group()
   scene.add(tube)
 
-  // the grout: a cylinder behind the tiles, seen from inside (far enough back that the
-  // flat tiles, which are chords of the circle, never dip behind it at their edges)
-  const wallGeo = new THREE.CylinderGeometry(TUBE.radius + 0.45, TUBE.radius + 0.45, TUBE.length + 2, 64, 1, true)
+  // the grout: a cylinder just behind the tiles, seen from inside (the tiles are bent onto the circle,
+  // so they never dip behind it)
+  const wallGeo = new THREE.CylinderGeometry(TUBE.radius + 0.2, TUBE.radius + 0.2, TUBE.length + 2, 64, 1, true)
   wallGeo.rotateX(Math.PI / 2)
   wallGeo.translate(0, 0, -TUBE.length / 2)
   const wallMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(grout), side: THREE.BackSide })
@@ -270,7 +289,7 @@ function mountTunnel(
     t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
     return t
   })
-  const tileGeo = new THREE.PlaneGeometry(sample.w, sample.h)
+  const tileGeo = bentTile(THREE, sample.w, sample.h, TUBE.radius)
   const n = textures.length
   const groups: { mesh: Three.InstancedMesh; slots: { ring: number; i: number }[] }[] = []
   const byPhoto: { ring: number; i: number }[][] = textures.map(() => [])

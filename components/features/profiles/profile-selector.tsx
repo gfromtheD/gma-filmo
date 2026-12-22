@@ -178,7 +178,7 @@ function ScreenA({
         <button
           type="button"
           onClick={() => void handleSignOut()}
-          className="min-h-11 px-2 text-[13px] font-semibold text-[#7C7C7C] transition-colors hover:text-white"
+          className="min-h-11 px-2 text-[0.8125rem] font-semibold text-[#7C7C7C] transition-colors hover:text-white"
         >
           Cerrar sesión
         </button>
@@ -189,9 +189,9 @@ function ScreenA({
         <h1 className="mb-3 max-w-full break-words text-center text-[clamp(2.25rem,7vw,4rem)] leading-[1.05] text-white" style={displayItalic}>
           ¿Quién está viendo?
         </h1>
-        <p className="mb-9 text-center text-[16px] text-[#7C7C7C] sm:mb-16 sm:text-[18px]">Elige un perfil para continuar</p>
+        <p className="mb-9 text-center text-[1rem] text-[#7C7C7C] sm:mb-16 sm:text-[1.125rem]">Elige un perfil para continuar</p>
 
-        <div className="grid w-full max-w-[1000px] grid-cols-2 justify-items-center gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:items-start sm:justify-center sm:gap-10">
+        <div className="grid w-full max-w-[62.5rem] grid-cols-2 justify-items-center gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:items-start sm:justify-center sm:gap-10">
 
           {/* ── Primary Supabase profile ── */}
           {supabaseName !== null && (
@@ -226,12 +226,12 @@ function ScreenA({
           <button
             type="button"
             onClick={onAddProfile}
-            className="group flex w-full min-w-0 max-w-[140px] flex-col items-center gap-3 sm:gap-4"
+            className="group flex w-full min-w-0 max-w-[8.75rem] flex-col items-center gap-3 sm:gap-4"
           >
-            <div className="flex h-[104px] w-[104px] sm:h-[140px] sm:w-[140px] items-center justify-center rounded-full border-2 border-dashed border-gma-line-strong transition-[border-color,background] duration-200 group-hover:border-[#22B16B]/50 group-hover:bg-[#22B16B]/5">
+            <div className="flex h-[6.5rem] w-[6.5rem] sm:h-[8.75rem] sm:w-[8.75rem] items-center justify-center rounded-full border-2 border-dashed border-gma-line-strong transition-[border-color,background] duration-200 group-hover:border-[#22B16B]/50 group-hover:bg-[#22B16B]/5">
               <GmaIcon name="plus" size={30} className="text-gma-line-strong transition-colors group-hover:text-[#22B16B]/70" />
             </div>
-            <div className="max-w-full break-words text-center text-[15px] font-semibold text-[#7C7C7C] sm:text-[17px] transition-colors group-hover:text-[#7C7C7C]">
+            <div className="max-w-full break-words text-center text-[0.9375rem] font-semibold text-[#7C7C7C] sm:text-[1.0625rem] transition-colors group-hover:text-[#7C7C7C]">
               Añadir perfil
             </div>
           </button>
@@ -255,19 +255,19 @@ function ProfileCard({
 }) {
   const btnRef = useRef<HTMLButtonElement>(null);
   return (
-    <div className="group flex w-full min-w-0 max-w-[140px] flex-col items-center gap-3 sm:gap-4">
+    <div className="group flex w-full min-w-0 max-w-[8.75rem] flex-col items-center gap-3 sm:gap-4">
       <button
         ref={btnRef}
         type="button"
         onClick={() => btnRef.current && onClick(btnRef.current.getBoundingClientRect())}
         aria-label={`Entrar como ${label}`}
-        className="relative h-[104px] w-[104px] sm:h-[140px] sm:w-[140px] overflow-hidden rounded-full transition-transform duration-200 group-hover:scale-105"
+        className="relative h-[6.5rem] w-[6.5rem] sm:h-[8.75rem] sm:w-[8.75rem] overflow-hidden rounded-full transition-transform duration-200 group-hover:scale-105"
         style={{ boxShadow: `0 10px 40px ${glowColor}44` }}
       >
         {children}
       </button>
       <div className="flex w-full min-w-0 flex-col items-center gap-2">
-        <div className="max-w-full break-words text-center text-[15px] font-semibold text-[#C4C4C4] sm:text-[17px] transition-colors group-hover:text-white">
+        <div className="max-w-full break-words text-center text-[0.9375rem] font-semibold text-[#C4C4C4] sm:text-[1.0625rem] transition-colors group-hover:text-white">
           {label}
         </div>
         <button
@@ -275,7 +275,7 @@ function ProfileCard({
           onClick={onEdit}
           aria-label={`Editar ${label}`}
           title="Editar"
-          className="grid size-11 place-items-center rounded-[4px] border border-gma-line-strong bg-gma-panel text-[#7C7C7C] opacity-100 transition-[opacity,border-color,color] md:[@media(hover:hover)]:opacity-0 duration-200 hover:border-[#22B16B]/40 hover:text-white group-hover:opacity-100 group-focus-within:opacity-100"
+          className="grid size-11 place-items-center rounded-[0.25rem] border border-gma-line-strong bg-gma-panel text-[#7C7C7C] opacity-100 transition-[opacity,border-color,color] md:[@media(hover:hover)]:opacity-0 duration-200 hover:border-[#22B16B]/40 hover:text-white group-hover:opacity-100 group-focus-within:opacity-100"
         >
           <PencilIcon size={16} />
         </button>
@@ -289,7 +289,7 @@ function ProfileCard({
 function GmaLogo() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/images/logo-gma.png" alt="GMA Filmo" className="h-10 w-auto" />
+    <img src="/images/logo-manzoo.svg" alt="Manzoo" width={76} height={56} className="h-14 w-auto" />
   );
 }
 

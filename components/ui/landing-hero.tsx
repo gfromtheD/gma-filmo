@@ -11,6 +11,7 @@ import { RegisterCard } from "@/components/ui/register-card";
 import { CreatorRegisterCard } from "@/components/ui/creator-register-card";
 import { LandingPreviewRow } from "@/components/ui/landing-preview-row";
 import { LandingMessageBand } from "@/components/ui/landing-message-band";
+import { LandingStory } from "@/components/ui/landing-story";
 import { LandingFaq } from "@/components/ui/landing-faq";
 import { LoadingLabel } from "@/components/ui/loading-label";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -29,27 +30,27 @@ const AUTH_COPY: Record<AuthView, { readonly title: string; readonly subtitle: s
 };
 
 /**
- * «Entrar a GMA Filmo» (el del giro y su eco al final de la página): una sola definición para que sean idénticos.
+ * «Entrar a Manzoo» (el del giro y su eco al final de la página): una sola definición para que sean idénticos.
  * Alto 56/64 px, texto en negrita con el contenido centrado en flex y leading-none (sin interlineado que lo
  * descentre), y ancho mínimo fijo para que al cambiar a «Entrando» el botón no salte de tamaño.
  */
 const ENTER_CTA_CLASS =
-  "inline-flex h-14 min-w-[17.5rem] items-center justify-center gap-3 whitespace-nowrap rounded-[4px] bg-white px-8 text-[16px] font-bold leading-none tracking-[0.005em] text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:min-w-[19rem] sm:text-[17px]";
+  "inline-flex h-14 min-w-[17.5rem] items-center justify-center gap-3 whitespace-nowrap rounded-[0.25rem] bg-white px-8 text-[1rem] font-bold leading-none tracking-[0.005em] text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:min-w-[19rem] sm:text-[1.0625rem]";
 
 function EnterLabel({ loading }: { readonly loading: boolean }) {
   if (loading) return <LoadingLabel>Entrando</LoadingLabel>;
   return (
     <>
-      <span>Entrar a GMA Filmo</span>
+      <span>Entrar a Manzoo</span>
       <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
     </>
   );
 }
 
 /** El «Ver gratis» del banner de largometrajes: más grande que el de las franjas, a juego con su titular. */
-const bannerCtaClass = "inline-flex h-14 w-fit min-w-[12rem] items-center justify-center gap-3 rounded-[4px] bg-white px-9 text-[17px] font-bold leading-none text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:text-[18px]";
+const bannerCtaClass = "inline-flex h-14 w-fit min-w-[12rem] items-center justify-center gap-3 rounded-[0.25rem] bg-white px-9 text-[1.0625rem] font-bold leading-none text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:text-[1.125rem]";
 
-const bandCtaClass ="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[4px] bg-white px-6 text-[15px] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
+const bandCtaClass ="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[0.25rem] bg-white px-6 text-[0.9375rem] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
 
 interface LandingHeroProps {
   readonly peliculas: readonly MovieMedia[];
@@ -91,7 +92,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
 
   const openLogin = () => changeView("login");
 
-  // El único botón de invitado que queda (el «Entrar a GMA Filmo» del giro y su eco más abajo): entra directo,
+  // El único botón de invitado que queda (el «Entrar a Manzoo» del giro y su eco más abajo): entra directo,
   // sin pasar por ninguna pasarela intermedia.
   async function enterGuest() {
     setGuestLoading(true);
@@ -126,16 +127,16 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
             falta seguir bajando); volver arriba del todo la rebobina. Con una pantalla de acceso abierta no hay viaje. */}
         <section className="relative isolate w-full">
           <CylinderTunnelGallery images={tunnelImages} mode="trigger" paused={view !== "hero"} overlayScroll={view !== "hero"}>
-            <header className="relative flex min-h-[68px] items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8 lg:px-16">
+            <header className="relative flex min-h-[4.25rem] items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8 lg:px-16">
               {/* El logo es también el camino de vuelta a la bienvenida cuando se está en una pantalla de acceso. */}
-              <button type="button" onClick={() => changeView("hero")} disabled={view === "hero"} aria-label={view === "hero" ? "GMA Filmo" : "Volver a la bienvenida"}
-                className="rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default">
+              <button type="button" onClick={() => changeView("hero")} disabled={view === "hero"} aria-label={view === "hero" ? "Manzoo" : "Volver a la bienvenida"}
+                className="rounded-[0.25rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/logo-gma.png" alt="" width={200} height={64} fetchPriority="high" className="h-10 w-auto sm:h-12" />
+                <img src="/images/logo-manzoo.svg" alt="" width={87} height={64} fetchPriority="high" className="h-14 w-auto sm:h-16" />
               </button>
               {view === "hero" && (
                 <button type="button" onClick={openLogin}
-                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#22B16B] px-6 text-[15px] font-bold leading-none tracking-[0.01em] text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
+                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[0.25rem] bg-[#22B16B] px-6 text-[0.9375rem] font-bold leading-none tracking-[0.01em] text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
                   Iniciar sesión
                 </button>
               )}
@@ -201,21 +202,47 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
           cta={<button type="button" onClick={() => void enterGuest()} disabled={guestLoading} className={bannerCtaClass}>{guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Ver gratis"}</button>}
         />
 
-        <LandingPreviewRow
-          name="Cortos"
-          title="Descubre nuestros cortos"
-          subtitle="Animación, ficción y experimentación de creadores reales."
-          items={cortos}
-          onRequestLogin={openLogin}
-        />
+        {/* Dos fotos a pantalla completa unidas por un fundido oscuro, con las filas del catálogo entre ellas. */}
+        <LandingStory
+          scenes={[
+            {
+              imageUrl: "/images/landing/compartir-tele.webp",
+              imageAlt: "Una pareja en el sofá viendo Manzoo en la televisión del salón",
+              title: "Cine para compartir con los tuyos",
+              description: "Una plataforma para disfrutar en compañía de lo mejor del cine indie, underground e independiente. Ponlo en la tele, apaga la luz y elegid juntos.",
+              cta: <button type="button" onClick={() => void enterGuest()} disabled={guestLoading} className={bannerCtaClass}>{guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Ver gratis"}</button>,
+              side: "left",
+              focus: "60% center",
+              // En móvil la foto se recorta por los lados: se centra en la tele y el chico del mando.
+              mobileFocus: "56% center",
+            },
+            {
+              imageUrl: "/images/landing/donde-estes-tablet.webp",
+              imageAlt: "Un chico en el tren explorando el catálogo de Manzoo en su tableta",
+              title: "Descubre cine allí donde estés",
+              description: "En el móvil, la tableta o el ordenador: Manzoo funciona en cualquier pantalla, así que tu próximo corto favorito viaja contigo.",
+              cta: <button type="button" onClick={() => void enterGuest()} disabled={guestLoading} className={bannerCtaClass}>{guestLoading ? <LoadingLabel>Entrando</LoadingLabel> : "Empezar a ver"}</button>,
+              side: "left",
+              focus: "62% center",
+            },
+          ]}
+        >
+          <LandingPreviewRow
+            name="Cortos"
+            title="Descubre nuestros cortos"
+            subtitle="Animación, ficción y experimentación de creadores reales."
+            items={cortos}
+            onRequestLogin={openLogin}
+          />
 
-        <LandingPreviewRow
-          name="Películas"
-          title="Películas para una noche entera"
-          subtitle="Largometrajes independientes, de principio a fin."
-          items={peliculas}
-          onRequestLogin={openLogin}
-        />
+          <LandingPreviewRow
+            name="Películas"
+            title="Películas para una noche entera"
+            subtitle="Largometrajes independientes, de principio a fin."
+            items={peliculas}
+            onRequestLogin={openLogin}
+          />
+        </LandingStory>
 
         <LandingMessageBand
           title="Apoya a quien lo hace"
@@ -228,7 +255,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
 
         <section className="px-6 py-16 text-center sm:px-10 sm:py-20 lg:px-16">
           <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold tracking-[-.03em] text-white">¿List@ para entrar?</h2>
-          <p className="mx-auto mt-3 max-w-md text-[15px] text-[#C4C4C4]">Acceso gratuito, sin necesidad de registrarte.</p>
+          <p className="mx-auto mt-3 max-w-md text-[0.9375rem] text-[#C4C4C4]">Acceso gratuito, sin necesidad de registrarte.</p>
           <button type="button" onClick={() => void enterGuest()} disabled={guestLoading}
             className={`mx-auto mt-7 ${ENTER_CTA_CLASS}`}>
             <EnterLabel loading={guestLoading} />

@@ -58,7 +58,7 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
   }
 
   const tone: HaloTone = status === "error" ? "error" : status === "done" ? "success" : "default";
-  const height = size === "large" ? "min-h-[260px] md:min-h-[clamp(260px,calc(100svh-620px),640px)] lg:min-h-[clamp(240px,calc(100svh-460px),640px)]" : "min-h-[220px]";
+  const height = size === "large" ? "min-h-[16.25rem] md:min-h-[clamp(16.25rem,calc(100svh-38.75rem),40rem)] lg:min-h-[clamp(15rem,calc(100svh-28.75rem),40rem)]" : "min-h-[13.75rem]";
 
   return (
     <div data-file-slot={label} className="flex min-w-0 flex-col gap-2">
@@ -79,7 +79,7 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
         />
 
         {!file && (
-          <label htmlFor={id} className="absolute inset-0 z-[1] cursor-pointer rounded-[14px] peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-white">
+          <label htmlFor={id} className="absolute inset-0 z-[1] cursor-pointer rounded-[0.875rem] peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-white">
             <span className="sr-only">Elegir {label.toLowerCase()}</span>
           </label>
         )}
@@ -90,15 +90,15 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
               <CloudUpload size={28} strokeWidth={1.7} />
             </span>
             <div>
-              <p className="text-[17px] font-extrabold text-white">
+              <p className="text-[1.0625rem] font-extrabold text-white">
                 {isOver ? "Suéltalo aquí" : `Arrastra tu ${noun} aquí`}
                 {required && <span className="ml-1 text-[#22B16B]" aria-hidden="true">*</span>}
                 {required && <span className="sr-only"> (obligatorio)</span>}
               </p>
-              <p className="mt-1 text-[14px] text-[#BBBBBB]">o pulsa para elegirlo desde tu equipo</p>
+              <p className="mt-1 text-[0.875rem] text-[#BBBBBB]">o pulsa para elegirlo desde tu equipo</p>
             </div>
             <span aria-hidden="true" className={`${BUTTON_SECONDARY} pointer-events-none`}>Elegir archivo</span>
-            <p className="text-[12.5px] text-[#7C7C7C]">MP4, MOV, MKV… {SIZE_HINT[slot]}</p>
+            <p className="text-[0.7812rem] text-[#7C7C7C]">MP4, MOV, MKV… {SIZE_HINT[slot]}</p>
           </>
         )}
 
@@ -107,16 +107,16 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
             <ProcessingBucket phase={phase} progress={stageProgress} className="mt-20 mb-8" />
             <UploadProgress phase={phase} progress={stageProgress} sizeBytes={file.sizeBytes} estimate={estimate} />
             <div className="min-w-0 max-w-full">
-              <p className="text-[17px] font-extrabold text-white">
+              <p className="text-[1.0625rem] font-extrabold text-white">
                 {phase === "processing" ? `Procesando tu ${noun}` : phase === "checking" ? `Comprobando tu ${noun}`
                   : phase === "queued" ? `Tu ${noun}, en cola` : `Subiendo tu ${noun}`}
               </p>
-              <p className="mx-auto mt-1 max-w-[46ch] text-[14px] text-[#BBBBBB]">
+              <p className="mx-auto mt-1 max-w-[46ch] text-[0.875rem] text-[#BBBBBB]">
                 {phase === "processing"
                   ? "Lo convertimos y optimizamos para que se vea bien en cualquier dispositivo. Con obras largas puede tardar un poco."
                   : "Mantén esta página abierta hasta que termine."}
               </p>
-              <p className="mt-2 truncate text-[13px] text-[#7C7C7C]">{file.name} · {fmtBytes(file.sizeBytes)}</p>
+              <p className="mt-2 truncate text-[0.8125rem] text-[#7C7C7C]">{file.name} · {fmtBytes(file.sizeBytes)}</p>
             </div>
             <button type="button" onClick={() => files.remove(slot)} aria-label={`Cancelar ${label}`} className={BUTTON_SECONDARY}>Cancelar</button>
           </>
@@ -128,22 +128,22 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
               {status === "done" ? <Check size={28} strokeWidth={2.5} /> : <CloudUpload size={28} strokeWidth={1.7} />}
             </span>
             <div className="min-w-0 max-w-full">
-              <p className="truncate text-[16px] font-bold text-white">{file.name}</p>
-              <p className="text-[13px] text-[#A8A8A8]">
+              <p className="truncate text-[1rem] font-bold text-white">{file.name}</p>
+              <p className="text-[0.8125rem] text-[#A8A8A8]">
                 {fmtBytes(file.sizeBytes)}
                 {status === "done" && <span className="ml-2 font-bold text-[#2AC57A]">Subido</span>}
               </p>
             </div>
-            {isQueued(file) && <p role="status" className="max-w-[48ch] text-[13px] text-[#BBBBBB]">{QUEUED_NOTE}</p>}
+            {isQueued(file) && <p role="status" className="max-w-[48ch] text-[0.8125rem] text-[#BBBBBB]">{QUEUED_NOTE}</p>}
             {status === "uploading" && !isQueued(file) && (
-              <div className="w-full max-w-[420px]">
+              <div className="w-full max-w-[26.25rem]">
                 <div role="progressbar" aria-label={`Subiendo ${label.toLowerCase()}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(file.progress ?? 0)} className="h-2 overflow-hidden rounded-full bg-white/10">
                   <div className="h-full rounded-full bg-[#22B16B] transition-[width]" style={{ width: `${file.progress ?? 0}%` }} />
                 </div>
-                <p className="mt-1.5 text-[13px] tabular-nums text-[#BBBBBB]">{Math.round(file.progress ?? 0)} %</p>
+                <p className="mt-1.5 text-[0.8125rem] tabular-nums text-[#BBBBBB]">{Math.round(file.progress ?? 0)} %</p>
               </div>
             )}
-            {status === "error" && <p role="alert" className="max-w-[48ch] text-[13.5px] text-[#ff7b7b]">{file.error ?? "No se pudo subir el archivo."}</p>}
+            {status === "error" && <p role="alert" className="max-w-[48ch] text-[0.8438rem] text-[#ff7b7b]">{file.error ?? "No se pudo subir el archivo."}</p>}
             <div className="relative z-[2] flex flex-wrap justify-center gap-3">
               {status !== "uploading" && (
                 <label htmlFor={id} className={`${BUTTON_SECONDARY} cursor-pointer`}>
@@ -158,7 +158,7 @@ export function VideoDropzone({ slot, noun, file, files, showErrors, required = 
         )}
       </HaloSurface>
       </div>
-      {required && showErrors && !file && <p role="alert" className="text-[13px] text-[#ff7b7b]">Falta el {noun}.</p>}
+      {required && showErrors && !file && <p role="alert" className="text-[0.8125rem] text-[#ff7b7b]">Falta el {noun}.</p>}
     </div>
   );
 }

@@ -93,9 +93,9 @@ export function MobileNavDrawer() {
           aria-current={active ? "page" : undefined}
           onPointerDown={tapFeedback}
           onClick={() => setOpen(false)}
-          className={`group relative flex min-h-14 items-center gap-4 rounded-[8px] px-4 transition-[background-color,color,transform] duration-150 active:scale-[0.97] active:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white motion-reduce:transition-none motion-reduce:active:scale-100 ${
+          className={`group relative flex min-h-14 items-center gap-4 rounded-[0.5rem] px-4 transition-[background-color,color,transform] duration-150 active:scale-[0.97] active:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white motion-reduce:transition-none motion-reduce:active:scale-100 ${
             active ? "bg-[#22B16B]/[0.12] text-[#2AC57A]" : "text-white"
-          } ${size === "large" ? "text-[26px] font-bold tracking-[-0.01em]" : "text-[18px] font-semibold"}`}
+          } ${size === "large" ? "text-[1.625rem] font-bold tracking-[-0.01em]" : "text-[1.125rem] font-semibold"}`}
         >
           {active && <span aria-hidden="true" className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-r-full bg-[#22B16B]" />}
           {item.label}
@@ -122,7 +122,7 @@ export function MobileNavDrawer() {
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-[3px] lg:hidden"
+                className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-[0.1875rem] lg:hidden"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 transition={{ duration: reduceMotion ? 0.12 : 0.25 }}
               />
@@ -134,7 +134,7 @@ export function MobileNavDrawer() {
               <motion.div
                 ref={panelRef}
                 tabIndex={-1}
-                className="fixed inset-y-0 left-0 z-[61] flex w-[min(86vw,380px)] flex-col overflow-y-auto rounded-r-[12px] bg-[var(--gma-preview)] pb-[calc(20px+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)] shadow-[24px_0_60px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10 outline-none lg:hidden"
+                className="fixed inset-y-0 left-0 z-[61] flex w-[min(86vw,23.75rem)] flex-col overflow-y-auto rounded-r-[0.75rem] bg-[var(--gma-preview)] pb-[calc(1.25rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)] shadow-[1.5rem_0_3.75rem_-1.25rem_rgba(0,0,0,0.8)] ring-1 ring-white/10 outline-none lg:hidden"
                 style={{ backgroundImage: "radial-gradient(140% 60% at 0% 100%, rgba(91,63,209,0.28) 0%, rgba(91,63,209,0) 70%), radial-gradient(120% 50% at 0% 0%, rgba(34,177,107,0.16) 0%, rgba(34,177,107,0) 70%)" }}
                 initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
                 animate={reduceMotion ? { opacity: 1 } : { x: 0 }}

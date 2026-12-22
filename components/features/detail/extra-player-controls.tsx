@@ -17,9 +17,9 @@ export function formatPlayerTime(seconds: number): string {
 export function Skip10({ direction }: { readonly direction: "back" | "forward" }) {
   const Icon = direction === "back" ? RotateCcw : RotateCw;
   return (
-    <span className="relative flex h-[22px] w-[22px] items-center justify-center" aria-hidden="true">
+    <span className="relative flex h-[1.375rem] w-[1.375rem] items-center justify-center" aria-hidden="true">
       <Icon size={22} strokeWidth={1.7} />
-      <span className="absolute text-[6.5px] font-bold leading-none">10</span>
+      <span className="absolute text-[0.4062rem] font-bold leading-none">10</span>
     </span>
   );
 }
@@ -151,7 +151,7 @@ export function DragSlider({ value, onChange, label, valueText, buffered = 0, ke
       {isProgress && <span aria-hidden="true" className="absolute inset-x-0 -inset-y-1.5 [@media(pointer:fine)]:hidden" />}
       {tooltipFor && active && hover !== null && (
         <div
-          className="pointer-events-none absolute rounded-md border border-white/15 bg-black/85 px-2 py-0.5 text-[12px] tabular-nums text-white"
+          className="pointer-events-none absolute rounded-md border border-white/15 bg-black/85 px-2 py-0.5 text-[0.75rem] tabular-nums text-white"
           style={{ bottom: "calc(100% + 6px)", left: `${hover * 100}%`, transform: "translateX(-50%)" }}
         >
           {tooltipFor(hover)}

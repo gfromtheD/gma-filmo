@@ -150,7 +150,7 @@ function Skip10({ direction }: { direction: "back" | "forward" }) {
     <span className="relative flex h-5.5 w-5.5 items-center justify-center" aria-hidden="true">
       <Icon size={22} strokeWidth={1.7} />
       <span
-        className="absolute text-[6.5px] font-bold leading-none"
+        className="absolute text-[0.4062rem] font-bold leading-none"
         style={{ fontFamily: "var(--font-sans)" }}
       >
         10
@@ -185,11 +185,11 @@ function DonationBanner({ visible, onClose, onOpenPanel }: {
           animate={{ clipPath: "inset(0 0% 0 0 round 20px)" }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`${styles.supportBanner} absolute left-5 top-[76px] z-20 flex max-w-[min(85vw,420px)] items-start gap-2.5 rounded-[20px] border border-white/10 px-4 py-2.5`}
+          className={`${styles.supportBanner} absolute left-5 top-[4.75rem] z-20 flex max-w-[min(85vw,26.25rem)] items-start gap-2.5 rounded-[1.25rem] border border-white/10 px-4 py-2.5`}
           style={{ background: "rgba(0,0,0,0.72)", backdropFilter: "blur(12px)" }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="min-w-0 text-[13px] leading-relaxed text-white/90">
+          <div className="min-w-0 text-[0.8125rem] leading-relaxed text-white/90">
             <p>¿Te ha gustado? Puedes apoyar al creador para que siga haciendo más.</p>
             <button
               type="button"
@@ -781,7 +781,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
           <svg width={48} height={48} viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" stroke="#7C7C7C" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <p className="max-w-xs text-center text-[15px] font-semibold leading-relaxed text-white/80">
+          <p className="max-w-xs text-center text-[0.9375rem] font-semibold leading-relaxed text-white/80">
             {managed.error ?? (typeof navigator !== "undefined" && !navigator.onLine
               ? "Sin conexión. Comprueba tu internet e inténtalo de nuevo."
               : "La reproducción se ha detenido. Pulsa Reintentar.")}
@@ -797,7 +797,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
               const vid = videoRef.current;
               if (vid) { vid.load(); void vid.play().catch(() => undefined); setPlaying(true); }
             }}
-            className="rounded-[4px] bg-[#22B16B] px-7 py-2.5 text-[14px] font-bold text-gma-accent-fg transition-colors duration-150 hover:bg-[#2AC57A] active:scale-[0.97]"
+            className="rounded-[0.25rem] bg-[#22B16B] px-7 py-2.5 text-[0.875rem] font-bold text-gma-accent-fg transition-colors duration-150 hover:bg-[#2AC57A] active:scale-[0.97]"
           >
             Reintentar
           </button>}
@@ -838,7 +838,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
           onClick={(event) => event.stopPropagation()}
         >
           <h2
-            className={`${styles.pausedTitle} break-words text-[62px] font-normal leading-[1.05] text-white`}
+            className={`${styles.pausedTitle} break-words text-[3.875rem] font-normal leading-[1.05] text-white`}
             style={{
               ...displayItalic,
               textShadow: "0 2px 40px rgba(0,0,0,0.9), 0 1px 8px rgba(0,0,0,1)",
@@ -846,7 +846,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
           >
             {item.title}
           </h2>
-          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[13px] text-white/45">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[0.8125rem] text-white/45">
             <span>{item.year}</span>
             {item.kind === "movie" && (
               <>
@@ -861,7 +861,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
               </>
             )}
             {item.categories.slice(0, 2).map((cat) => (
-              <span key={cat} className="rounded-full border border-white/12 px-2.5 py-0.5 text-[11px]">
+              <span key={cat} className="rounded-full border border-white/12 px-2.5 py-0.5 text-[0.6875rem]">
                 {cat}
               </span>
             ))}
@@ -872,7 +872,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
               className={`${styles.credits} mt-3 inline-flex items-center gap-3.5 rounded-xl border border-white/12 px-3.5 py-2.5 backdrop-blur-md`}
               style={{ background: "rgba(255,255,255,0.07)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" }}
             >
-              <p className="shrink-0 text-[9px] font-bold tracking-[0.13em] text-white/30 uppercase">
+              <p className="shrink-0 text-[0.5625rem] font-bold tracking-[0.13em] text-white/30 uppercase">
                 Créditos
               </p>
               <div className="h-3.5 w-px bg-white/10" />
@@ -893,7 +893,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
                         ) : (
                           <div
                             style={{ width: 26, height: 26, background: creditInitialColor(c.name) }}
-                            className="flex items-center justify-center text-[11px] font-extrabold text-[#031A0E]"
+                            className="flex items-center justify-center text-[0.6875rem] font-extrabold text-[#031A0E]"
                           >
                             {(c.name[0] ?? "?").toUpperCase()}
                           </div>
@@ -904,14 +904,14 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
                           <Link
                             href={`/creadores/${c.slug}`}
                             tabIndex={playing ? -1 : 0}
-                            className={`${styles.creditName} text-[11px] font-semibold leading-none text-white/75 transition-colors hover:text-[#22B16B] hover:underline`}
+                            className={`${styles.creditName} text-[0.6875rem] font-semibold leading-none text-white/75 transition-colors hover:text-[#22B16B] hover:underline`}
                           >
                             {c.name}
                           </Link>
                         ) : (
-                          <p className="text-[11px] font-semibold leading-none text-white/75">{c.name}</p>
+                          <p className="text-[0.6875rem] font-semibold leading-none text-white/75">{c.name}</p>
                         )}
-                        {c.role && <p className="mt-0.5 text-[10px] leading-none text-white/40">{c.role}</p>}
+                        {c.role && <p className="mt-0.5 text-[0.625rem] leading-none text-white/40">{c.role}</p>}
                       </div>
                     </div>
                   );
@@ -979,9 +979,9 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
 
         {/* Centered title + chapter */}
         <div className={`${styles.topTitleGroup} flex min-w-0 flex-1 flex-col items-center gap-0.5`}>
-          <span className={`${styles.topTitle} max-w-full truncate text-[14px] font-semibold text-white/85`}>{item.title}</span>
+          <span className={`${styles.topTitle} max-w-full truncate text-[0.875rem] font-semibold text-white/85`}>{item.title}</span>
           {!isYT && duration > 0 && (
-            <span className="max-w-full truncate text-[11px] text-white/40">
+            <span className="max-w-full truncate text-[0.6875rem] text-white/40">
               {getChapter(currentTime, duration).name}
             </span>
           )}
@@ -990,7 +990,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
         {/* Right actions */}
         <div className={`${styles.topActions} flex shrink-0 items-center gap-1.5`}>
           {ccTrack && (
-            <span className={`${styles.ccBadge} rounded-full border border-[#22B16B]/30 bg-[#22B16B]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#22B16B]`}>
+            <span className={`${styles.ccBadge} rounded-full border border-[#22B16B]/30 bg-[#22B16B]/10 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[#22B16B]`}>
               CC
             </span>
           )}
@@ -1087,7 +1087,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
               type="button"
               aria-label="Alternar tiempo"
               onClick={(e) => { e.stopPropagation(); setShowRemaining((r) => !r); }}
-              className={`${styles.timeButton} text-[13px] tabular-nums text-white/50 transition-colors hover:text-[#22B16B]`}
+              className={`${styles.timeButton} text-[0.8125rem] tabular-nums text-white/50 transition-colors hover:text-[#22B16B]`}
               style={MONO}
             >
               {showRemaining ? formatTime(currentTime) : activeDuration > 0 && Number.isFinite(remaining) ? `-${formatTime(remaining)}` : "—:—"}
@@ -1157,7 +1157,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
           <div className="mt-2 flex items-center">
             {/* HD badge */}
             {mp4Url ? (
-              <span className="rounded border border-white/25 px-1.5 py-0.5 text-[10px] font-bold tracking-widest text-white/50">
+              <span className="rounded border border-white/25 px-1.5 py-0.5 text-[0.625rem] font-bold tracking-widest text-white/50">
                 HD
               </span>
             ) : (
@@ -1169,7 +1169,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
               <button
                 type="button"
                 onClick={handleRestart}
-                className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/55 transition-colors hover:text-white active:scale-95"
+                className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-white/55 transition-colors hover:text-white active:scale-95"
               >
                 <SkipBack size={14} strokeWidth={2.5} />
                 Reiniciar
@@ -1180,7 +1180,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
                 <button
                   type="button"
                   onClick={() => nextUrl && router.replace(nextUrl)}
-                  className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/55 transition-colors hover:text-white active:scale-95"
+                  className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-white/55 transition-colors hover:text-white active:scale-95"
                 >
                   Siguiente
                   <SkipForward size={14} strokeWidth={2.5} />
@@ -1190,7 +1190,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
 
             {/* GMA branding */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo-gma.png" alt="GMA filmo" className={`${styles.branding} h-5 w-auto opacity-30`} />
+            <img src="/images/logo-manzoo.svg" alt="Manzoo" className={`${styles.branding} h-8 w-auto opacity-30`} />
           </div>
         </div>
       )}
@@ -1201,7 +1201,7 @@ export function PlayerScreen({ item, nextItem, nextUrl, creator, initialTime }: 
           className={`${styles.hint} pointer-events-none absolute bottom-36 left-1/2 -translate-x-1/2 text-center`}
           style={{ animation: "fadeUp 0.5s ease both", animationDelay: "0.6s", opacity: 0 }}
         >
-          <p className="text-[12px] font-semibold tracking-[0.08em] text-white/40">
+          <p className="text-[0.75rem] font-semibold tracking-[0.08em] text-white/40">
             ESPACIO para reproducir · ← → para saltar 10s · M silenciar · F pantalla completa
           </p>
         </div>
@@ -1249,7 +1249,7 @@ function AutoplayCountdown({
     >
       {/* Label + dismiss */}
       <div className="flex items-center justify-between px-5 pt-4 pb-2">
-        <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-white/25">
+        <span className="text-[0.625rem] font-bold tracking-[0.16em] uppercase text-white/25">
           A continuación
         </span>
         <button
@@ -1265,7 +1265,7 @@ function AutoplayCountdown({
       </div>
 
       {/* Title */}
-      <p className="px-5 pb-4 text-[16px] font-semibold leading-snug text-white line-clamp-2">
+      <p className="px-5 pb-4 text-[1rem] font-semibold leading-snug text-white line-clamp-2">
         {nextItem.title}
       </p>
 
@@ -1278,7 +1278,7 @@ function AutoplayCountdown({
             style={{ animation: `countdownBar ${initial}s linear forwards` }}
           />
         </div>
-        <span className="w-8 shrink-0 text-right tabular-nums text-[13px] font-bold text-[#22B16B]">
+        <span className="w-8 shrink-0 text-right tabular-nums text-[0.8125rem] font-bold text-[#22B16B]">
           {secs}s
         </span>
       </div>
@@ -1288,7 +1288,7 @@ function AutoplayCountdown({
         <button
           type="button"
           onClick={onPlayNow}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-white py-2.75 text-[13px] font-bold text-gma-surface-2 transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[0.25rem] bg-white py-2.75 text-[0.8125rem] font-bold text-gma-surface-2 transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
         >
           <svg width={15} height={15} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M6 4l14 8-14 8V4z" />
@@ -1298,7 +1298,7 @@ function AutoplayCountdown({
         <button
           type="button"
           onClick={onRate}
-          className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[4px] py-2.5 text-[12px] font-medium text-white/60 transition-[background-color,color] duration-150 hover:bg-[#22B16B] hover:text-gma-accent-fg"
+          className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[0.25rem] py-2.5 text-[0.75rem] font-medium text-white/60 transition-[background-color,color] duration-150 hover:bg-[#22B16B] hover:text-gma-accent-fg"
         >
           <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -1537,7 +1537,7 @@ function Scrubber({
             transform: "translateX(-50%)",
           }}
         >
-          <div className="relative h-20 w-35.5 overflow-hidden rounded-[6px] border border-white/15 shadow-xl">
+          <div className="relative h-20 w-35.5 overflow-hidden rounded-[0.375rem] border border-white/15 shadow-xl">
             {(() => {
               // Sprite cue lookup — no fetch, computed from duration
               const cue = spriteCues.find(c => hoverState.time >= c.start && hoverState.time < c.end)
@@ -1562,17 +1562,17 @@ function Scrubber({
             })()}
             <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
             <span
-              className="absolute bottom-1.5 right-2 text-[10px] font-bold tabular-nums text-white/90 drop-shadow"
+              className="absolute bottom-1.5 right-2 text-[0.625rem] font-bold tabular-nums text-white/90 drop-shadow"
               style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}
             >
               {formatTime(hoverState.time)}
             </span>
           </div>
           {kind === "series" && chapter && (
-            <div className="whitespace-nowrap rounded-[6px] border border-white/10 bg-black/85 px-3 py-1 backdrop-blur-sm">
-              <span className="text-[10.5px] font-bold text-[#22B16B]">Cap {chapter.num}</span>
-              <span className="mx-1.5 text-[10.5px] text-white/30">·</span>
-              <span className="text-[10.5px] text-white/70">{chapter.name}</span>
+            <div className="whitespace-nowrap rounded-[0.375rem] border border-white/10 bg-black/85 px-3 py-1 backdrop-blur-sm">
+              <span className="text-[0.6562rem] font-bold text-[#22B16B]">Cap {chapter.num}</span>
+              <span className="mx-1.5 text-[0.6562rem] text-white/30">·</span>
+              <span className="text-[0.6562rem] text-white/70">{chapter.name}</span>
             </div>
           )}
         </div>
@@ -2018,19 +2018,19 @@ function SettingsPanel({
     >
       {/* Header */}
       <div className="border-b border-white/8 px-4 py-3">
-        <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-white/40">Ajustes</span>
+        <span className="text-[0.6875rem] font-bold tracking-[0.08em] uppercase text-white/40">Ajustes</span>
       </div>
 
       {/* Playback speed */}
       <div className="border-b border-white/8 px-4 py-3">
-        <p className="mb-2 text-[10px] font-bold tracking-widest uppercase text-white/30">Velocidad</p>
+        <p className="mb-2 text-[0.625rem] font-bold tracking-widest uppercase text-white/30">Velocidad</p>
         <div className={`${styles.speedOptions} grid grid-cols-6 gap-1`}>
           {SPEEDS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => onSpeed(s)}
-              className={`flex-1 rounded-lg py-1.5 text-[11px] font-semibold transition-colors ${
+              className={`flex-1 rounded-lg py-1.5 text-[0.6875rem] font-semibold transition-colors ${
                 speed === s
                   ? "bg-[#22B16B] text-gma-accent-fg"
                   : "bg-white/8 text-white/50 hover:bg-white/12 hover:text-white/80"
@@ -2044,20 +2044,20 @@ function SettingsPanel({
 
       {/* Brightness */}
       <div className="border-b border-white/8 px-4 py-3">
-        <p className="mb-2 text-[10px] font-bold tracking-widest uppercase text-white/30">Brillo</p>
+        <p className="mb-2 text-[0.625rem] font-bold tracking-widest uppercase text-white/30">Brillo</p>
         <BrightnessSlider brightness={brightness} onBrightness={onBrightness} />
       </div>
 
       {/* Quality (solo vídeos del motor con varias calidades) */}
       {calidad.niveles.length > 1 && (
         <div className="border-b border-white/8 px-4 py-3">
-          <p className="mb-1 text-[10px] font-bold tracking-widest uppercase text-white/30">Calidad</p>
+          <p className="mb-1 text-[0.625rem] font-bold tracking-widest uppercase text-white/30">Calidad</p>
           {(["auto", ...[...calidad.niveles].reverse()] as const).map((opt) => (
             <button
               key={String(opt)}
               type="button"
               onClick={() => calidad.setPreferencia(opt)}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[12.5px] transition-colors ${
+              className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[0.7812rem] transition-colors ${
                 calidad.preferencia === opt ? "text-[#22B16B]" : "text-white/55 hover:text-white/80"
               }`}
             >
@@ -2068,7 +2068,7 @@ function SettingsPanel({
             </button>
           ))}
           {calidad.esperando && (
-            <p role="status" className="mt-1.5 flex items-center gap-2 px-2 text-[11.5px] leading-snug text-[#E8B84B]">
+            <p role="status" className="mt-1.5 flex items-center gap-2 px-2 text-[0.7188rem] leading-snug text-[#E8B84B]">
               <span aria-hidden="true" className="size-1.5 shrink-0 animate-pulse rounded-full bg-[#E8B84B]" />
               Alta calidad ocupada: te subimos en cuanto haya hueco.
             </p>
@@ -2078,13 +2078,13 @@ function SettingsPanel({
 
       {/* Subtitles */}
       <div className="border-b border-white/8 px-4 py-3">
-        <p className="mb-1 text-[10px] font-bold tracking-widest uppercase text-white/30">Subtítulos</p>
+        <p className="mb-1 text-[0.625rem] font-bold tracking-widest uppercase text-white/30">Subtítulos</p>
         {ccOptions.map((opt) => (
           <button
             key={String(opt.id)}
             type="button"
             onClick={() => hasSubtitle && onCcTrack(opt.id)}
-            className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[12.5px] transition-colors ${
+            className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[0.7812rem] transition-colors ${
               !hasSubtitle ? "cursor-default opacity-40" :
               ccTrack === opt.id ? "text-[#22B16B]" : "text-white/55 hover:text-white/80"
             }`}
@@ -2099,13 +2099,13 @@ function SettingsPanel({
 
       {/* Audio */}
       <div className={hasNext ? "border-b border-white/8 px-4 py-3" : "px-4 py-3"}>
-        <p className="mb-1 text-[10px] font-bold tracking-widest uppercase text-white/30">Audio</p>
+        <p className="mb-1 text-[0.625rem] font-bold tracking-widest uppercase text-white/30">Audio</p>
         {AUDIO_TRACKS.map((opt) => (
           <button
             key={opt.id}
             type="button"
             onClick={() => onAudioTrack(opt.id)}
-            className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[12.5px] transition-colors ${
+            className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-[0.7812rem] transition-colors ${
               audioTrack === opt.id ? "text-[#22B16B]" : "text-white/55 hover:text-white/80"
             }`}
           >
@@ -2125,7 +2125,7 @@ function SettingsPanel({
             onClick={() => onAutoplayNext(!autoplayNext)}
             className="flex w-full items-center justify-between"
           >
-            <span className="text-[12.5px] text-white/60">Reproducir siguiente automáticamente</span>
+            <span className="text-[0.7812rem] text-white/60">Reproducir siguiente automáticamente</span>
             <div
               className={`relative ml-3 h-5 w-9 shrink-0 rounded-full transition-colors duration-200 ${
                 autoplayNext ? "bg-[#22B16B]" : "bg-white/20"

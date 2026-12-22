@@ -7,7 +7,7 @@ import {
 } from "@/lib/profiles/username";
 
 const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-[4px] bg-white/[0.07] px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/[0.13] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center rounded-[0.25rem] bg-white/[0.07] px-4 text-[0.8438rem] font-semibold text-white transition-colors hover:bg-white/[0.13] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40";
 
 type RuleState = "idle" | "ok" | "bad";
 
@@ -21,7 +21,7 @@ function Rule({ state, children }: { readonly state: RuleState; readonly childre
     : state === "bad" ? "border-[#ff7b7b]/50 bg-[#ff7b7b]/10 text-[#ff7b7b]"
       : "border-white/10 bg-white/[0.03] text-[#8A8A8A]";
   return (
-    <li className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors duration-200 ${tone}`}>
+    <li className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.75rem] font-medium transition-colors duration-200 ${tone}`}>
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-3 shrink-0">
         {state === "ok" ? <path d="M2.5 6.5 5 9l4.5-5.5" /> : state === "bad" ? <path d="M3 3l6 6M9 3 3 9" /> : <circle cx="6" cy="6" r="1.6" fill="currentColor" stroke="none" />}
       </svg>
@@ -42,19 +42,19 @@ export function UsernameField() {
   const freeState: RuleState = candidate === username ? "idle"
     : availability === "free" ? "ok" : availability === "taken" || shownError === "reserved" ? "bad" : "idle";
   const isInvalid = Boolean(shownError);
-  const fieldTone = isInvalid ? "border-[#ff7b7b]/70 shadow-[0_0_0_3px_rgba(255,123,123,0.12)]"
-    : availability === "free" ? "border-[#22B16B] shadow-[0_0_0_3px_rgba(34,177,107,0.14)]"
-      : "border-white/15 focus-within:border-[#22B16B] focus-within:shadow-[0_0_0_3px_rgba(34,177,107,0.14)]";
+  const fieldTone = isInvalid ? "border-[#ff7b7b]/70 shadow-[0_0_0_0.1875rem_rgba(255,123,123,0.12)]"
+    : availability === "free" ? "border-[#22B16B] shadow-[0_0_0_0.1875rem_rgba(34,177,107,0.14)]"
+      : "border-white/15 focus-within:border-[#22B16B] focus-within:shadow-[0_0_0_0.1875rem_rgba(34,177,107,0.14)]";
   const counterTone = candidate.length > USERNAME_MAX ? "text-[#ff7b7b]" : "text-[#8A8A8A]";
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="block break-all text-[22px] font-extrabold leading-tight tracking-tight text-white">
+          <span className="block break-all text-[1.375rem] font-extrabold leading-tight tracking-tight text-white">
             {username ? <><span className="text-[#2AC57A]">@</span>{username}</> : "—"}
           </span>
-          <span className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-[#8A8A8A]">
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[0.7812rem] text-[#8A8A8A]">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-3.5 shrink-0">
               {nextChange ? <><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" /></> : <><circle cx="8" cy="8" r="5.5" /><path d="M8 5v3.2l2 1.3" /></>}
             </svg>
@@ -70,14 +70,14 @@ export function UsernameField() {
         {isEditing && (
           <motion.form onSubmit={(e) => void editor.submit(e)} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }} className="mt-4">
-            <label className={`flex min-w-0 items-center gap-1 rounded-[14px] border bg-black/40 px-4 transition-[border-color,box-shadow] duration-200 ${fieldTone}`}>
-              <span aria-hidden="true" className="select-none text-[26px] font-extrabold leading-none text-[#2AC57A]">@</span>
+            <label className={`flex min-w-0 items-center gap-1 rounded-[0.875rem] border bg-black/40 px-4 transition-[border-color,box-shadow] duration-200 ${fieldTone}`}>
+              <span aria-hidden="true" className="select-none text-[1.625rem] font-extrabold leading-none text-[#2AC57A]">@</span>
               <input autoFocus value={draft} onChange={(e) => editor.setDraft(e.target.value)}
                 maxLength={USERNAME_MAX + 1} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username"
                 placeholder="tu_nombre"
                 aria-label="Nuevo nombre de usuario" aria-invalid={isInvalid ? true : undefined} aria-describedby="username-hint"
-                className="min-w-0 flex-1 bg-transparent py-3.5 text-[22px] font-bold tracking-tight text-white placeholder-white/25 outline-none" />
-              <span aria-hidden="true" className={`shrink-0 text-[12.5px] font-semibold tabular-nums transition-colors ${counterTone}`}>
+                className="min-w-0 flex-1 bg-transparent py-3.5 text-[1.375rem] font-bold tracking-tight text-white placeholder-white/25 outline-none" />
+              <span aria-hidden="true" className={`shrink-0 text-[0.7812rem] font-semibold tabular-nums transition-colors ${counterTone}`}>
                 {candidate.length}/{USERNAME_MAX}
               </span>
             </label>
@@ -88,7 +88,7 @@ export function UsernameField() {
               <Rule state={freeState}>{availability === "checking" ? "Comprobando…" : "Libre"}</Rule>
             </ul>
 
-            <p id="username-hint" role="status" className={`mt-3 min-h-5 text-[13px] ${isInvalid ? "text-[#ff7b7b]" : availability === "free" ? "text-[#5FD39A]" : "text-[#8A8A8A]"}`}>
+            <p id="username-hint" role="status" className={`mt-3 min-h-5 text-[0.8125rem] ${isInvalid ? "text-[#ff7b7b]" : availability === "free" ? "text-[#5FD39A]" : "text-[#8A8A8A]"}`}>
               {isInvalid
                 ? usernameErrorMessage(shownError!)
                 : availability === "free"
@@ -98,11 +98,11 @@ export function UsernameField() {
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button type="submit" disabled={!canSave}
-                className="min-h-11 rounded-[4px] bg-[#22B16B] px-6 text-[13.5px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40">
+                className="min-h-11 rounded-[0.25rem] bg-[#22B16B] px-6 text-[0.8438rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-40">
                 {isSaving ? "Guardando…" : "Guardar @"}
               </button>
               {canSave && (
-                <span className="min-w-0 truncate text-[12.5px] text-[#8A8A8A]">
+                <span className="min-w-0 truncate text-[0.7812rem] text-[#8A8A8A]">
                   Así te verán: <strong className="font-semibold text-white">{formatHandle(candidate)}</strong>
                 </span>
               )}
@@ -111,7 +111,7 @@ export function UsernameField() {
         )}
       </AnimatePresence>
 
-      {saved && !isEditing && <p role="status" className="mt-2 text-[12.5px] text-[#5FD39A]">Listo: ahora eres {formatHandle(username)}.</p>}
+      {saved && !isEditing && <p role="status" className="mt-2 text-[0.7812rem] text-[#5FD39A]">Listo: ahora eres {formatHandle(username)}.</p>}
     </div>
   );
 }

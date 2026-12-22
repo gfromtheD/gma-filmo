@@ -49,7 +49,7 @@ export function DetailsTab({ movie, donation, ficha = null }: { movie: MovieMedi
   }, [expanded]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_419px]">
+    <div className="grid gap-6 lg:grid-cols-[1fr_26.1875rem]">
       <div className="flex flex-col gap-6">
         <SynopsisCard
           movie={movie}

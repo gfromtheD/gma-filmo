@@ -147,7 +147,7 @@ export function MovieDetail({ movie, related, creator, extras: initialExtras = [
         role="tabpanel"
         id={detailPanelId(TAB_PREFIX, activeTab)}
         aria-labelledby={`${TAB_PREFIX}-tab-${activeTab}`}
-        className={`pb-20 pt-10 lg:pt-12 ${isGridTab ? CATALOG_PAGE_PADDING_CLASS : "mx-auto max-w-[1240px] px-4 lg:px-6"}`}
+        className={`pb-20 pt-10 lg:pt-12 ${isGridTab ? CATALOG_PAGE_PADDING_CLASS : "mx-auto max-w-[77.5rem] px-4 lg:px-6"}`}
       >
         {activeTab === "detalles" && <DetailsTab movie={movie} donation={<DonationRow creator={creator ?? null} />} ficha={ficha} />}
 
@@ -229,7 +229,7 @@ function DonationRow({ creator }: { creator: CreatorProfile | null }) {
   if (platforms.length === 0) return null;
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-[22px] font-bold text-white">Apoya al creador</h2>
+      <h2 className="text-[1.375rem] font-bold text-white">Apoya al creador</h2>
       <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-3">
         {platforms.map(({ key, label, color, hoverBg, hoverBorder, icon, getHref }) => (
           <a
@@ -237,7 +237,7 @@ function DonationRow({ creator }: { creator: CreatorProfile | null }) {
             href={getHref(creator)!}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center gap-3 rounded-[14px] border border-gma-border bg-gma-surface-2 px-3 py-6 text-center transition-all duration-200"
+            className="flex flex-col items-center gap-3 rounded-[0.875rem] border border-gma-border bg-gma-surface-2 px-3 py-6 text-center transition-all duration-200"
             onMouseEnter={(e) => {
               const el = e.currentTarget;
               el.style.background  = hoverBg;
@@ -252,7 +252,7 @@ function DonationRow({ creator }: { creator: CreatorProfile | null }) {
             <span style={{ color, filter: `drop-shadow(0 0 8px ${color}66)` }}>
               {icon}
             </span>
-            <span className="text-[13px] font-bold text-white">{label}</span>
+            <span className="text-[0.8125rem] font-bold text-white">{label}</span>
           </a>
         ))}
       </div>
@@ -271,7 +271,7 @@ function RelatedGrid({
 }) {
   return (
     <section>
-      <h2 className="mb-4 text-[22px] font-bold text-white">También te puede gustar</h2>
+      <h2 className="mb-4 text-[1.375rem] font-bold text-white">También te puede gustar</h2>
       <div data-related-grid className={RELATED_GRID_CLASS}>
         {related.map((m) => (
           <PosterCard key={m.id} item={m} ratio="landscape" fluid hoverOverlay onClick={() => onNavigate(m.id)} />

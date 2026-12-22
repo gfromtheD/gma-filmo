@@ -106,11 +106,11 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
       {/* Collections row — solo colecciones con contenido */}
       {withContent.length > 0 && (
         <section className="mb-10">
-          <h2 className="mb-4 text-[24px] font-bold text-white">
+          <h2 className="mb-4 text-[1.5rem] font-bold text-white">
             Colecciones
           </h2>
           {/* Móvil: una fila que se desliza (así los filtros no quedan casi 2.000 px más abajo); desde `sm`, cuadrícula. */}
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 xl:grid-cols-4 2xl:grid-cols-5 [&::-webkit-scrollbar]:hidden">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3 min-[1800px]:grid-cols-4 min-[2400px]:grid-cols-5 [&::-webkit-scrollbar]:hidden">
             {withContent.map(({ col, filmCount }) => (
               <div key={col.slug} className="min-w-0 shrink-0 basis-[78%] snap-start sm:basis-auto">
                 <ColeccionCard col={col} filmCount={filmCount} accent={appearance.get(col.slug)?.accent ?? "#1c4d5e"} coverUrl={appearance.get(col.slug)?.coverUrl ?? null} />
@@ -131,7 +131,7 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
             <GmaIcon name="chevronLeft" size={16} />
           </Link>
         )}
-        <h1 className="min-w-0 break-words text-2xl sm:text-[28px] font-extrabold tracking-[-0.02em] text-white">
+        <h1 className="min-w-0 break-words text-2xl sm:text-[1.75rem] font-extrabold tracking-[-0.02em] text-white">
           {heading}
         </h1>
       </div>
@@ -149,7 +149,7 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
         <p
           role="status"
           aria-live="polite"
-          className={hasActiveFilters ? "mt-3 text-[13px] leading-5 text-[#999999]" : "sr-only"}
+          className={hasActiveFilters ? "mt-3 text-[0.8125rem] leading-5 text-[#999999]" : "sr-only"}
         >
           {hasActiveFilters && (
             <>
@@ -191,10 +191,10 @@ function NothingYet({ section }: { section: CatalogSection }) {
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gma-surface text-[#7C7C7C]">
         <GmaIcon name="film" size={28} />
       </div>
-      <p className="mb-2 text-[16px] font-bold text-white">
+      <p className="mb-2 text-[1rem] font-bold text-white">
         {section === "peliculas" ? "Todavía no hay películas publicadas" : "Todavía no hay cortos publicados"}
       </p>
-      <p className="text-[13px] text-[#7C7C7C]">Vuelve pronto: se añaden títulos nuevos a menudo.</p>
+      <p className="text-[0.8125rem] text-[#7C7C7C]">Vuelve pronto: se añaden títulos nuevos a menudo.</p>
     </div>
   );
 }
@@ -205,14 +205,14 @@ function EmptyState({ onReset }: { onReset: () => void }) {
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gma-surface text-[#7C7C7C]">
         <GmaIcon name="film" size={28} />
       </div>
-      <p className="mb-2 text-[16px] font-bold text-white">Sin resultados</p>
-      <p className="mb-6 text-[13px] text-[#7C7C7C]">
+      <p className="mb-2 text-[1rem] font-bold text-white">Sin resultados</p>
+      <p className="mb-6 text-[0.8125rem] text-[#7C7C7C]">
         Prueba con otros filtros o explora todo el catálogo.
       </p>
       <button
         type="button"
         onClick={onReset}
-        className="min-h-11 rounded-[4px] bg-[#22B16B] px-5 py-2.5 text-[13px] font-bold text-gma-accent-fg transition-colors hover:bg-[#2AC57A]"
+        className="min-h-11 rounded-[0.25rem] bg-[#22B16B] px-5 py-2.5 text-[0.8125rem] font-bold text-gma-accent-fg transition-colors hover:bg-[#2AC57A]"
       >
         Ver todo
       </button>

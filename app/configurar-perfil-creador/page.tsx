@@ -35,7 +35,7 @@ const HALO_GRADIENT_STOPS = [35, 48, 55, 61, 67, 72, 78, 85, 92, 100];
 const heroInputCls =
   "w-full border-0 border-b bg-transparent pb-2.5 text-white outline-none transition-colors border-white/15 placeholder-white/20 focus:border-[#3ED98B]";
 
-const labelCls = "mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-white/40";
+const labelCls = "mb-1.5 block text-[0.6875rem] font-semibold uppercase tracking-widest text-white/40";
 
 export default function ConfigurarPerfilCreadorPage() {
   const router = useRouter();
@@ -227,7 +227,7 @@ export default function ConfigurarPerfilCreadorPage() {
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-[560px] min-w-0 rounded-[20px] p-5 sm:p-8 md:p-10"
+          className="relative z-10 w-full max-w-[35rem] min-w-0 rounded-[1.25rem] p-5 sm:p-8 md:p-10"
           style={{
             background: "color-mix(in srgb, var(--gma-panel) 74%, transparent)",
             border: "1px solid rgba(255,255,255,0.09)",
@@ -236,46 +236,46 @@ export default function ConfigurarPerfilCreadorPage() {
             boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(34,177,107,0.05)",
           }}
         >
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#686868]">
-            Ya tienes una cuenta en GMA Filmo
+          <p className="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-[#686868]">
+            Ya tienes una cuenta en Manzoo
           </p>
-          <h1 className="mt-3 text-center text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white md:text-[30px]">
+          <h1 className="mt-3 text-center text-[1.625rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-white md:text-[1.875rem]">
             ¿Añadir acceso de creador?
           </h1>
-          <p className="mx-auto mt-2 max-w-[400px] text-center text-[13.5px] leading-[1.6] text-[#999999]">
+          <p className="mx-auto mt-2 max-w-[25rem] text-center text-[0.8438rem] leading-[1.6] text-[#999999]">
             Tu cuenta seguirá siendo la misma: solo sumas las herramientas de creador.
           </p>
 
           {/* Cuenta detectada */}
-          <div className="mt-6 flex items-center gap-3.5 rounded-[14px] border border-white/[0.07] bg-white/[0.04] p-4">
+          <div className="mt-6 flex items-center gap-3.5 rounded-[0.875rem] border border-white/[0.07] bg-white/[0.04] p-4">
             <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[17px] font-extrabold text-white"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[1.0625rem] font-extrabold text-white"
               style={{ background: "linear-gradient(135deg,#22B16B,#14603A)" }}
             >
               {(existingDisplayName || "U").charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-bold text-white">{existingDisplayName || "usuario"}</p>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#686868]">Cuenta de espectador</p>
+              <p className="truncate text-[0.9375rem] font-bold text-white">{existingDisplayName || "usuario"}</p>
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-[#686868]">Cuenta de espectador</p>
             </div>
-            <span className="ml-auto shrink-0 rounded-full border border-[#22B16B]/25 bg-[#22B16B]/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#22B16B]">
+            <span className="ml-auto shrink-0 rounded-full border border-[#22B16B]/25 bg-[#22B16B]/10 px-2.5 py-1 text-[0.6562rem] font-bold uppercase tracking-wider text-[#22B16B]">
               Activa
             </span>
           </div>
 
           {/* Qué implica */}
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-            <div className="rounded-[14px] border border-white/[0.07] bg-white/[0.03] p-4">
+            <div className="rounded-[0.875rem] border border-white/[0.07] bg-white/[0.03] p-4">
               <ShieldCheck size={18} className="text-[#22B16B]" />
-              <p className="mt-2.5 text-[13px] font-bold text-white">Todo se conserva</p>
-              <p className="mt-1 text-[12px] leading-[1.55] text-[#999999]">
+              <p className="mt-2.5 text-[0.8125rem] font-bold text-white">Todo se conserva</p>
+              <p className="mt-1 text-[0.75rem] leading-[1.55] text-[#999999]">
                 Tus valoraciones, listas e historial quedan intactos.
               </p>
             </div>
-            <div className="rounded-[14px] border border-white/[0.07] bg-white/[0.03] p-4">
+            <div className="rounded-[0.875rem] border border-white/[0.07] bg-white/[0.03] p-4">
               <Clapperboard size={18} className="text-[#22B16B]" />
-              <p className="mt-2.5 text-[13px] font-bold text-white">Desbloqueas Mi Estudio</p>
-              <p className="mt-1 text-[12px] leading-[1.55] text-[#999999]">
+              <p className="mt-2.5 text-[0.8125rem] font-bold text-white">Desbloqueas Mi Estudio</p>
+              <p className="mt-1 text-[0.75rem] leading-[1.55] text-[#999999]">
                 Sube tus cortos y gestiona tu contenido desde tu cuenta.
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function ConfigurarPerfilCreadorPage() {
                 await getSupabaseBrowserClient().auth.signOut();
                 router.push("/");
               }}
-              className="rounded-[4px] border border-white/10 py-3 text-[13.5px] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/[0.05] sm:w-[38%]"
+              className="rounded-[0.25rem] border border-white/10 py-3 text-[0.8438rem] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/[0.05] sm:w-[38%]"
             >
               No, cancelar
             </button>
@@ -300,7 +300,7 @@ export default function ConfigurarPerfilCreadorPage() {
                 document.cookie = "gma_creator_setup=confirmed; path=/; max-age=600; SameSite=Lax";
                 setConversionConfirmed(true);
               }}
-              className="flex-1 rounded-[4px] bg-[#22B16B] py-3 text-[14px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A]"
+              className="flex-1 rounded-[0.25rem] bg-[#22B16B] py-3 text-[0.875rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A]"
             >
               Sí, añadir acceso de creador
             </button>
@@ -354,21 +354,21 @@ export default function ConfigurarPerfilCreadorPage() {
       <button
         type="button"
         onClick={() => (step > 0 ? setStep((s) => s - 1) : router.push("/"))}
-        className="absolute left-[max(1rem,env(safe-area-inset-left))] top-[calc(1.5rem+env(safe-area-inset-top))] z-20 sm:left-[max(1.5rem,env(safe-area-inset-left))] flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/[0.07] hover:text-white"
+        className="absolute left-[max(1rem,env(safe-area-inset-left))] top-[calc(1.5rem+env(safe-area-inset-top))] z-20 sm:left-[max(1.5rem,env(safe-area-inset-left))] flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[0.8125rem] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/[0.07] hover:text-white"
       >
         <ArrowLeft size={15} />
         {step > 0 ? "Volver" : "Volver al inicio"}
       </button>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[600px] flex-col">
+      <div className="relative z-10 mx-auto flex w-full max-w-[37.5rem] flex-col">
 
         {/* Cabecera */}
         <div className="mb-7 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/45">
             Configura tu estudio
           </p>
-          <h1 className="mt-3 text-[28px] font-extrabold tracking-[-0.02em] text-white">Completa tu perfil</h1>
-          <p className="mt-2 text-[13px] text-white/50">Así te verá la comunidad de GMA Filmo.</p>
+          <h1 className="mt-3 text-[1.75rem] font-extrabold tracking-[-0.02em] text-white">Completa tu perfil</h1>
+          <p className="mt-2 text-[0.8125rem] text-white/50">Así te verá la comunidad de Manzoo.</p>
         </div>
 
         {/* Indicador de pasos */}
@@ -389,7 +389,7 @@ export default function ConfigurarPerfilCreadorPage() {
                 }`}
               >
                 <span
-                  className={`flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10px] font-bold ${
+                  className={`flex h-[1.125rem] w-[1.125rem] items-center justify-center rounded-full text-[0.625rem] font-bold ${
                     isDone ? "bg-[#29D480] text-[#031A0E]"
                     : isActive ? "border border-[#3ED98B] text-[#3ED98B]"
                     : "border border-white/25 text-white/45"
@@ -401,7 +401,7 @@ export default function ConfigurarPerfilCreadorPage() {
                     </svg>
                   ) : i + 1}
                 </span>
-                <span className={`break-words text-center text-[10px] font-semibold sm:text-[12px] ${isActive ? "text-white" : isDone ? "text-white/65" : "text-white/45"}`}>
+                <span className={`break-words text-center text-[0.625rem] font-semibold sm:text-[0.75rem] ${isActive ? "text-white" : isDone ? "text-white/65" : "text-white/45"}`}>
                   {label}
                 </span>
               </button>
@@ -410,7 +410,7 @@ export default function ConfigurarPerfilCreadorPage() {
         </div>
 
         {error && (
-          <div className="mb-5 rounded-xl bg-[#ff5252]/10 px-4 py-2.5 text-center text-[13px] text-[#ff5252]">
+          <div className="mb-5 rounded-xl bg-[#ff5252]/10 px-4 py-2.5 text-center text-[0.8125rem] text-[#ff5252]">
             {error}
           </div>
         )}
@@ -423,7 +423,7 @@ export default function ConfigurarPerfilCreadorPage() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -56 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full min-w-0 rounded-[18px] p-5 sm:p-7 md:p-8"
+            className="w-full min-w-0 rounded-[1.125rem] p-5 sm:p-7 md:p-8"
             style={cardStyle}
           >
 
@@ -434,14 +434,14 @@ export default function ConfigurarPerfilCreadorPage() {
                 <input
                   type="text" autoFocus value={creatorName} onChange={(e) => setCreatorName(e.target.value)}
                   placeholder="Escribe tu nombre" maxLength={60} required
-                  className={`${heroInputCls} text-[30px] font-extrabold tracking-[-0.02em] md:text-[34px]`}
+                  className={`${heroInputCls} text-[1.875rem] font-extrabold tracking-[-0.02em] md:text-[2.125rem]`}
                 />
 
                 <label className={`${labelCls} mt-7`}>Estudio o productora <span className="text-[#ff8a80]">*</span></label>
                 <input
                   type="text" value={studioName} onChange={(e) => setStudioName(e.target.value)}
                   placeholder="El nombre de tu estudio" maxLength={80} required
-                  className={`${heroInputCls} text-[19px] font-bold`}
+                  className={`${heroInputCls} text-[1.1875rem] font-bold`}
                 />
 
                 <div className="mt-7 grid gap-6 sm:grid-cols-2">
@@ -449,17 +449,17 @@ export default function ConfigurarPerfilCreadorPage() {
                     <label className={labelCls}>Rol / disciplina</label>
                     <input type="text" value={role} onChange={(e) => setRole(e.target.value)}
                       placeholder="Director · Guionista" maxLength={80}
-                      className={`${heroInputCls} text-[14px] font-semibold`} />
+                      className={`${heroInputCls} text-[0.875rem] font-semibold`} />
                   </div>
                   <div>
                     <label className={labelCls}>Ubicación</label>
                     <input type="text" value={location} onChange={(e) => setLocation(e.target.value)}
                       placeholder="Ciudad, país" maxLength={80}
-                      className={`${heroInputCls} text-[14px] font-semibold`} />
+                      className={`${heroInputCls} text-[0.875rem] font-semibold`} />
                   </div>
                 </div>
 
-                <p className="mt-6 text-[11.5px] leading-[1.6] text-white/35">
+                <p className="mt-6 text-[0.7188rem] leading-[1.6] text-white/35">
                   Tu nombre y el de tu estudio encabezarán tu perfil público y firmarán cada corto que publiques.
                 </p>
               </div>
@@ -468,7 +468,7 @@ export default function ConfigurarPerfilCreadorPage() {
             {/* Paso 2 — Biografía + foto: retrato a un lado, la voz al otro */}
             {step === 1 && (
               <div className="flex flex-col gap-6 sm:flex-row">
-                <div className="flex shrink-0 flex-col items-center gap-3 sm:w-[150px] sm:pt-1">
+                <div className="flex shrink-0 flex-col items-center gap-3 sm:w-[9.375rem] sm:pt-1">
                   <input
                     ref={avatarInputRef}
                     type="file"
@@ -476,13 +476,13 @@ export default function ConfigurarPerfilCreadorPage() {
                     className="hidden"
                     onChange={(e) => void handleAvatarFileChange(e)}
                   />
-                  <div className="relative rounded-full p-[3px]" style={{ border: "1px dashed rgba(255,255,255,0.25)" }}>
+                  <div className="relative rounded-full p-[0.1875rem]" style={{ border: "1px dashed rgba(255,255,255,0.25)" }}>
                     {(avatarPreviewUrl || avatarUrl) ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={avatarPreviewUrl || avatarUrl}
                         alt="Tu foto de perfil"
-                        className="h-[88px] w-[88px] rounded-full object-cover"
+                        className="h-[5.5rem] w-[5.5rem] rounded-full object-cover"
                         style={{ opacity: avatarUploading ? 0.5 : 1 }}
                       />
                     ) : null}
@@ -493,7 +493,7 @@ export default function ConfigurarPerfilCreadorPage() {
                     )}
                     {!avatarPreviewUrl && !avatarUrl && (
                       <div
-                        className="flex h-[88px] w-[88px] items-center justify-center rounded-full text-[32px] font-extrabold text-white"
+                        className="flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full text-[2rem] font-extrabold text-white"
                         style={{ background: "linear-gradient(135deg,#22B16B,#14603A)" }}
                       >
                         {(studioName.trim() || creatorName.trim() || "?").charAt(0).toUpperCase()}
@@ -504,11 +504,11 @@ export default function ConfigurarPerfilCreadorPage() {
                     type="button"
                     disabled={avatarUploading}
                     onClick={() => avatarInputRef.current?.click()}
-                    className="flex items-center gap-1.5 rounded-[4px] border border-white/15 px-3 py-1.5 text-[11.5px] font-semibold text-white/80 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-[0.25rem] border border-white/15 px-3 py-1.5 text-[0.7188rem] font-semibold text-white/80 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Upload size={11} /> {avatarUploading ? "Subiendo…" : avatarUrl ? "Cambiar foto" : "Subir foto"}
                   </button>
-                  <p className="text-center text-[10.5px] leading-[1.5] text-white/35">
+                  <p className="text-center text-[0.6562rem] leading-[1.5] text-white/35">
                     PNG, JPG o SVG.<br />Podrás cambiarla cuando quieras.
                   </p>
                 </div>
@@ -516,7 +516,7 @@ export default function ConfigurarPerfilCreadorPage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label className={`${labelCls} mb-0`}>Biografía</label>
-                    <span className={`text-[11px] ${bio.length >= 260 ? "text-[#FFC24B]" : "text-white/35"}`}>{bio.length}/280</span>
+                    <span className={`text-[0.6875rem] ${bio.length >= 260 ? "text-[#FFC24B]" : "text-white/35"}`}>{bio.length}/280</span>
                   </div>
                   <textarea
                     value={bio}
@@ -524,11 +524,11 @@ export default function ConfigurarPerfilCreadorPage() {
                     maxLength={280}
                     autoFocus
                     placeholder="Cuéntale a la comunidad quién eres y qué tipo de cine haces…"
-                    className="flex-1 w-full resize-none border-0 bg-transparent text-[16px] leading-[1.7] text-white placeholder-white/20 outline-none"
+                    className="flex-1 w-full resize-none border-0 bg-transparent text-[1rem] leading-[1.7] text-white placeholder-white/20 outline-none"
                     style={{ minHeight: 170 }}
                   />
                   <div className="mt-2 h-px w-full bg-white/10" />
-                  <p className="mt-3 text-[11.5px] text-white/35">
+                  <p className="mt-3 text-[0.7188rem] text-white/35">
                     Dos o tres frases bastan: qué haces, cómo lo haces y qué te mueve.
                   </p>
                 </div>
@@ -538,7 +538,7 @@ export default function ConfigurarPerfilCreadorPage() {
             {/* Paso 3 — Redes sociales: panel de logos, se expande el campo al pulsar uno */}
             {step === 2 && (
               <div className="flex flex-col gap-4">
-                <p className="text-[12.5px] leading-[1.6] text-white/60">
+                <p className="text-[0.7812rem] leading-[1.6] text-white/60">
                   Elige dónde encontrarte y añade tu enlace. Todas son{" "}
                   <span className="font-semibold text-white">opcionales</span>.
                 </p>
@@ -554,10 +554,10 @@ export default function ConfigurarPerfilCreadorPage() {
             {step === 3 && (
               <div className="flex flex-col gap-6">
                 <div>
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.1em] text-white/40">
+                  <p className="mb-3 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-white/40">
                     Así se verá tu perfil
                   </p>
-                  <div className="rounded-[14px] border border-white/[0.12] bg-black/25 p-5">
+                  <div className="rounded-[0.875rem] border border-white/[0.12] bg-black/25 p-5">
                     <div className="flex items-center gap-4">
                       <div className="shrink-0">
                         {(avatarPreviewUrl || avatarUrl) ? (
@@ -565,11 +565,11 @@ export default function ConfigurarPerfilCreadorPage() {
                           <img
                             src={avatarPreviewUrl || avatarUrl}
                             alt="Tu foto de perfil"
-                            className="h-[56px] w-[56px] rounded-full object-cover"
+                            className="h-[3.5rem] w-[3.5rem] rounded-full object-cover"
                           />
                         ) : (
                           <div
-                            className="flex h-[56px] w-[56px] items-center justify-center rounded-full text-[21px] font-extrabold text-white"
+                            className="flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-full text-[1.3125rem] font-extrabold text-white"
                             style={{ background: "linear-gradient(135deg,#22B16B,#1A7A4E)" }}
                           >
                             {(studioName.trim() || creatorName.trim() || "?").charAt(0).toUpperCase()}
@@ -577,22 +577,22 @@ export default function ConfigurarPerfilCreadorPage() {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-[17px] font-extrabold text-white">{creatorName.trim() || "Tu nombre"}</p>
-                        <p className="truncate text-[12.5px] font-semibold text-[#3ED98B]">{studioName.trim() || "Tu estudio"}</p>
+                        <p className="truncate text-[1.0625rem] font-extrabold text-white">{creatorName.trim() || "Tu nombre"}</p>
+                        <p className="truncate text-[0.7812rem] font-semibold text-[#3ED98B]">{studioName.trim() || "Tu estudio"}</p>
                         {(role.trim() || location.trim()) && (
-                          <p className="mt-0.5 truncate text-[11.5px] text-white/45">
+                          <p className="mt-0.5 truncate text-[0.7188rem] text-white/45">
                             {[role.trim(), location.trim()].filter(Boolean).join(" · ")}
                           </p>
                         )}
                       </div>
                     </div>
                     {bio.trim() && (
-                      <p className="mt-3.5 break-words text-[12.5px] leading-[1.6] text-white/60">{bio.trim()}</p>
+                      <p className="mt-3.5 break-words text-[0.7812rem] leading-[1.6] text-white/60">{bio.trim()}</p>
                     )}
                     {socialChips.length > 0 && (
                       <div className="mt-3.5 flex flex-wrap gap-2">
                         {socialChips.map((chip) => (
-                          <span key={chip} className="max-w-full break-all rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/60">
+                          <span key={chip} className="max-w-full break-all rounded-full border border-white/15 px-2.5 py-1 text-[0.6875rem] font-semibold text-white/60">
                             {chip}
                           </span>
                         ))}
@@ -611,7 +611,7 @@ export default function ConfigurarPerfilCreadorPage() {
                           He leído y acepto las{" "}
                           <a href="/terminos" className="font-semibold text-white underline-offset-2 hover:underline">
                             Condiciones de uso
-                          </a>{" "}de GMA Filmo.
+                          </a>{" "}de Manzoo.
                         </>
                       ),
                     },
@@ -645,7 +645,7 @@ export default function ConfigurarPerfilCreadorPage() {
                           </svg>
                         )}
                       </button>
-                      <span className="text-[13px] leading-[1.5] text-white/60">{label}</span>
+                      <span className="text-[0.8125rem] leading-[1.5] text-white/60">{label}</span>
                     </label>
                   ))}
                 </div>
@@ -659,7 +659,7 @@ export default function ConfigurarPerfilCreadorPage() {
                   type="button"
                   disabled={!canContinue}
                   onClick={() => setStep((s) => s + 1)}
-                  className="rounded-[4px] bg-[#22B16B] px-7 py-2.5 text-[13.5px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-[0.25rem] bg-[#22B16B] px-7 py-2.5 text-[0.8438rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Guardar y continuar →
                 </button>
@@ -671,7 +671,7 @@ export default function ConfigurarPerfilCreadorPage() {
                     const rect = e.currentTarget.getBoundingClientRect();
                     void handleSave({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
                   }}
-                  className="rounded-[4px] bg-[#22B16B] px-7 py-2.5 text-[13.5px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-[0.25rem] bg-[#22B16B] px-7 py-2.5 text-[0.8438rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? "Guardando…" : "Empezar a crear →"}
                 </button>

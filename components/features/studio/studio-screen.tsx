@@ -302,7 +302,7 @@ export function StudioScreen() {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-6 text-center">
         {isLoading && <ProgressRing value={null} label="Cargando tu estudio" size={44} />}
-        <p role="status" className="text-[15px] font-medium text-[#A8A8A8]">
+        <p role="status" className="text-[0.9375rem] font-medium text-[#A8A8A8]">
           {isLoading ? "Cargando tu estudio…" : "Inicia sesión para acceder a tu estudio."}
         </p>
       </div>
@@ -311,7 +311,7 @@ export function StudioScreen() {
 
   return (
     <div style={{ animation: "fadeIn 0.55s ease both" }}>
-      <div className={`${styles.content} grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)]`} style={{ maxWidth: 1360, margin: "0 auto", padding: "72px 28px 80px" }}>
+      <div className={`${styles.content} grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[13.75rem_minmax(0,1fr)]`} style={{ maxWidth: "85rem", margin: "0 auto", padding: "4.5rem 1.75rem 5rem" }}>
         <StudioSidebar active={active} onSelect={nav} />
         <div className="min-w-0">
         {active === "inicio" && (

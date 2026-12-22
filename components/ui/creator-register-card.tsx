@@ -130,8 +130,8 @@ export function CreatorRegisterCard({ onLogin }: CreatorRegisterCardProps) {
 
       {pendingUpgrade && (
         <div className="w-full rounded-2xl border border-[#22B16B]/30 bg-[#22B16B]/[0.06] p-5">
-          <h2 className="text-[16px] font-extrabold text-white">Convertir tu cuenta en creador</h2>
-          <p className="mt-2 text-[13px] leading-relaxed text-[#C4C4C4]">
+          <h2 className="text-[1rem] font-extrabold text-white">Convertir tu cuenta en creador</h2>
+          <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#C4C4C4]">
             El correo <span className="font-semibold text-white">{email}</span> ya tiene una cuenta de
             espectador. Si continúas, se convertirá <span className="font-semibold text-white">también</span>{" "}
             en cuenta de creador: conservarás todo tu acceso actual y se desbloqueará{" "}
@@ -216,7 +216,7 @@ export function CreatorRegisterCard({ onLogin }: CreatorRegisterCardProps) {
                 placeholder="Confirmar contraseña (solo si es cuenta nueva)"
                 className={AUTH_INPUT}
               />
-              <p className="text-[11px] text-[#585858]">
+              <p className="text-[0.6875rem] text-[#585858]">
                 Si ya tienes cuenta, deja la confirmación vacía e introduce tus credenciales.
               </p>
               <button
@@ -231,7 +231,7 @@ export function CreatorRegisterCard({ onLogin }: CreatorRegisterCardProps) {
         )}
       </AnimatePresence>
 
-      <p className="text-center text-[15px] font-medium text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.9)]">
+      <p className="text-center text-[0.9375rem] font-medium text-white [text-shadow:0_1px_0.875rem_rgba(0,0,0,0.9)]">
         ¿Ya tienes cuenta?{" "}
         <button type="button" onClick={onLogin} className="font-semibold text-white transition-colors hover:text-[#22B16B]">
           Inicia sesión →
