@@ -11,7 +11,7 @@ import { ColeccionCard } from "./coleccion-card";
 import { collectionsWithContent } from "@/lib/recommendation/collection-picks";
 import { FilterPills } from "./filter-pills";
 import { isFeature, workPath } from "@/lib/catalog/work-path";
-import { CATALOG_GRID_CLASS, CATALOG_PAGE_PADDING_CLASS } from "@/lib/catalog/grid";
+import { CATALOG_GRID_CLASS, CATALOG_PAGE_PADDING_CLASS, SHORTS_GRID_CLASS, SHORTS_PAGE_PADDING_CLASS } from "@/lib/catalog/grid";
 import {
   DEFAULT_FILTERS,
   activeFilterCount,
@@ -43,6 +43,8 @@ interface CatalogScreenProps {
 
 export function CatalogScreen({ items: allItems, section = "cortos", heading = section === "peliculas" ? "Películas" : "Cortometrajes", colecciones, backHref }: CatalogScreenProps) {
   const items = useMemo(() => allItems.filter((x) => isFeature(x) === (section === "peliculas")), [allItems, section]);
+  // Cortos va por su cuenta: menos portadas por fila y más aire (ver `SHORTS_GRID_CLASS`).
+  const isShorts = section === "cortos";
   // Las colecciones sin ningún corto no se muestran (evita tarjetas vacías).
   const withContent = collectionsWithContent(colecciones ?? [], items);
   // Color y portada salen de TODAS las colecciones y obras (no solo de la sección), para ser los mismos que en Inicio.
@@ -96,7 +98,7 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
 
   return (
     <motion.div
-      className={`${CATALOG_PAGE_PADDING_CLASS} pb-20 pt-6 lg:pt-8`}
+      className={`${isShorts ? SHORTS_PAGE_PADDING_CLASS : CATALOG_PAGE_PADDING_CLASS} pb-20 pt-6 lg:pt-8`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
@@ -110,7 +112,7 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
             Colecciones
           </h2>
           {/* Móvil: una fila que se desliza (así los filtros no quedan casi 2.000 px más abajo); desde `sm`, cuadrícula. */}
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3 min-[1800px]:grid-cols-4 min-[2400px]:grid-cols-5 [&::-webkit-scrollbar]:hidden">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4 min-[1200px]:grid-cols-5 [&::-webkit-scrollbar]:hidden">
             {withContent.map(({ col, filmCount }) => (
               <div key={col.slug} className="min-w-0 shrink-0 basis-[78%] snap-start sm:basis-auto">
                 <ColeccionCard col={col} filmCount={filmCount} accent={appearance.get(col.slug)?.accent ?? "#1c4d5e"} coverUrl={appearance.get(col.slug)?.coverUrl ?? null} />
@@ -161,7 +163,7 @@ export function CatalogScreen({ items: allItems, section = "cortos", heading = s
 
       {/* Grid — las obras de esta sección */}
       {filtered.length > 0 && (
-        <div className={CATALOG_GRID_CLASS}>
+        <div className={isShorts ? SHORTS_GRID_CLASS : CATALOG_GRID_CLASS}>
           {filtered.map((item) => (
             <PosterCard
               key={item.id}

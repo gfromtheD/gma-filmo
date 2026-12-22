@@ -11,7 +11,7 @@ async function visit(page: Page, path: string) {
   await page.context().addCookies([{ name: "gma_guest", value: "1", url: `http://localhost:${process.env.E2E_PORT ?? 3000}` }]);
   await page.goto(path, { waitUntil: "load" });
   const footer = page.getByRole("contentinfo");
-  // El pie se destapa al llegar al final de la página (efecto de cortina): hay que bajar del todo.
+  // El pie va al final de la página: se baja del todo para verlo.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(footer).toBeVisible({ timeout: 20_000 });
   return footer;
@@ -108,8 +108,8 @@ test("en Inicio el pie queda por encima del fondo ambiental: se ve oscuro y nít
 
 test("el pie tiene su propia capa (posición y z-index) para no quedar bajo fondos fijos", async ({ page }) => {
   await visit(page, "/inicio");
-  // La capa propia la lleva el envoltorio del pie (el que se desplaza con la página).
-  const style = await page.locator("[data-footer-reveal]").evaluate((el) => {
+  // La capa propia la lleva el propio pie.
+  const style = await page.locator("[data-site-footer]").evaluate((el) => {
     const cs = getComputedStyle(el);
     return { position: cs.position, zIndex: Number(cs.zIndex) };
   });

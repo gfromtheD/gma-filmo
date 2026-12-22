@@ -27,7 +27,7 @@ const ARROW_CLASS =
 
 /**
  * Fila horizontal con scroll-snap. Desde 768 px cada celda se calcula para que quepan N tarjetas completas más
- * un trozo (0,16) de la siguiente, que invita a deslizar. N = 2 en tableta, 3 desde 1000 px y 4 desde 2200 px (con la escala de la interfaz, las portadas crecen con la letra); la
+ * un trozo (0,16) de la siguiente, que invita a deslizar. N = 2 en tableta, 3 desde 1000 px y 4 desde 1100 px (la plataforma va compacta en escritorio, como al 50 %: ver globals.css); la
  * imagen es 16:9 y las portadas van casi juntas (6 px entre ellas, 12 px al borde) para que la fila se sienta llena.
  * Las flechas reflejan los extremos.
  */
@@ -99,7 +99,7 @@ export function Carousel({ title, subtitle, action, children, mobileSize = "fram
           role="region"
           aria-label={title}
           tabIndex={0}
-          className="flex min-w-0 snap-x snap-mandatory focus-visible:outline-2 focus-visible:outline-[#22B16B] overflow-x-auto scroll-smooth px-3 [scroll-padding-inline:0.75rem] [scrollbar-width:none] md:px-[0.5625rem] lg:px-[0.5625rem] md:[scroll-padding-inline:0.5625rem] [--n:2] min-[1000px]:[--n:3] min-[2200px]:[--n:4] [--pad-r:0.5625rem] lg:[mask-image:linear-gradient(to_right,black_0%,black_96%,transparent_100%)] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
+          className="flex min-w-0 snap-x snap-mandatory focus-visible:outline-2 focus-visible:outline-[#22B16B] overflow-x-auto scroll-smooth px-3 [scroll-padding-inline:0.75rem] [scrollbar-width:none] md:px-[0.5625rem] lg:px-[0.5625rem] md:[scroll-padding-inline:0.5625rem] [--n:2] min-[1000px]:[--n:3] min-[1100px]:[--n:4] [--pad-r:0.5625rem] lg:[mask-image:linear-gradient(to_right,black_0%,black_96%,transparent_100%)] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
         >
           {Children.map(children, (child) => (
             <div className={`shrink-0 ${MOBILE_BASIS[mobileSize]} snap-start px-1 sm:basis-1/3 md:w-[calc((100%+var(--pad-r))/(var(--n)+0.16))] md:basis-auto md:px-[0.1875rem]`}>

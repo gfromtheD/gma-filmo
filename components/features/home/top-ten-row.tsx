@@ -7,7 +7,7 @@ import { PosterArt } from "@/components/ui/poster-art";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getDirectorName } from "@/lib/credits";
 import { useScrollRow } from "@/hooks/use-scroll-row";
-import { topTenScale } from "@/lib/home/carousel-geometry";
+import { layoutViewportWidth, topTenScale } from "@/lib/home/carousel-geometry";
 import type { MovieMedia } from "@/types/catalog";
 
 interface TopTenRowProps {
@@ -49,7 +49,7 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
     const el = ref.current;
     if (!el) return;
     const measure = () =>
-      setScale(topTenScale(el.clientWidth, window.innerWidth, parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
+      setScale(topTenScale(el.clientWidth, layoutViewportWidth(window.innerWidth), parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);

@@ -32,7 +32,7 @@ const BODY_MS = 240;
 const EXIT_MS = 130;
 const PREVIEW_BG = "var(--gma-preview)";
 const PREVIEW_BACKGROUND =
-  "radial-gradient(120% 70% at 50% 110%, rgba(91,63,209,0.32) 0%, rgba(91,63,209,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)";
+  "radial-gradient(120% 70% at 50% 110%, rgba(34,177,107,0.32) 0%, rgba(34,177,107,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)";
 const SHADOW_ROOM = 60;
 
 /**

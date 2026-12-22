@@ -309,6 +309,7 @@ export function PosterArt({ style, title, kind, genre, ratio = "portrait", image
           alt={title}
           className={`absolute inset-0 h-full w-full object-cover ${anchor === "top" ? "object-top" : ""}`}
           loading={priority ? "eager" : "lazy"}
+          draggable={false}
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
         />
       ) : (
@@ -338,14 +339,14 @@ export function PosterArt({ style, title, kind, genre, ratio = "portrait", image
       {!fill && (
         <div
           data-poster-title
-          className={`absolute bottom-0 left-0 right-0 px-[0.875rem] pb-[0.75rem] pt-[0.875rem] ${blurTitleOnHover ? TITLE_BLUR_CLASS : ""}`}
+          className={`absolute bottom-0 left-0 right-0 px-[max(0.875rem,12px)] pb-[max(0.75rem,10px)] pt-[max(0.875rem,12px)] ${blurTitleOnHover ? TITLE_BLUR_CLASS : ""}`}
           style={{ zIndex: 2 }}
         >
           {label && (
-            <div className="mb-[0.375rem] break-words text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-white/55">{label}</div>
+            <div className="mb-[max(0.375rem,5px)] break-words text-[max(0.6875rem,11px)] font-bold uppercase tracking-[0.16em] text-white/55">{label}</div>
           )}
           <div
-            className="line-clamp-3 break-words text-[1rem] font-extrabold leading-[1.1] tracking-[-0.01em] text-white"
+            className="line-clamp-3 break-words text-[max(1rem,15px)] font-extrabold leading-[1.1] tracking-[-0.01em] text-white"
             style={{ textShadow: "0 2px 18px rgba(0,0,0,0.6)" }}
           >
             {title}

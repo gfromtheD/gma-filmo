@@ -16,6 +16,7 @@ export async function middleware(request: NextRequest) {
   if (
     pathname.startsWith("/_next/") ||
     pathname === "/intro-gma-v6.mp4" ||
+    pathname.startsWith("/videos/landing/") ||
     pathname.startsWith("/favicon") ||
     /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2?|mp3|webmanifest)$/.test(pathname)
   ) {

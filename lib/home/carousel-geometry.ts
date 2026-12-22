@@ -31,6 +31,15 @@ const FOUR_COLUMNS_MIN = 2200;
 /** Desde aquí el Top 10 usa su formato de escritorio (200×300 / 616×300). */
 const DESKTOP_MIN = 1024;
 
+/** En escritorio la plataforma se ve como con el navegador al 50 % (ver globals.css): los cortes van a ventana doble. */
+const COMPACT_FROM = 1024;
+const COMPACT_SCALE = 0.5;
+
+/** Ancho de ventana con el que se calculan las filas: el doble en escritorio, igual que al alejar el navegador al 50 %. */
+export function layoutViewportWidth(viewportWidth: number): number {
+  return viewportWidth >= COMPACT_FROM ? viewportWidth / COMPACT_SCALE : viewportWidth;
+}
+
 /** Tarjetas completas visibles según el ancho de la ventana (`null` en móvil, que usa otro formato). */
 export function carouselColumns(viewportWidth: number): 2 | 3 | 4 | null {
   if (viewportWidth < TABLET_MIN) return null;

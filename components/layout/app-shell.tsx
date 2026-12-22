@@ -9,7 +9,7 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   return (
-    <div className="flex min-h-dvh min-w-0 flex-col">
+    <div data-app-shell className="flex min-h-dvh min-w-0 flex-col">
       <SiteAurora />
       <Navbar />
       <main className="min-w-0 flex-1 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">{children}</main>

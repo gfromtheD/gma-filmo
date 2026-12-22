@@ -49,12 +49,12 @@ const STAGGER = [1, 2, 3, 4, 5].map((n) => `[&>*:nth-child(${n})]:[transition-de
 /** Cierre: se desvanece (el hook la desmonta justo después). */
 const EXIT_MS = 130;
 /**
- * Fondo de la tarjeta: el violeta del fondo de la web (`SiteAurora`, 91,63,209) oscurecido para que el texto se lea, con un
+ * Fondo de la tarjeta: el verde del fondo de la web (`SiteAurora`, 34,177,107) oscurecido para que el texto se lea, con un
  * resplandor suave abajo. La imagen se funde en `PREVIEW_BG`, el tono de arriba.
  */
 const PREVIEW_BG = "var(--gma-preview)";
 const PREVIEW_BACKGROUND =
-  "radial-gradient(120% 70% at 50% 110%, rgba(91,63,209,0.32) 0%, rgba(91,63,209,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)";
+  "radial-gradient(120% 70% at 50% 110%, rgba(34,177,107,0.32) 0%, rgba(34,177,107,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)";
 
 /** Margen del recorte para no cortar la sombra de la tarjeta una vez abierta. */
 const SHADOW_ROOM = 60;

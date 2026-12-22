@@ -69,8 +69,8 @@
 
 :root {
   /*
-   * GMA design tokens — single source of truth, always-dark palette: un negro casi neutro (con un toque mínimo de
-   * violeta) sobre el que flota el fondo de aurora (SiteAurora). Cambiar de paleta es cambiar estos valores.
+   * GMA design tokens — single source of truth, always-dark palette: un negro casi neutro sobre el que flota el
+   * fondo de aurora verde (SiteAurora). Cambiar de paleta es cambiar estos valores.
    *   bg / bg-secondary  fondo de la plataforma, barra superior y pie
    *   surface-2          tarjetas y paneles hundidos
    *   panel              paneles y menús
@@ -82,9 +82,9 @@
   --gma-bg-secondary:   #070709;
   --gma-surface:        #1C1C21;
   --gma-surface-2:      #0E0E11;
-  /* Tarjeta flotante: el violeta del fondo (SiteAurora) oscurecido, de arriba a abajo. */
-  --gma-preview:        #1C1633;
-  --gma-preview-end:    #17122B;
+  /* Tarjeta flotante: el verde del fondo (SiteAurora) oscurecido, de arriba a abajo. */
+  --gma-preview:        #12241B;
+  --gma-preview-end:    #0D1A14;
   --gma-panel:          #141417;
   --gma-line-strong:    #33333A;
   --gma-accent:         #22B16B;
@@ -202,6 +202,29 @@
 @media (min-width: 1024px) {
   html {
     font-size: clamp(16px, calc(16px + (100vw - 1024px) * 0.00390625), 18px);
+  }
+}
+
+/*
+ * Dentro de la plataforma (páginas con `AppShell`), en escritorio la interfaz va compacta: se ve como la escala de
+ * arriba con el navegador al 50 % (raíz de 9 px). Para que los puntos de corte también se comporten como al 50 %, las
+ * filas y cuadrículas de la plataforma usan anchos «de ventana doble» (ver `layoutViewportWidth` y `lib/catalog/grid.ts`).
+ * La barra de navegación conserva su tamaño de antes: su `--nav-zoom` compensa la raíz más pequeña.
+ */
+@media (min-width: 1024px) {
+  html:has([data-app-shell]) {
+    font-size: 9px;
+    --nav-zoom: 1.78;
+  }
+}
+@media (min-width: 1280px) {
+  html:has([data-app-shell]) {
+    --nav-zoom: 2.08;
+  }
+}
+@media (min-width: 1536px) {
+  html:has([data-app-shell]) {
+    --nav-zoom: 2.4;
   }
 }
 
@@ -392,11 +415,10 @@ body::-webkit-scrollbar {
   to   { transform: translate3d(12vw, -12vh, 0) scale(1.2); }
 }
 .aurora-a { animation: aurora-drift-a 26s ease-in-out infinite alternate; }
-.aurora-b { animation: aurora-drift-b 32s ease-in-out infinite alternate; }
 .aurora-c { animation: aurora-drift-c 29s ease-in-out infinite alternate; }
 .aurora-d { animation: aurora-drift-b 36s ease-in-out infinite alternate-reverse; }
 @media (prefers-reduced-motion: reduce) {
-  .aurora-a, .aurora-b, .aurora-c, .aurora-d { animation: none; }
+  .aurora-a, .aurora-c, .aurora-d { animation: none; }
 }
 
 /* Indicador del hero: el punto activo se llena de izquierda a derecha en 8 s. */

@@ -152,10 +152,10 @@ export function PosterCard({
   const category = item.categories.find((c) => c !== "Cortometraje");
   const captionNode = caption ? (
     <div className="mt-2.5 px-0.5">
-      <h3 className="line-clamp-1 text-[0.9375rem] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/card:text-[#22B16B] motion-reduce:transition-none">
+      <h3 className="line-clamp-1 text-[max(0.9375rem,15px)] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/card:text-[#22B16B] motion-reduce:transition-none">
         {item.title}
       </h3>
-      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[0.8125rem] leading-[0.875rem] text-[#949494]">
+      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[max(0.8125rem,13px)] leading-[max(0.875rem,15px)] text-[#949494]">
         <span className="tabular-nums">{item.year}</span>
         {category && (
           <>

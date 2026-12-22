@@ -23,7 +23,7 @@ export default function TerminosPage() {
 
       {/* Intro */}
       <p style={{ fontSize: 15, lineHeight: 1.75, color: "#BBBBBB", marginBottom: 48, marginTop: 0 }}>
-        Manzoo es una plataforma gratuita y sin publicidad creada por Generación Maldita para que
+        Manzoo es una plataforma independiente, gratuita y sin publicidad, inspirada en la comunidad de Generación Maldita, para que
         directores, guionistas y creadores audiovisuales independientes puedan distribuir su obra y
         llegar a nuevos públicos. Estas condiciones explican cómo funciona, qué se espera de quienes
         la usan y qué responsabilidades asume cada parte. Intentamos ser lo más claros posible.

@@ -121,7 +121,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="text-white">
-        <SiteAurora withoutViolet />
+        <SiteAurora />
         {/* El giro: el texto vive en la boca del túnel de portadas. Al bajar, la cámara viaja por el túnel, gira hacia la
             pared y aterriza en la fila de cortos. Es una animación propia que dispara el primer scroll hacia abajo (no hace
             falta seguir bajando); volver arriba del todo la rebobina. Con una pantalla de acceso abierta no hay viaje. */}
@@ -136,7 +136,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
               </button>
               {view === "hero" && (
                 <button type="button" onClick={openLogin}
-                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[0.25rem] bg-[#22B16B] px-6 text-[0.9375rem] font-bold leading-none tracking-[0.01em] text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
+                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[0.25rem] bg-[#38915F] px-6 text-[0.9375rem] font-bold leading-none tracking-[0.01em] text-white transition-colors hover:bg-[#42A06C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-12 sm:px-7 sm:text-base">
                   Iniciar sesión
                 </button>
               )}
@@ -152,20 +152,20 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
                   exit={{ opacity: 0, y: reducedMotion ? 0 : -12, filter: reducedMotion ? "blur(0px)" : "blur(6px)" }} transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
                   onAnimationComplete={focusCurrentView}>
                   {view === "hero" && <div className="text-center">
-                    <h1 aria-label="El lugar para descubrir, compartir, sentir y disfrutar cine." className="text-[clamp(2.45rem,min(7.5vw,9svh),6.5rem)] font-extrabold leading-[1.02] tracking-[-.045em]">
-                      <span className="block">El lugar para</span>
-                      <span aria-hidden="true" className="mx-auto block h-[1.35em] text-[#58D99B]">
-                        <TextRotate texts={["descubrir", "compartir", "sentir", "disfrutar"]}
+                    <h1 aria-label="Un lugar para descubrir, compartir, explorar y apoyar cine independiente." className="text-[clamp(2.45rem,min(7.5vw,9svh),6.5rem)] font-extrabold leading-[1.02] tracking-[-.045em]">
+                      <span className="block">Un lugar para</span>
+                      <span aria-hidden="true" className="mx-auto block h-[1.35em] text-[#38915F]">
+                        <TextRotate texts={["descubrir", "compartir", "explorar", "apoyar"]}
                           rotationInterval={3000} auto={!reducedMotion}
                           mainClassName="h-full w-full flex-nowrap items-center justify-center overflow-hidden whitespace-nowrap"
                           splitLevelClassName="whitespace-nowrap"
                           staggerDuration={0.025} staggerFrom="last"
                           transition={{ type: "spring", damping: 30, stiffness: 400 }} />
                       </span>
-                      <span className="block">cine.</span>
+                      <span className="block">cine independiente.</span>
                     </h1>
                     <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#DEE3E0] sm:text-lg">
-                      Descubre cortos, animación y nuevas voces del cine independiente. Un espacio de Generación Maldita para ver, compartir y apoyar a sus creadores.
+                      Historias que no pasan por taquilla. Cine de autor, gratis y a un clic.
                     </p>
                     <button ref={enterRef} type="button" onClick={() => void enterGuest()} disabled={guestLoading}
                       className={`pointer-events-auto mt-7 ${ENTER_CTA_CLASS}`}>
@@ -206,7 +206,9 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
         <LandingStory
           scenes={[
             {
-              imageUrl: "/images/landing/compartir-tele.webp",
+              // Prueba: la tele muestra Inicio de la plataforma, en foto fija. Para volver a la portada animada:
+              // imageUrl "/images/landing/compartir-tele-pantalla.webp" y video { mp4: "/videos/landing/compartir-tele.mp4?v=4" }.
+              imageUrl: "/images/landing/compartir-tele-inicio.webp?v=2",
               imageAlt: "Una pareja en el sofá viendo Manzoo en la televisión del salón",
               title: "Cine para compartir con los tuyos",
               description: "Una plataforma para disfrutar en compañía de lo mejor del cine indie, underground e independiente. Ponlo en la tele, apaga la luz y elegid juntos.",
@@ -246,7 +248,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
 
         <LandingMessageBand
           title="Apoya a quien lo hace"
-          description="Cada título es de un creador real. Generación Maldita es un colectivo: si tienes cortos o películas propias, también puedes subirlos y que se vean."
+          description="Cada título es de un creador real que cuenta su visión a su manera. Si tienes cortos o películas propias, súbelos y deja que el público se tope con ellos."
           imageUrl={creatorsBandImage}
           cta={<button type="button" onClick={() => { changeView("creator-register"); }} className={bandCtaClass}>Regístrate como creador</button>}
         />
@@ -262,7 +264,7 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
           </button>
         </section>
 
-        <SiteFooter insetClassName="" />
+        <SiteFooter insetClassName="" withLight />
       </div>
     </MotionConfig>
   );

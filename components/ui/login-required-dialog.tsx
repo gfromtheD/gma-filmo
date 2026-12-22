@@ -53,7 +53,7 @@ export function LoginRequiredDialog({ open, onClose, onLogin, title, description
                   x: "-50%",
                   y: "-50%",
                   background:
-                    "radial-gradient(120% 60% at 50% 100%, rgba(91,63,209,0.4) 0%, rgba(91,63,209,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)",
+                    "radial-gradient(120% 60% at 50% 100%, rgba(34,177,107,0.4) 0%, rgba(34,177,107,0) 70%), linear-gradient(180deg, var(--gma-preview) 0%, var(--gma-preview-end) 100%)",
                 }}
                 initial={{ opacity: 0, scale: 0.92, y: "-46%" }}
                 animate={{ opacity: 1, scale: 1, y: "-50%" }}

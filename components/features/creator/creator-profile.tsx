@@ -225,7 +225,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
               Próximamente más contenido de este creador.
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 min-[1800px]:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {films.map((film) => (
                 <Link key={film.id} href={workPath(film)} className="block min-w-0">
                   <PosterCard item={film} ratio="portrait" fluid />

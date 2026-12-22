@@ -5,8 +5,20 @@ import {
   carouselColumns,
   carouselPadLeft,
   carouselSlotWidth,
+  layoutViewportWidth,
   topTenScale,
 } from "../../lib/home/carousel-geometry";
+
+test.describe("layoutViewportWidth (plataforma compacta, como al 50 %)", () => {
+  test("en escritorio cuenta el doble; en móvil y tableta, igual", () => {
+    expect(layoutViewportWidth(390)).toBe(390);
+    expect(layoutViewportWidth(1023)).toBe(1023);
+    expect(layoutViewportWidth(1024)).toBe(2048);
+    expect(layoutViewportWidth(1920)).toBe(3840);
+    expect(carouselColumns(layoutViewportWidth(1099))).toBe(3);
+    expect(carouselColumns(layoutViewportWidth(1100))).toBe(4);
+  });
+});
 
 test.describe("carouselColumns (N tarjetas completas + un trozo)", () => {
   test("2 en tableta, 3 desde 1000 px y 4 desde 2200 px", () => {
