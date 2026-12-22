@@ -103,6 +103,19 @@ const nextConfig = {
     ];
   },
 
+  // La dirección antigua (GMA Filmo) lleva a la nueva con la misma ruta, para que los enlaces que ya circulan
+  // acaben en Manzoo. Permanente: navegadores y buscadores se quedan con la nueva.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "gma-filmo.vercel.app" }],
+        destination: "https://manzoo.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   async rewrites() {
     return [{ source: "/r2/:path*", destination: `https://${r2Hostname}/:path*` }];
   },
