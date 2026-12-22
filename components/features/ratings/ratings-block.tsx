@@ -151,8 +151,8 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
   return (
     <section ref={sectionRef} className="flex flex-col gap-10">
       {isGuest ? (
-        <div className="mx-auto w-full max-w-[768px]">
-          <h2 className="mb-4 text-[clamp(22px,2.4vw,32px)] font-bold text-white">Valoraciones</h2>
+        <div className="mx-auto w-full max-w-[48rem]">
+          <h2 className="mb-4 text-[clamp(1.375rem,2.4vw,2rem)] font-bold text-white">Valoraciones</h2>
           <LoginPromptInput />
         </div>
       ) : showForm ? (
@@ -170,7 +170,7 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
 
       {/* Tu valoración, fijada arriba con sus acciones */}
       {existing && !isEditing && !isGuest && (
-        <div className="mx-auto w-full max-w-[768px]">
+        <div className="mx-auto w-full max-w-[48rem]">
           <ReviewCard
             isOwn
             review={{
@@ -186,7 +186,7 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
             }}
             actions={
               isConfirmingRemove ? (
-                <span className="flex items-center gap-3 text-[13px] font-bold">
+                <span className="flex items-center gap-3 text-[0.8125rem] font-bold">
                   <span className="text-white">¿Quitar tu valoración?</span>
                   <button
                     type="button"
@@ -205,7 +205,7 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
                   </button>
                 </span>
               ) : (
-                <span className="flex items-center gap-4 text-[13px] font-bold">
+                <span className="flex items-center gap-4 text-[0.8125rem] font-bold">
                   <button
                     type="button"
                     onClick={() => { setSave({ status: "idle" }); setRemoveError(null); setIsEditing(true); }}
@@ -225,7 +225,7 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
             }
           />
           {removeError && (
-            <p role="alert" className="mt-3 rounded-[6px] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[14px] font-medium text-red-200">
+            <p role="alert" className="mt-3 rounded-[0.375rem] border border-red-400/40 bg-red-500/10 px-4 py-3 text-[0.875rem] font-medium text-red-200">
               {removeError}
             </p>
           )}
@@ -233,20 +233,20 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
       )}
 
       {/* Valoraciones de otros usuarios */}
-      <div className="mx-auto flex w-full max-w-[768px] flex-col gap-4">
+      <div className="mx-auto flex w-full max-w-[48rem] flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[20px] font-bold text-white">
-            Valoraciones de usuarios{total > 0 ? <span className="ml-2 text-[16px] font-medium text-[#BBBBBB]">({total})</span> : null}
+          <h3 className="text-[1.25rem] font-bold text-white">
+            Valoraciones de usuarios{total > 0 ? <span className="ml-2 text-[1rem] font-medium text-[#BBBBBB]">({total})</span> : null}
           </h3>
           {total > 1 && (
-            <div role="group" aria-label="Ordenar valoraciones" className="flex gap-1 rounded-[6px] border border-white/10 bg-black/40 p-1">
+            <div role="group" aria-label="Ordenar valoraciones" className="flex gap-1 rounded-[0.375rem] border border-white/10 bg-black/40 p-1">
               {SORT_OPTIONS.map((option) => (
                 <button
                   key={option.id}
                   type="button"
                   aria-pressed={sort === option.id}
                   onClick={() => setSort(option.id)}
-                  className={`h-8 rounded-[4px] px-3 text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  className={`h-8 rounded-[0.25rem] px-3 text-[0.8125rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     sort === option.id ? "bg-white/15 text-white" : "text-[#BBBBBB] hover:text-white"
                   }`}
                 >
@@ -260,22 +260,22 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
         {loading ? (
           <div aria-busy="true" aria-label="Cargando valoraciones" className="flex flex-col gap-4">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-[150px] animate-pulse rounded-[8px] bg-white/5 motion-reduce:animate-none" />
+              <div key={i} className="h-[9.375rem] animate-pulse rounded-[0.5rem] bg-white/5 motion-reduce:animate-none" />
             ))}
           </div>
         ) : hasError && reviews.length === 0 ? (
-          <div role="alert" className="rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center">
-            <p className="text-[16px] font-medium text-white">No se pudieron cargar las valoraciones.</p>
+          <div role="alert" className="rounded-[0.5rem] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center">
+            <p className="text-[1rem] font-medium text-white">No se pudieron cargar las valoraciones.</p>
             <button
               type="button"
               onClick={() => setRefreshKey((k) => k + 1)}
-              className="mt-4 h-10 rounded-[4px] bg-white/10 px-5 text-[14px] font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-4 h-10 rounded-[0.25rem] bg-white/10 px-5 text-[0.875rem] font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Reintentar
             </button>
           </div>
         ) : others.length === 0 && !existing ? (
-          <p className="rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center text-[16px] text-[#BBBBBB]">
+          <p className="rounded-[0.5rem] border border-white/10 bg-black/40 backdrop-blur-md px-6 py-8 text-center text-[1rem] text-[#BBBBBB]">
             Aún no hay valoraciones con comentario. ¡Sé el primero en opinar!
           </p>
         ) : (
@@ -297,13 +297,13 @@ export function RatingsBlock({ title, numericId, autoOpen, onChange }: RatingsBl
                 type="button"
                 onClick={() => void loadMore()}
                 disabled={loadingMore}
-                className="mx-auto h-12 rounded-[4px] border-2 border-[#3A3A52] px-6 text-[15px] font-bold text-white transition-colors hover:border-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+                className="mx-auto h-12 rounded-[0.25rem] border-2 border-[#3A3A52] px-6 text-[0.9375rem] font-bold text-white transition-colors hover:border-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
               >
                 {loadingMore ? "Cargando…" : "Ver más valoraciones"}
               </button>
             )}
             {hasError && reviews.length > 0 && (
-              <p role="alert" className="text-center text-[14px] text-red-200">
+              <p role="alert" className="text-center text-[0.875rem] text-red-200">
                 No se pudieron cargar más valoraciones. Inténtalo de nuevo.
               </p>
             )}

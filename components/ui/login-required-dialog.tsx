@@ -48,7 +48,7 @@ export function LoginRequiredDialog({ open, onClose, onLogin, title, description
               onOpenAutoFocus={(event) => { event.preventDefault(); loginRef.current?.focus(); }}
             >
               <motion.div
-                className="fixed left-1/2 top-1/2 z-[501] max-h-[92svh] w-[min(92vw,34rem)] overflow-y-auto rounded-[28px] text-white shadow-[0_40px_120px_rgba(0,0,0,0.85)] ring-1 ring-white/15 outline-none"
+                className="fixed left-1/2 top-1/2 z-[501] max-h-[92svh] w-[min(92vw,34rem)] overflow-y-auto rounded-[1.75rem] text-white shadow-[0_2.5rem_7.5rem_rgba(0,0,0,0.85)] ring-1 ring-white/15 outline-none"
                 style={{
                   x: "-50%",
                   y: "-50%",
@@ -78,20 +78,20 @@ export function LoginRequiredDialog({ open, onClose, onLogin, title, description
                 </Dialog.Close>
 
                 <div className={`px-6 pb-7 text-center sm:px-9 sm:pb-9 ${media ? "-mt-10" : "pt-12"}`}>
-                  <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#22B16B] text-[#031A0E] shadow-[0_0_0_6px_var(--gma-preview)]">
+                  <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#22B16B] text-[#031A0E] shadow-[0_0_0_0.375rem_var(--gma-preview)]">
                     {badge}
                   </span>
 
                   <Dialog.Title className="mt-5 text-[clamp(1.6rem,4.6vw,2.15rem)] font-extrabold leading-[1.1] tracking-[-.02em]">
                     {title}
                   </Dialog.Title>
-                  <Dialog.Description className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#C9CFCB] sm:text-base">
+                  <Dialog.Description className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-[#C9CFCB] sm:text-base">
                     {description}
                   </Dialog.Description>
 
                   <ul className="mx-auto mt-6 flex max-w-sm flex-col gap-3 text-left">
                     {perks.map((perk) => (
-                      <li key={perk} className="flex items-start gap-3 text-[15px] leading-snug text-white">
+                      <li key={perk} className="flex items-start gap-3 text-[0.9375rem] leading-snug text-white">
                         <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22B16B]/20 text-[#58D99B]">
                           <GmaIcon name="check" size={13} strokeWidth={3} />
                         </span>
@@ -104,11 +104,11 @@ export function LoginRequiredDialog({ open, onClose, onLogin, title, description
                     ref={loginRef}
                     type="button"
                     onClick={onLogin}
-                    className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-[4px] bg-[#22B16B] px-8 text-[17px] font-bold leading-none text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-[0.25rem] bg-[#22B16B] px-8 text-[1.0625rem] font-bold leading-none text-[#021208] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
                     Iniciar sesión
                   </button>
-                  <Dialog.Close className="mt-3 inline-flex h-11 items-center justify-center rounded-[4px] px-5 text-[14px] font-semibold text-[#B9C0BC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  <Dialog.Close className="mt-3 inline-flex h-11 items-center justify-center rounded-[0.25rem] px-5 text-[0.875rem] font-semibold text-[#B9C0BC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                     Ahora no
                   </Dialog.Close>
                 </div>

@@ -125,22 +125,20 @@ export default function ConfigurarPerfilPage() {
         }}
       >
         {/* Logo */}
-        <div className="mb-8 flex items-baseline gap-1.5">
-          <span className="text-[20px] font-extrabold uppercase tracking-[0.02em] text-white">GMA</span>
-          <span className="text-[13px] font-semibold uppercase tracking-[0.06em]" style={{ color: "#22B16B" }}>filmo</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo-manzoo.svg" alt="Manzoo" width={65} height={48} className="mb-8 h-12 w-auto" />
 
-        <h1 className="mb-1 text-[24px] font-extrabold tracking-[-0.02em] text-white">
+        <h1 className="mb-1 text-[1.5rem] font-extrabold tracking-[-0.02em] text-white">
           Configura tu perfil
         </h1>
-        <p className="mb-8 text-[13px] text-[#686868]">
-          Elige cómo quieres que te veamos en GMA·filmo.
+        <p className="mb-8 text-[0.8125rem] text-[#686868]">
+          Elige cómo quieres que te veamos en Manzoo.
         </p>
 
         {/* Avatar preview */}
         <div className="mb-8 flex justify-center">
           <div
-            className="flex h-20 w-20 items-center justify-center rounded-full text-[32px] font-extrabold text-[#031A0E] transition-colors duration-200"
+            className="flex h-20 w-20 items-center justify-center rounded-full text-[2rem] font-extrabold text-[#031A0E] transition-colors duration-200"
             style={{ background: color }}
           >
             {initial}
@@ -150,7 +148,7 @@ export default function ConfigurarPerfilPage() {
         <form onSubmit={handleSave} className="flex flex-col gap-5">
           {/* Name */}
           <div>
-            <label className="mb-1.5 block text-[12px] font-semibold uppercase tracking-widest text-[#585858]">
+            <label className="mb-1.5 block text-[0.75rem] font-semibold uppercase tracking-widest text-[#585858]">
               Tu nombre
             </label>
             <input
@@ -160,20 +158,20 @@ export default function ConfigurarPerfilPage() {
               onChange={(e) => setName(e.target.value)}
               placeholder="¿Cómo te llamas?"
               maxLength={40}
-              className="min-w-0 w-full rounded-md border border-gma-line-strong bg-gma-panel px-4 py-3 text-[16px] text-white placeholder-[#585858] outline-none transition-colors focus:border-[#22B16B]/60"
+              className="min-w-0 w-full rounded-md border border-gma-line-strong bg-gma-panel px-4 py-3 text-[1rem] text-white placeholder-[#585858] outline-none transition-colors focus:border-[#22B16B]/60"
               required
             />
-            <p className="mt-1.5 text-[12px] text-[#686868]">Privado: solo lo ves tú.</p>
+            <p className="mt-1.5 text-[0.75rem] text-[#686868]">Privado: solo lo ves tú.</p>
           </div>
 
           {/* @usuario */}
           {initialUsername && (
             <div>
-              <label htmlFor="username" className="mb-1.5 block text-[12px] font-semibold uppercase tracking-widest text-[#585858]">
+              <label htmlFor="username" className="mb-1.5 block text-[0.75rem] font-semibold uppercase tracking-widest text-[#585858]">
                 Nombre de usuario
               </label>
               <div className="flex min-w-0 items-center rounded-md border border-gma-line-strong bg-gma-panel px-4 transition-colors focus-within:border-[#22B16B]/60">
-                <span aria-hidden="true" className="text-[16px] text-[#585858]">@</span>
+                <span aria-hidden="true" className="text-[1rem] text-[#585858]">@</span>
                 <input
                   id="username"
                   type="text"
@@ -185,10 +183,10 @@ export default function ConfigurarPerfilPage() {
                   spellCheck={false}
                   aria-invalid={shownUsernameError ? true : undefined}
                   aria-describedby="username-hint"
-                  className="min-w-0 w-full bg-transparent py-3 pl-0.5 text-[16px] text-white outline-none"
+                  className="min-w-0 w-full bg-transparent py-3 pl-0.5 text-[1rem] text-white outline-none"
                 />
               </div>
-              <p id="username-hint" role="status" className={`mt-1.5 text-[12px] ${shownUsernameError ? "text-[#ff7b7b]" : availability === "free" ? "text-[#5FD39A]" : "text-[#686868]"}`}>
+              <p id="username-hint" role="status" className={`mt-1.5 text-[0.75rem] ${shownUsernameError ? "text-[#ff7b7b]" : availability === "free" ? "text-[#5FD39A]" : "text-[#686868]"}`}>
                 {shownUsernameError
                   ?? (availability === "checking" ? "Comprobando…"
                     : availability === "free" ? `@${candidate} está libre.`
@@ -199,7 +197,7 @@ export default function ConfigurarPerfilPage() {
 
           {/* Color */}
           <div>
-            <p className="mb-3 text-[12px] font-semibold uppercase tracking-widest text-[#585858]">
+            <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-widest text-[#585858]">
               Color de perfil
             </p>
             <div className="flex flex-wrap gap-3">
@@ -226,7 +224,7 @@ export default function ConfigurarPerfilPage() {
           <button
             type="submit"
             disabled={loading || !name.trim() || availability === "taken" || Boolean(candidateProblem)}
-            className="mt-2 w-full rounded-[4px] bg-[#22B16B] py-3 text-[14px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-2 w-full rounded-[0.25rem] bg-[#22B16B] py-3 text-[0.875rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Guardando…" : "Empezar a ver →"}
           </button>

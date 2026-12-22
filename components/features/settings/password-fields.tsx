@@ -8,7 +8,7 @@ import { MIN_PASSWORD_LENGTH, passwordErrorMessage, validateNewPassword } from "
 export const RECOVERY_REDIRECT_PATH = "/auth/callback/recuperar";
 
 const INPUT =
-  "w-full rounded-[8px] border border-gma-line-strong bg-gma-surface py-2.5 pl-3 pr-20 text-base text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B] sm:text-[13.5px]";
+  "w-full rounded-[0.5rem] border border-gma-line-strong bg-gma-surface py-2.5 pl-3 pr-20 text-base text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B] sm:text-[0.8438rem]";
 
 /** Campo de contraseña con botón para mostrarla u ocultarla. */
 export function PasswordInput({ label, value, onChange, autoComplete, autoFocus }: {
@@ -22,14 +22,14 @@ export function PasswordInput({ label, value, onChange, autoComplete, autoFocus 
   const [isVisible, setIsVisible] = useState(false);
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[12.5px] font-semibold text-[#C4C4C4]">{label}</label>
+      <label htmlFor={id} className="text-[0.7812rem] font-semibold text-[#C4C4C4]">{label}</label>
       <div className="relative">
         <input
           id={id} type={isVisible ? "text" : "password"} value={value} autoComplete={autoComplete} autoFocus={autoFocus}
           onChange={(e) => onChange(e.target.value)} className={INPUT}
         />
         <button type="button" onClick={() => setIsVisible((v) => !v)} aria-pressed={isVisible}
-          className="absolute inset-y-0 right-1 my-auto h-8 rounded-[6px] px-2.5 text-[12px] font-semibold text-[#A8A8A8] hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+          className="absolute inset-y-0 right-1 my-auto h-8 rounded-[0.375rem] px-2.5 text-[0.75rem] font-semibold text-[#A8A8A8] hover:text-white focus-visible:outline-2 focus-visible:outline-white">
           {isVisible ? "Ocultar" : "Mostrar"}
         </button>
       </div>
@@ -101,7 +101,7 @@ export function ChangePasswordForm({ email }: { readonly email: string | null })
   }
 
   const feedbackNode = feedback && (
-    <p role="status" className={`mt-2 text-[12px] ${feedback.danger ? "text-[#ff5252]" : "text-[#22B16B]"}`}>{feedback.text}</p>
+    <p role="status" className={`mt-2 text-[0.75rem] ${feedback.danger ? "text-[#ff5252]" : "text-[#22B16B]"}`}>{feedback.text}</p>
   );
 
   if (!isOpen) {
@@ -109,7 +109,7 @@ export function ChangePasswordForm({ email }: { readonly email: string | null })
       <div>
         <div className="flex justify-end">
           <button type="button" onClick={() => { setIsOpen(true); setFeedback(null); }}
-            className="min-h-11 rounded-[4px] bg-gma-surface px-4 py-1.5 text-[13px] font-bold text-[#C4C4C4] transition-colors duration-150 hover:bg-gma-border hover:text-white">
+            className="min-h-11 rounded-[0.25rem] bg-gma-surface px-4 py-1.5 text-[0.8125rem] font-bold text-[#C4C4C4] transition-colors duration-150 hover:bg-gma-border hover:text-white">
             {hasPassword ? "Cambiar" : "Crear contraseña"}
           </button>
         </div>
@@ -123,17 +123,17 @@ export function ChangePasswordForm({ email }: { readonly email: string | null })
       {hasPassword && <PasswordInput label="Contraseña actual" value={current} onChange={setCurrent} autoComplete="current-password" autoFocus />}
       <PasswordInput label="Nueva contraseña" value={next} onChange={setNext} autoComplete="new-password" autoFocus={!hasPassword} />
       <PasswordInput label="Repite la nueva contraseña" value={confirmation} onChange={setConfirmation} autoComplete="new-password" />
-      <p className="text-[12px] text-[#7C7C7C]">Mínimo {MIN_PASSWORD_LENGTH} caracteres.</p>
+      <p className="text-[0.75rem] text-[#7C7C7C]">Mínimo {MIN_PASSWORD_LENGTH} caracteres.</p>
       <div className="flex flex-wrap items-center justify-end gap-2">
         <button type="button" onClick={() => { reset(); setIsOpen(false); setFeedback(null); }}
-          className="min-h-11 rounded-[4px] px-4 text-[13px] font-semibold text-[#A8A8A8] hover:text-white">Cancelar</button>
+          className="min-h-11 rounded-[0.25rem] px-4 text-[0.8125rem] font-semibold text-[#A8A8A8] hover:text-white">Cancelar</button>
         <button type="submit" disabled={isSaving}
-          className="min-h-11 rounded-[4px] bg-[#22B16B] px-5 text-[13px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:opacity-50">
+          className="min-h-11 rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.8125rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:opacity-50">
           {isSaving ? "Guardando…" : "Guardar contraseña"}
         </button>
       </div>
       {hasPassword && (
-        <button type="button" onClick={() => void handleSendLink()} className="self-start text-[12.5px] font-semibold text-[#5FD39A] underline-offset-4 hover:underline">
+        <button type="button" onClick={() => void handleSendLink()} className="self-start text-[0.7812rem] font-semibold text-[#5FD39A] underline-offset-4 hover:underline">
           ¿No recuerdas la actual? Te enviamos un enlace
         </button>
       )}

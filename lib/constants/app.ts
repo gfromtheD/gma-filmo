@@ -1,9 +1,9 @@
-export const APP_NAME = "GMA Filmo";
+export const APP_NAME = "Manzoo";
 
 export const APP_LOCALE = "es";
 
 export const APP_METADATA = {
-  title: "GMA Filmo",
+  title: "Manzoo",
   description: "El cine es nuestro.",
 } as const;
 

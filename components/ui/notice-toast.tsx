@@ -54,14 +54,14 @@ export function useNoticeToast(): NoticeToast {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-[calc(86px+env(safe-area-inset-bottom))] left-1/2 lg:bottom-6 z-[400] flex w-[min(92vw,460px)] -translate-x-1/2 items-center gap-4 rounded-[8px] bg-gma-border px-5 py-4 text-[14px] font-medium text-white shadow-[0_18px_48px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
+            className="fixed bottom-[calc(5.375rem+env(safe-area-inset-bottom))] left-1/2 lg:bottom-6 z-[400] flex w-[min(92vw,28.75rem)] -translate-x-1/2 items-center gap-4 rounded-[0.5rem] bg-gma-border px-5 py-4 text-[0.875rem] font-medium text-white shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] ring-1 ring-white/10"
           >
             <p className="flex-1 leading-snug">{notice.message}</p>
             {notice.showLogin && (
               <Link
                 href="/?login=1"
                 onClick={dismiss}
-                className="shrink-0 rounded-[4px] bg-[#22B16B] px-3 py-1.5 text-[13px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="shrink-0 rounded-[0.25rem] bg-[#22B16B] px-3 py-1.5 text-[0.8125rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Iniciar sesión
               </Link>
@@ -70,7 +70,7 @@ export function useNoticeToast(): NoticeToast {
               type="button"
               onClick={dismiss}
               aria-label="Cerrar aviso"
-              className="shrink-0 text-[18px] leading-none text-[#BBBBBB] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="shrink-0 text-[1.125rem] leading-none text-[#BBBBBB] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               ×
             </button>

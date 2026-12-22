@@ -51,12 +51,12 @@ function LayerArt({ layer }: { layer: Layer }) {
   return (
     <>
       {/* Capa 1: toda la pantalla, muy desenfocada y a media opacidad: el tinte base de la página. */}
-      <Blurred layer={layer} className="opacity-50 blur-[80px]" />
+      <Blurred layer={layer} className="opacity-50 blur-[5rem]" />
       {/* Capa 2: franja superior (40 % de la altura), menos desenfocada, que se desvanece hacia abajo. Entra con mezcla
           «screen» y solo al 20 %: añade luz y color arriba, donde está el hero, sin teñir el resto. */}
       <div className="absolute inset-x-0 top-0 hidden h-[40vh] opacity-20 mix-blend-screen lg:block">
         <div className="h-full w-full" style={TOP_FADE_MASK}>
-          <Blurred layer={layer} className="blur-[50px]" />
+          <Blurred layer={layer} className="blur-[3.125rem]" />
         </div>
       </div>
     </>

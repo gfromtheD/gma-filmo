@@ -84,12 +84,12 @@ function sortCollections(collections: readonly Collection[], sort: ShelfSort, or
 }
 
 const MENU_CONTENT =
-  "z-50 min-w-[210px] rounded-[8px] border border-white/10 bg-[#0C1611]/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+  "z-50 min-w-[13.125rem] rounded-[0.5rem] border border-white/10 bg-[#0C1611]/95 p-1.5 shadow-[0_1.5rem_3.75rem_-1.25rem_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 const MENU_ITEM =
-  "flex cursor-pointer items-center justify-between gap-3 rounded-[4px] px-3 py-2.5 text-[14px] text-white outline-none data-[highlighted]:bg-white/[0.08]";
+  "flex cursor-pointer items-center justify-between gap-3 rounded-[0.25rem] px-3 py-2.5 text-[0.875rem] text-white outline-none data-[highlighted]:bg-white/[0.08]";
 const TOOL_BUTTON =
-  "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/10 bg-white/[0.05] px-3 text-[13.5px] font-semibold text-[#E0E0E0] transition-colors hover:bg-white/[0.1] hover:text-white focus-visible:outline-2 focus-visible:outline-white data-[state=open]:bg-white/[0.12]";
-const SEGMENT = "inline-flex shrink-0 rounded-[4px] border border-white/10 bg-white/[0.05] p-0.5";
+  "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.25rem] border border-white/10 bg-white/[0.05] px-3 text-[0.8438rem] font-semibold text-[#E0E0E0] transition-colors hover:bg-white/[0.1] hover:text-white focus-visible:outline-2 focus-visible:outline-white data-[state=open]:bg-white/[0.12]";
+const SEGMENT = "inline-flex shrink-0 rounded-[0.25rem] border border-white/10 bg-white/[0.05] p-0.5";
 
 interface Props {
   readonly collections: readonly Collection[];
@@ -216,7 +216,7 @@ export function ListShelf({
     <div className="flex min-w-0 max-w-full flex-col gap-3">
       {/* Barra: cuántas hay, «Organizar» (que despliega sus ajustes en horizontal) y «Nueva carpeta». */}
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <p className="w-full text-[13.5px] tabular-nums text-[#8A8A8A] sm:mr-auto sm:w-auto sm:shrink-0" aria-live="polite">
+        <p className="w-full text-[0.8438rem] tabular-nums text-[#8A8A8A] sm:mr-auto sm:w-auto sm:shrink-0" aria-live="polite">
           {ordered.length} {ordered.length === 1 ? "carpeta" : "carpetas"}
           {isRow && scroll.total > scroll.visible + 8 ? ` · viendo ${firstShown}–${lastShown}` : ""}
         </p>
@@ -259,7 +259,7 @@ export function ListShelf({
                 <div role="radiogroup" aria-label="Tamaño de las carpetas" className={SEGMENT}>
                   {SIZES.map((s) => (
                     <button key={s.id} type="button" role="radio" aria-checked={size === s.id} onClick={() => onSizeChange(s.id)} title={s.label}
-                      className={`min-h-9 min-w-9 rounded-[3px] px-2.5 text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${size === s.id ? "bg-[#22B16B] text-[#031A0E]" : "text-[#C4C4C4] hover:text-white"}`}>
+                      className={`min-h-9 min-w-9 rounded-[0.1875rem] px-2.5 text-[0.8125rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${size === s.id ? "bg-[#22B16B] text-[#031A0E]" : "text-[#C4C4C4] hover:text-white"}`}>
                       {s.id.toUpperCase()}
                     </button>
                   ))}
@@ -268,7 +268,7 @@ export function ListShelf({
                 <div role="radiogroup" aria-label="Vista" className={SEGMENT}>
                   {([["fila", "Fila"], ["cuadricula", "Cuadrícula"]] as const).map(([id, label]) => (
                     <button key={id} type="button" role="radio" aria-checked={layout === id} onClick={() => onLayoutChange(id)}
-                      className={`min-h-9 rounded-[3px] px-3 text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${layout === id ? "bg-white/[0.14] text-white" : "text-[#C4C4C4] hover:text-white"}`}>
+                      className={`min-h-9 rounded-[0.1875rem] px-3 text-[0.8125rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${layout === id ? "bg-white/[0.14] text-white" : "text-[#C4C4C4] hover:text-white"}`}>
                       {label}
                     </button>
                   ))}
@@ -281,14 +281,14 @@ export function ListShelf({
                       <NavArrowDown aria-hidden="true" className="size-4 transition-transform group-data-[state=open]:rotate-180" />
                     </DropdownMenu.Trigger>
                     <DropdownMenu.Portal>
-                      <DropdownMenu.Content align="end" sideOffset={6} className={`${MENU_CONTENT} max-h-[min(60vh,360px)] overflow-y-auto`}>
+                      <DropdownMenu.Content align="end" sideOffset={6} className={`${MENU_CONTENT} max-h-[min(60vh,22.5rem)] overflow-y-auto`}>
                         {ordered.map((c) => (
                           <DropdownMenu.Item key={c.id} onSelect={() => jumpTo(c.id)} className={MENU_ITEM}>
                             <span className="flex min-w-0 items-center gap-2.5">
                               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ background: colorOf(c) }} />
                               <span className="truncate">{c.name}</span>
                             </span>
-                            <span className="shrink-0 text-[12.5px] tabular-nums text-[#8A8A8A]">{c.items.length}</span>
+                            <span className="shrink-0 text-[0.7812rem] tabular-nums text-[#8A8A8A]">{c.items.length}</span>
                           </DropdownMenu.Item>
                         ))}
                       </DropdownMenu.Content>
@@ -302,13 +302,13 @@ export function ListShelf({
 
         <button type="button" aria-expanded={isOrganizing} aria-controls="ajustes-carpetas" onClick={() => { setIsOrganizing((v) => !v); setIsArranging(false); }}
           className={`${TOOL_BUTTON} max-sm:flex-1 max-sm:justify-center ${isOrganizing ? "!border-white/40 !bg-white/15 !text-white" : ""}`}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.125rem]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" />
           </svg>
           Organizar
         </button>
         {arranging && (
-          <p role="status" className="w-full text-[13.5px] font-medium text-[#C4C4C4] max-sm:order-last">
+          <p role="status" className="w-full text-[0.8438rem] font-medium text-[#C4C4C4] max-sm:order-last">
             {isCoarse
               ? pickedId ? "Ahora toca la carpeta que quieres que quede detrás de ella. Toca fuera para cancelar." : "Toca la carpeta que quieres mover."
               : "Arrastra las carpetas o usa las flechas para colocarlas."}
@@ -316,7 +316,7 @@ export function ListShelf({
         )}
         {canCreate && (
           <button type="button" onClick={onNewFolder}
-            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#22B16B] px-3.5 text-[13.5px] font-bold max-sm:flex-1 max-sm:justify-center text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white">
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.25rem] bg-[#22B16B] px-3.5 text-[0.8438rem] font-bold max-sm:flex-1 max-sm:justify-center text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white">
             <Plus className="size-4" /> Nueva carpeta
           </button>
         )}
@@ -339,7 +339,7 @@ export function ListShelf({
               <div key={collection.id} id={`carpeta-${collection.id}`}
                 data-carpeta-propia={arranging && isCustom ? "" : undefined}
                 onClickCapture={(event) => handleArrangeTap(event, collection)}
-                className={`relative shrink-0 snap-center select-none transition-[opacity,transform,filter] duration-300 [-webkit-touch-callout:none] ease-[cubic-bezier(0.34,1.36,0.5,1)] ${dragId === collection.id ? "scale-95 opacity-40" : ""} ${isPicked ? "-translate-y-3 scale-[1.05] drop-shadow-[0_18px_28px_rgba(255,255,255,0.18)]" : ""} ${arranging && isCustom && pickedId !== null && !isPicked ? "opacity-80" : ""}`}
+                className={`relative shrink-0 snap-center select-none transition-[opacity,transform,filter] duration-300 [-webkit-touch-callout:none] ease-[cubic-bezier(0.34,1.36,0.5,1)] ${dragId === collection.id ? "scale-95 opacity-40" : ""} ${isPicked ? "-translate-y-3 scale-[1.05] drop-shadow-[0_1.125rem_1.75rem_rgba(255,255,255,0.18)]" : ""} ${arranging && isCustom && pickedId !== null && !isPicked ? "opacity-80" : ""}`}
                 draggable={isDraggable}
                 onDragStart={isDraggable ? (e) => { setDragId(collection.id); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", collection.id); } : undefined}
                 onDragEnd={() => setDragId(null)}
@@ -358,7 +358,7 @@ export function ListShelf({
                     open={isSelected && !arranging}
                     onOpenChange={(next) => { if (next && !arranging) pick(collection.id, document.getElementById(`carpeta-${collection.id}`)); }}
                   />
-                  <span aria-hidden="true" className={`mx-auto mt-1 block h-[3px] rounded-[2px] bg-white transition-[width,opacity] duration-300 ${isSelected ? "w-10 opacity-90" : "w-0 opacity-0"}`} />
+                  <span aria-hidden="true" className={`mx-auto mt-1 block h-[0.1875rem] rounded-[2px] bg-white transition-[width,opacity] duration-300 ${isSelected ? "w-10 opacity-90" : "w-0 opacity-0"}`} />
                 </div>
 
                 {arranging && isCustom && (
@@ -368,7 +368,7 @@ export function ListShelf({
                       className="grid size-10 place-items-center rounded-full bg-black/75 text-white backdrop-blur-sm transition-opacity hover:bg-black focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30">
                       <ArrowLeft className="size-5" />
                     </button>
-                    <span className="rounded-[4px] bg-black/75 px-2 py-1 text-[11.5px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">{isCoarse ? (isPicked ? "Elegida" : "Mover") : "Arrastra"}</span>
+                    <span className="rounded-[0.25rem] bg-black/75 px-2 py-1 text-[0.7188rem] font-bold uppercase tracking-wide text-white backdrop-blur-sm">{isCoarse ? (isPicked ? "Elegida" : "Mover") : "Arrastra"}</span>
                     <button type="button" data-nudge="" aria-label={`Mover ${collection.name} hacia atrás`} disabled={customAt === customIds.length - 1} onClick={() => nudge(collection.id, 1)}
                       style={{ pointerEvents: "auto" }}
                       className="grid size-10 place-items-center rounded-full bg-black/75 text-white backdrop-blur-sm transition-opacity hover:bg-black focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30">
@@ -383,8 +383,8 @@ export function ListShelf({
           {canCreate && (
             <div className="shrink-0 snap-center self-end" style={{ width }}>
               <button type="button" onClick={onNewFolder} style={{ height: bodyHeight }}
-                className="group grid w-full place-items-center rounded-[8px] border border-dashed border-white/15 text-[#A8A8A8] transition-colors hover:border-[#22B16B]/60 hover:bg-[#22B16B]/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-white">
-                <span className="flex flex-col items-center gap-2 text-[13.5px] font-semibold">
+                className="group grid w-full place-items-center rounded-[0.5rem] border border-dashed border-white/15 text-[#A8A8A8] transition-colors hover:border-[#22B16B]/60 hover:bg-[#22B16B]/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+                <span className="flex flex-col items-center gap-2 text-[0.8438rem] font-semibold">
                   <span className="grid size-11 place-items-center rounded-full bg-white/[0.06] transition-transform duration-300 group-hover:rotate-90 motion-reduce:transition-none"><Plus className="size-5" /></span>
                   Nueva carpeta
                 </span>
@@ -410,7 +410,7 @@ export function ListShelf({
 
       {/* Indicador de por dónde vas en una fila larga. */}
       {isRow && scroll.total > scroll.visible + 8 && (
-        <div aria-hidden="true" className="-mt-1 h-[3px] rounded-[2px] bg-white/10">
+        <div aria-hidden="true" className="-mt-1 h-[0.1875rem] rounded-[2px] bg-white/10">
           <div className="h-full rounded-[2px] bg-white/60 transition-[margin,width] duration-150"
             style={{ width: `${(scroll.visible / scroll.total) * 100}%`, marginLeft: `${(scroll.left / scroll.total) * 100}%` }} />
         </div>

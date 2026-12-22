@@ -141,7 +141,7 @@ function LoginCardInner({ onRegister }: LoginCardProps) {
                 <button
                   type="button"
                   onClick={() => void handleForgotPassword()}
-                  className="text-[14px] text-[#B5B5B5] transition-colors hover:text-white"
+                  className="text-[0.875rem] text-[#B5B5B5] transition-colors hover:text-white"
                 >
                   ¿Olvidaste tu contraseña?
                 </button>
@@ -158,7 +158,7 @@ function LoginCardInner({ onRegister }: LoginCardProps) {
         )}
       </AnimatePresence>
 
-      <p className="text-center text-[15px] font-medium text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.9)]">
+      <p className="text-center text-[0.9375rem] font-medium text-white [text-shadow:0_1px_0.875rem_rgba(0,0,0,0.9)]">
         ¿Aún no tienes cuenta?{" "}
         <button type="button" onClick={onRegister} className="font-bold text-[#58D99B] transition-colors hover:underline">
           Regístrate

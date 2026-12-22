@@ -40,13 +40,13 @@ export function DonationPanel({ creator, appUrl, onClose, onContinue }: Donation
     <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="support-title"
       className="relative max-h-[90svh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/15 bg-gma-surface-2 p-6 text-white">
       <button type="button" onClick={onClose} aria-label="Cerrar panel de apoyo" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/15"><X size={20} /></button>
-      <p className="pr-12 text-xs font-bold tracking-widest text-[#22B16B]">GMA FILMO</p>
+      <p className="pr-12 text-xs font-bold tracking-widest text-[#22B16B]">MANZOO</p>
       <h2 id="support-title" className="mt-3 pr-8 text-2xl font-bold">Apoya a {creator.nombre}</h2>
-      <p className="mt-2 text-sm text-[#C4C4C4]">Escanea desde el móvil y elige cómo apoyar al creador. No necesitas iniciar sesión en GMA.</p>
+      <p className="mt-2 text-sm text-[#C4C4C4]">Escanea desde el móvil y elige cómo apoyar al creador. No necesitas iniciar sesión en Manzoo.</p>
       {url && <div className="mt-6 hidden justify-center sm:flex">
         <div className="rounded-xl bg-white p-4"><QRCodeSVG value={url} size={192} bgColor="#ffffff" fgColor="#000000" level="M" marginSize={4} title={`Apoyar a ${creator.nombre}`} /></div>
       </div>}
-      <a href={url ?? path} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center rounded-[4px] bg-[#22B16B] p-3 font-semibold text-[#031A0E]">Abrir página de apoyo</a>
+      <a href={url ?? path} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center rounded-[0.25rem] bg-[#22B16B] p-3 font-semibold text-[#031A0E]">Abrir página de apoyo</a>
       <p className="mt-3 text-center text-xs text-[#7C7C7C]">{methods.map(method => method.key === "bitcoin" ? "Bitcoin" : method.key === "paypal" ? "PayPal" : "Patreon").join(" · ")}</p>
       {onContinue && <button type="button" onClick={onContinue} className="mt-4 min-h-11 w-full text-sm text-[#C4C4C4] underline">Siguiente corto</button>}
     </div>

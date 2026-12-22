@@ -44,7 +44,7 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
         <Bell width={20} height={20} strokeWidth={1.8} aria-hidden="true" />
         <span className="flex-1">Notificaciones</span>
         {unread > 0 && (
-          <span aria-label={`${unread} sin leer`} className="grid h-5 min-w-5 place-items-center rounded-full bg-[#22B16B] px-1.5 text-[11.5px] font-bold tabular-nums text-[#031A0E]">
+          <span aria-label={`${unread} sin leer`} className="grid h-5 min-w-5 place-items-center rounded-full bg-[#22B16B] px-1.5 text-[0.7188rem] font-bold tabular-nums text-[#031A0E]">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -52,27 +52,27 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
 
       <DropdownMenu.Portal>
         <DropdownMenu.SubContent sideOffset={6} alignOffset={-8} collisionPadding={12}
-          className="z-[210] w-[340px] max-w-[calc(100vw-24px)] rounded-[8px] bg-gma-border p-2 shadow-[0_18px_48px_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-          <p className="px-3 pb-1.5 pt-2 text-[15px] font-extrabold text-white">Notificaciones</p>
+          className="z-[210] w-[21.25rem] max-w-[calc(100vw-1.5rem)] rounded-[0.5rem] bg-gma-border p-2 shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+          <p className="px-3 pb-1.5 pt-2 text-[0.9375rem] font-extrabold text-white">Notificaciones</p>
 
           {!isLoaded ? (
-            <p className="px-3 py-4 text-[13.5px] text-[#BBBBBB]">Cargando…</p>
+            <p className="px-3 py-4 text-[0.8438rem] text-[#BBBBBB]">Cargando…</p>
           ) : items.length === 0 ? (
-            <p className="px-3 py-4 text-[13.5px] leading-5 text-[#BBBBBB]">{isCreator ? "Aún no tienes notificaciones. Te avisaremos aquí cuando valoren tus obras o respondan a tus comentarios." : "Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios."}</p>
+            <p className="px-3 py-4 text-[0.8438rem] leading-5 text-[#BBBBBB]">{isCreator ? "Aún no tienes notificaciones. Te avisaremos aquí cuando valoren tus obras o respondan a tus comentarios." : "Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios."}</p>
           ) : (
-            <div className="max-h-[360px] overflow-y-auto">
+            <div className="max-h-[22.5rem] overflow-y-auto">
               {items.map((n) => (
                 <DropdownMenu.Item key={n.id} asChild>
                   <Link href={notificationHref(n)}
-                    className="flex items-start gap-3 rounded-[6px] px-3 py-2.5 outline-none transition-colors data-[highlighted]:bg-white/10">
+                    className="flex items-start gap-3 rounded-[0.375rem] px-3 py-2.5 outline-none transition-colors data-[highlighted]:bg-white/10">
                     <span aria-hidden="true" className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[#22B16B]/15 text-[#5FD39A]">
                       {n.kind === "rating" ? <Star width={16} height={16} strokeWidth={1.8} /> : <ChatBubble width={16} height={16} strokeWidth={1.8} />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className={`block text-[14px] leading-5 ${n.isRead ? "text-[#D0D0D0]" : "font-semibold text-white"}`}>
+                      <span className={`block text-[0.875rem] leading-5 ${n.isRead ? "text-[#D0D0D0]" : "font-semibold text-white"}`}>
                         {notificationText({ kind: n.kind, score: n.score, title: n.film.title, actorName: n.actorName ?? undefined })}
                       </span>
-                      <span className="mt-0.5 block text-[12.5px] text-[#9A9A9A]">{relativeTime(new Date(n.createdAt).getTime())}</span>
+                      <span className="mt-0.5 block text-[0.7812rem] text-[#9A9A9A]">{relativeTime(new Date(n.createdAt).getTime())}</span>
                     </span>
                     {!n.isRead && <span aria-label="Nueva" className="mt-2 size-2 shrink-0 rounded-full bg-[#22B16B]" />}
                   </Link>
@@ -84,7 +84,7 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
           <DropdownMenu.Separator className="my-2 h-px bg-white/10" />
           {isCreator && (
           <DropdownMenu.Item asChild>
-            <Link href="/mi-estudio" className="flex h-11 items-center rounded-[6px] px-3 text-[14px] font-semibold text-[#5FD39A] outline-none transition-colors data-[highlighted]:bg-white/10">
+            <Link href="/mi-estudio" className="flex h-11 items-center rounded-[0.375rem] px-3 text-[0.875rem] font-semibold text-[#5FD39A] outline-none transition-colors data-[highlighted]:bg-white/10">
               Ver tu audiencia en Mi Estudio
             </Link>
           </DropdownMenu.Item>

@@ -44,6 +44,7 @@ import {
   User,
   Xmark,
 } from "iconoir-react";
+import { iconSize } from "@/components/ui/icons";
 
 export type GmaIconName =
   | "play" | "pause" | "search" | "home" | "film" | "series" | "bookmark" | "user" | "settings" | "plus" | "check" | "chevronRight" | "chevronLeft" | "chevronDown" | "arrowLeft" | "close" | "bell" | "info" | "star" | "heart" | "download" | "volume" | "mute" | "cc" | "backward" | "forward" | "fullscreen" | "trash" | "filter" | "stats" | "card" | "languages" | "shield" | "mail" | "doc" | "logout" | "sparkle" | "delete" | "capslock" | "space" | "enter" | "audio" | "sliders";
@@ -105,5 +106,5 @@ const ICONS: Record<GmaIconName, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 export function GmaIcon({ name, size = 20, className = "", strokeWidth = 1.8, style }: GmaIconProps) {
   const Icon = ICONS[name];
-  return <Icon width={size} height={size} strokeWidth={strokeWidth} className={className} style={style} aria-hidden="true" />;
+  return <Icon width={iconSize(size)} height={iconSize(size)} strokeWidth={strokeWidth} className={className} style={style} aria-hidden="true" />;
 }

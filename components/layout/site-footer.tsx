@@ -48,9 +48,9 @@ const SOCIAL_ICON_PATHS: Record<SiteSocialKey, string> = {
   youtube: siYoutube.path,
 };
 
-const LINK_BASE = "rounded-[3px] text-[#949494] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const LINK_CLASS = `${LINK_BASE} text-[13px]`;
-const LEGAL_LINK_CLASS = `${LINK_BASE} flex min-h-11 items-center text-[12px]`;
+const LINK_BASE = "rounded-[0.1875rem] text-[#949494] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const LINK_CLASS = `${LINK_BASE} text-[0.8125rem]`;
+const LEGAL_LINK_CLASS = `${LINK_BASE} flex min-h-11 items-center text-[0.75rem]`;
 
 function SocialIcon({ path }: { path: string }) {
   return (
@@ -82,16 +82,16 @@ export function SiteFooter({ insetClassName }: SiteFooterProps) {
       <footer className="border-t border-white/10">
         <div data-footer-expanded className="px-4 pb-8 pt-10 sm:px-8 lg:px-16">
           <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-            <div className="max-w-[320px]">
+            <div className="max-w-[20rem]">
               <Link
                 href="/inicio"
-                aria-label="GMA Filmo, ir al inicio"
-                className="inline-block rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                aria-label="Manzoo, ir al inicio"
+                className="inline-block rounded-[0.1875rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/logo-gma.png" alt="" width={112} height={36} loading="eager" style={{ height: 32, width: "auto" }} />
+                <img src="/images/logo-manzoo.svg" alt="" width={65} height={48} loading="eager" style={{ height: "3rem", width: "auto" }} />
               </Link>
-              <p className="mt-3 text-[13px] leading-[1.6] text-[#949494]">
+              <p className="mt-3 text-[0.8125rem] leading-[1.6] text-[#949494]">
                 Cortos, animación y nuevas voces del cine independiente. Una plataforma gratuita y sin publicidad del
                 colectivo Generación Maldita.
               </p>
@@ -100,7 +100,7 @@ export function SiteFooter({ insetClassName }: SiteFooterProps) {
             <div className="grid grid-cols-2 gap-x-10 gap-y-8 lg:gap-x-16">
               {GROUPS.map((group) => (
                 <nav key={group.title} aria-label={group.title}>
-                  <h2 className="text-[12px] font-bold uppercase tracking-wider text-[#C4C4C4]">{group.title}</h2>
+                  <h2 className="text-[0.75rem] font-bold uppercase tracking-wider text-[#C4C4C4]">{group.title}</h2>
                   <ul className="mt-3 flex flex-col gap-2.5">
                     {group.links.map((link) => (
                       <li key={link.href}>
@@ -125,7 +125,7 @@ export function SiteFooter({ insetClassName }: SiteFooterProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-white/10 px-4 py-1.5 sm:px-8 lg:px-16">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            <p className="text-[12px] text-[#7A7A7A]">© {year} GMA Filmo · Generación Maldita</p>
+            <p className="text-[0.75rem] text-[#7A7A7A]">© {year} Manzoo · Generación Maldita</p>
             <nav aria-label="Legal">
               <ul className="flex flex-wrap items-center gap-x-5">
                 {LEGAL_LINKS.map((link) => (
@@ -146,7 +146,7 @@ export function SiteFooter({ insetClassName }: SiteFooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`GMA en ${social.label} (se abre en una pestaña nueva)`}
+                    aria-label={`Manzoo en ${social.label} (se abre en una pestaña nueva)`}
                     className="flex h-11 w-11 items-center justify-center rounded-full text-[#949494] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <SocialIcon path={SOCIAL_ICON_PATHS[social.key]} />

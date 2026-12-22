@@ -54,7 +54,7 @@ export function ImageDrop({ label, asset, onFile, onRemove, className = "", hint
         onDragOver={(e) => { e.preventDefault(); setIsOver(true); }}
         onDragLeave={() => setIsOver(false)}
         onDrop={(e) => { e.preventDefault(); setIsOver(false); pick(e.dataTransfer.files); }}
-        className={`relative overflow-hidden rounded-[10px] border transition-colors ${
+        className={`relative overflow-hidden rounded-[0.625rem] border transition-colors ${
           isOver ? "border-[#22B16B] bg-[#22B16B]/10"
             : status === "error" ? "border-[#ff5252]/50 bg-[#ff5252]/5"
               : showImage ? "border-white/10 bg-black/40" : "border-dashed border-white/25 bg-white/[0.04] hover:border-white/40 hover:bg-white/[0.07]"
@@ -73,23 +73,23 @@ export function ImageDrop({ label, asset, onFile, onRemove, className = "", hint
           }`}
         >
           {showImage ? (
-            <span className="rounded-full bg-black/70 px-3 py-1 text-[13px] font-bold text-white">Cambiar {label.toLowerCase()}</span>
+            <span className="rounded-full bg-black/70 px-3 py-1 text-[0.8125rem] font-bold text-white">Cambiar {label.toLowerCase()}</span>
           ) : (
             <>
               {placeholder}
-              <span className="text-[14px] font-bold text-white">
+              <span className="text-[0.875rem] font-bold text-white">
                 {label}
-                {required ? <span className="ml-1 text-[#22B16B]" aria-hidden="true">*</span> : <span className="ml-1.5 text-[12px] font-medium text-[#7C7C7C]">Opcional</span>}
+                {required ? <span className="ml-1 text-[#22B16B]" aria-hidden="true">*</span> : <span className="ml-1.5 text-[0.75rem] font-medium text-[#7C7C7C]">Opcional</span>}
                 {required && <span className="sr-only"> (obligatorio)</span>}
               </span>
-              {hint && <span className="text-[12px] leading-4 text-[#A8A8A8]">{hint}</span>}
-              <span className="text-[12px] text-[#7C7C7C]">Pulsa o arrastra una imagen</span>
+              {hint && <span className="text-[0.75rem] leading-4 text-[#A8A8A8]">{hint}</span>}
+              <span className="text-[0.75rem] text-[#7C7C7C]">Pulsa o arrastra una imagen</span>
             </>
           )}
         </label>
 
         {isQueued(asset) && (
-          <span role="status" className="pointer-events-none absolute left-2 top-2 z-[2] rounded-full bg-black/70 px-2.5 py-0.5 text-[12px] font-bold text-white">En cola</span>
+          <span role="status" className="pointer-events-none absolute left-2 top-2 z-[2] rounded-full bg-black/70 px-2.5 py-0.5 text-[0.75rem] font-bold text-white">En cola</span>
         )}
         {status === "uploading" && !isQueued(asset) && (
           <div role="progressbar" aria-label={`Subiendo ${label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(asset?.progress ?? 0)} className="absolute inset-x-0 bottom-0 z-[2] h-1.5 bg-white/10">
@@ -97,10 +97,10 @@ export function ImageDrop({ label, asset, onFile, onRemove, className = "", hint
           </div>
         )}
         {status === "done" && (doneBadge === "chip" ? (
-          <span className="pointer-events-none absolute left-2 top-2 z-[2] rounded-full bg-[#22B16B] px-2.5 py-0.5 text-[12px] font-bold text-[#031A0E]">Subido</span>
+          <span className="pointer-events-none absolute left-2 top-2 z-[2] rounded-full bg-[#22B16B] px-2.5 py-0.5 text-[0.75rem] font-bold text-[#031A0E]">Subido</span>
         ) : (
           // Confirmación: un tick en un círculo verde pequeño (el texto «Subido» queda para lectores de pantalla).
-          <span className="pointer-events-none absolute left-2 top-2 z-[2] grid size-5 place-items-center rounded-full bg-[#22B16B] text-[#031A0E] shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+          <span className="pointer-events-none absolute left-2 top-2 z-[2] grid size-5 place-items-center rounded-full bg-[#22B16B] text-[#031A0E] shadow-[0_2px_0.375rem_rgba(0,0,0,0.45)]">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-3"><path d="M5 12.5 10 17.5 19 7" /></svg>
             <span className="sr-only">Subido</span>
           </span>
@@ -108,23 +108,23 @@ export function ImageDrop({ label, asset, onFile, onRemove, className = "", hint
         {asset && (
           <button
             type="button" onClick={onRemove} aria-label={`${removeVerb} ${label}`}
-            className="absolute right-2 top-2 z-[2] rounded-[4px] bg-black/70 px-3 py-1 text-[12px] font-bold text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-white"
+            className="absolute right-2 top-2 z-[2] rounded-[0.25rem] bg-black/70 px-3 py-1 text-[0.75rem] font-bold text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-white"
           >
             {removeVerb}
           </button>
         )}
       </div>
       {status === "error" && !hideError && (
-        <p role="alert" className="relative z-[4] flex items-start gap-2 rounded-[10px] border border-[#ff5252]/60 bg-[#2a0d0d] px-3 py-2 text-[13.5px] font-medium leading-5 text-[#ffb3b3]">
+        <p role="alert" className="relative z-[4] flex items-start gap-2 rounded-[0.625rem] border border-[#ff5252]/60 bg-[#2a0d0d] px-3 py-2 text-[0.8438rem] font-medium leading-5 text-[#ffb3b3]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#ff7b7b]"><path d="M12 8v5M12 16.5v.01" /><circle cx="12" cy="12" r="9" /></svg>
           <span><strong className="font-bold text-white">{label}: no se ha subido.</strong> {asset?.error ?? "No se pudo subir."}</span>
         </p>
       )}
       {advice && advice !== dismissedAdvice && (
-        <p className={`flex items-start gap-1.5 text-[12.5px] text-[#E8B84B] ${adviceClassName}`}>
+        <p className={`flex items-start gap-1.5 text-[0.7812rem] text-[#E8B84B] ${adviceClassName}`}>
           <button
             type="button" onClick={() => setDismissedAdvice(advice)} aria-label="Ocultar este aviso"
-            className="mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full text-[#E8B84B]/70 transition-colors hover:text-[#E8B84B] focus-visible:outline-2 focus-visible:outline-white"
+            className="mt-[0.1875rem] grid size-3.5 shrink-0 place-items-center rounded-full text-[#E8B84B]/70 transition-colors hover:text-[#E8B84B] focus-visible:outline-2 focus-visible:outline-white"
           >
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true" className="size-2.5"><path d="M3 3l6 6M9 3 3 9" /></svg>
           </button>

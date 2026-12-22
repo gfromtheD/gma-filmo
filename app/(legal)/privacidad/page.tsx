@@ -11,7 +11,7 @@ export default function PrivacidadPage() {
       <div style={{ textAlign: "center", marginBottom: 64 }}>
         <Link href="/" style={{ display: "inline-block", marginBottom: 24, opacity: 0.9 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-gma.png" alt="GMA Filmo" width={140} height={44} style={{ height: 44, width: "auto" }} />
+          <img src="/images/logo-manzoo.svg" alt="Manzoo" width={76} height={56} style={{ height: "3.5rem", width: "auto" }} />
         </Link>
         <h1 style={{ fontSize: "clamp(36px, 6vw, 56px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, margin: 0 }}>
           Política de privacidad
@@ -23,7 +23,7 @@ export default function PrivacidadPage() {
 
       {/* Intro */}
       <p style={{ fontSize: 15, lineHeight: 1.75, color: "#BBBBBB", marginBottom: 48, marginTop: 0 }}>
-        En GMA Filmo gestionamos los datos personales de forma responsable y transparente. Esta política
+        En Manzoo gestionamos los datos personales de forma responsable y transparente. Esta política
         explica qué información recogemos, para qué la usamos y cuáles son tus derechos. No vendemos
         datos, no tenemos publicidad y no compartimos tu información con terceros salvo obligación legal.
       </p>
@@ -32,7 +32,7 @@ export default function PrivacidadPage() {
       <div style={{ display: "flex", flexDirection: "column", gap: 40, fontSize: 15, lineHeight: 1.75, color: "#BBBBBB" }}>
 
         <Section title="1. Quién es responsable de tus datos">
-          Generación Maldita, a través de GMA Filmo, es la responsable del tratamiento de los datos
+          Generación Maldita, a través de Manzoo, es la responsable del tratamiento de los datos
           personales recogidos durante el uso del servicio. Puedes contactar con nosotros en cualquier
           momento a través de{" "}
           <a href="https://generacionmaldita.com" target="_blank" rel="noopener noreferrer"
@@ -54,7 +54,7 @@ export default function PrivacidadPage() {
           creador dentro de la plataforma.
           <br /><br />
           No recogemos datos de pago. Las donaciones se canalizan directamente a través de los servicios
-          del creador (PayPal, Patreon, etc.) sin que GMA Filmo intervenga en la transacción.
+          del creador (PayPal, Patreon, etc.) sin que Manzoo intervenga en la transacción.
         </Section>
 
         <Section title="3. Datos de uso y actividad">
@@ -84,7 +84,7 @@ export default function PrivacidadPage() {
           de un usuario mediante una orden judicial o requerimiento legal firme en el contexto de una
           investigación por uso indebido de la plataforma —como la publicación de contenido ilegal—,
           facilitaremos la información exigida dentro de lo que establezca la ley aplicable. Esta
-          posibilidad existe precisamente para distinguir GMA Filmo de plataformas de contenido pirata:
+          posibilidad existe precisamente para distinguir Manzoo de plataformas de contenido pirata:
           somos un espacio para la distribución legítima, y cooperamos con las autoridades cuando hay
           motivos fundados y procedimiento legal que lo sustente.
         </Section>
@@ -110,7 +110,7 @@ export default function PrivacidadPage() {
         </Section>
 
         <Section title="9. Menores de edad">
-          GMA Filmo está dirigida a mayores de 16 años. No recogemos intencionadamente datos de menores.
+          Manzoo está dirigida a mayores de 16 años. No recogemos intencionadamente datos de menores.
           Si crees que un menor ha creado una cuenta, puedes comunicárnoslo y eliminaremos esa cuenta y
           sus datos de forma inmediata.
         </Section>
@@ -118,7 +118,7 @@ export default function PrivacidadPage() {
         <Section title="10. Cambios en esta política">
           Si actualizamos esta política de forma significativa, lo notificaremos dentro de la plataforma.
           La versión actualizada entrará en vigor en el momento de su publicación. El uso continuado
-          de GMA Filmo tras la notificación implica la aceptación de los cambios.
+          de Manzoo tras la notificación implica la aceptación de los cambios.
         </Section>
 
       </div>

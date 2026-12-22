@@ -37,14 +37,14 @@ export function FichaStep(props: StepProps) {
 
       <ImageErrors items={feedback} />
 
-      <div className="overflow-hidden rounded-[14px] border border-white/10 bg-black/40 backdrop-blur-md">
-        {drop("banner", "aspect-video w-full rounded-none border-0", <span aria-hidden="true" className="mb-1 text-[28px] text-white/30">▭</span>,
+      <div className="overflow-hidden rounded-[0.875rem] border border-white/10 bg-black/40 backdrop-blur-md">
+        {drop("banner", "aspect-video w-full rounded-none border-0", <span aria-hidden="true" className="mb-1 text-[1.75rem] text-white/30">▭</span>,
           // el cartel se monta sobre la esquina izquierda del banner: el aviso va a la derecha, por encima, sin tocarlo
-          "relative z-[4] mr-4 mt-2 max-w-[calc(100%-160px)] self-end justify-end text-right sm:mr-8 sm:max-w-[calc(100%-240px)]", "chip")}
+          "relative z-[4] mr-4 mt-2 max-w-[calc(100%-10rem)] self-end justify-end text-right sm:mr-8 sm:max-w-[calc(100%-15rem)]", "chip")}
 
-        <div className="relative z-[3] -mt-14 grid gap-5 px-4 pb-6 sm:-mt-24 sm:grid-cols-[170px_minmax(0,1fr)] sm:px-8">
-          <div className="w-[120px] self-start shadow-[0_12px_32px_rgba(0,0,0,0.6)] sm:w-[170px]">
-            {drop("poster", "aspect-[595/842] w-full", <span aria-hidden="true" className="mb-1 text-[28px] text-white/30">▯</span>)}
+        <div className="relative z-[3] -mt-14 grid gap-5 px-4 pb-6 sm:-mt-24 sm:grid-cols-[10.625rem_minmax(0,1fr)] sm:px-8">
+          <div className="w-[7.5rem] self-start shadow-[0_0.75rem_2rem_rgba(0,0,0,0.6)] sm:w-[10.625rem]">
+            {drop("poster", "aspect-[595/842] w-full", <span aria-hidden="true" className="mb-1 text-[1.75rem] text-white/30">▯</span>)}
           </div>
           <div className="flex min-w-0 flex-col gap-4 sm:pt-28">
             <TextField label="Título" required value={draft.title} onChange={(v) => update({ title: v })}

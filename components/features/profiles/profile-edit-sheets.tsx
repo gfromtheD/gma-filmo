@@ -43,7 +43,7 @@ interface SheetProps {
 function DoneButton({ onDone }: { onDone: () => void }) {
   return (
     <button type="button" onClick={onDone} autoFocus
-      className="min-h-10 rounded-[4px] px-3 text-[14px] font-bold text-[#5FD39A] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+      className="min-h-10 rounded-[0.25rem] px-3 text-[0.875rem] font-bold text-[#5FD39A] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white">
       Listo
     </button>
   );
@@ -61,11 +61,11 @@ export function Sheet({ title, onDone, children, placement }: SheetProps) {
     const hidden = -(SIDE_SHEET_WIDTH + SIDE_SHEET_GAP + 24); // del todo detrás del editor
     return (
       <motion.div role="dialog" aria-label={title}
-        className="absolute top-0 z-0 flex h-full flex-col rounded-[28px] bg-[#141A17] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+        className="absolute top-0 z-0 flex h-full flex-col rounded-[1.75rem] bg-[#141A17] shadow-[0_1.875rem_5rem_-1.25rem_rgba(0,0,0,0.9)]"
         style={{ left: `calc(100% + ${SIDE_SHEET_GAP}px)`, width: SIDE_SHEET_WIDTH }}
         initial={{ x: hidden, opacity: 0.6 }} animate={{ x: 0, opacity: 1 }} exit={{ x: hidden, opacity: 0 }} transition={spring}>
         <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-4">
-          <h3 className="text-[15px] font-semibold text-white">{title}</h3>
+          <h3 className="text-[0.9375rem] font-semibold text-white">{title}</h3>
           <DoneButton onDone={onDone} />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-2">{children}</div>
@@ -79,11 +79,11 @@ export function Sheet({ title, onDone, children, placement }: SheetProps) {
         className="absolute inset-0 z-10 bg-black/45"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }} />
       <motion.div role="dialog" aria-label={title}
-        className="absolute inset-x-0 bottom-0 z-20 flex max-h-[max(50%,240px)] flex-col rounded-t-[26px] bg-[#141A17] shadow-[0_-24px_60px_-10px_rgba(0,0,0,0.7)]"
+        className="absolute inset-x-0 bottom-0 z-20 flex max-h-[max(50%,15rem)] flex-col rounded-t-[1.625rem] bg-[#141A17] shadow-[0_-1.5rem_3.75rem_-0.625rem_rgba(0,0,0,0.7)]"
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={spring}>
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/20" />
         <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-2">
-          <h3 className="text-[15px] font-semibold text-white">{title}</h3>
+          <h3 className="text-[0.9375rem] font-semibold text-white">{title}</h3>
           <DoneButton onDone={onDone} />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-2">{children}</div>
@@ -138,7 +138,7 @@ export function PhotoSheet({ color, iconId, imageUrl, onPickImage, onPickIcon, o
           <>
             <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} aria-label="Subir una foto mía"
               className={`${AVATAR_TILE} grid place-items-center border-2 border-dashed border-white/25 text-[#C4C4C4] hover:border-[#22B16B]/70 hover:text-white disabled:opacity-60`}>
-              <span className="flex flex-col items-center gap-1 text-[12px] font-semibold">
+              <span className="flex flex-col items-center gap-1 text-[0.75rem] font-semibold">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
                 {uploading ? "…" : "Subir"}
               </span>
@@ -174,7 +174,7 @@ export function PhotoSheet({ color, iconId, imageUrl, onPickImage, onPickIcon, o
           })
         )}
       </div>
-      {error && <p role="alert" className="mt-3 text-[12.5px] text-[#ff7b7b]">{error}</p>}
+      {error && <p role="alert" className="mt-3 text-[0.7812rem] text-[#ff7b7b]">{error}</p>}
     </Sheet>
   );
 }
@@ -196,7 +196,7 @@ export function ColorSheet({ color, onPick, onDone, placement }: {
           return (
             <button key={id} type="button" role="radio" aria-checked={isSelected} aria-label={COLOR_LABELS[id as AvatarColor]} title={COLOR_LABELS[id as AvatarColor]}
               onClick={() => onPick(hex)}
-              className="relative mx-auto aspect-square w-full max-w-[52px] rounded-full transition-[transform,box-shadow] duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+              className="relative mx-auto aspect-square w-full max-w-[3.25rem] rounded-full transition-[transform,box-shadow] duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               style={{ background: hex, boxShadow: isSelected ? `0 0 0 3px #141A17, 0 0 0 5px ${hex}` : "inset 0 0 0 1px rgba(255,255,255,0.14)" }}>
               {isSelected && (
                 <svg className="absolute inset-0 m-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={readableOn(hex, "#06170E", "#FFFFFF")} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

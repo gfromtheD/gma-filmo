@@ -11,9 +11,9 @@ import { searchCreators, searchItems, suggestCorrection, tokenize } from "@/lib/
 import type { MovieMedia } from "@/types/catalog";
 
 const GRID_CLASS =
-  "grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 xl:grid-cols-4 2xl:grid-cols-5";
+  "grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 min-[1800px]:grid-cols-4 min-[2400px]:grid-cols-5";
 const CHIP_CLASS =
-  "inline-flex min-h-11 items-center rounded-[4px] border border-white/10 bg-white/5 px-4 text-[14px] font-medium text-[#EEF1F6] backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B]";
+  "inline-flex min-h-11 items-center rounded-[0.25rem] border border-white/10 bg-white/5 px-4 text-[0.875rem] font-medium text-[#EEF1F6] backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B]";
 
 interface SearchScreenProps {
   readonly items: readonly MovieMedia[];
@@ -67,20 +67,20 @@ export function SearchScreen({ items }: SearchScreenProps) {
   }
 
   return (
-    <div className="relative min-h-[calc(100dvh-56px)] lg:min-h-[calc(100dvh-64px)]">
+    <div className="relative min-h-[calc(100dvh-3.5rem)] lg:min-h-[calc(100dvh-4rem)]">
       <div className="relative z-[1] px-4 pb-24 pt-8 lg:px-12 lg:pt-14">
-        <header className="mx-auto flex max-w-[640px] flex-col items-center text-center">
-          <h1 className="text-[28px] font-bold leading-tight text-white lg:text-[36px]">
+        <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center">
+          <h1 className="text-[1.75rem] font-bold leading-tight text-white lg:text-[2.25rem]">
             {hasQuery ? "Encuentra tu próxima historia" : "¿Listo para una aventura?"}
           </h1>
 
           <form
             role="search"
             onSubmit={(event) => { event.preventDefault(); remember(query); }}
-            className="mt-6 w-full max-w-[576px] transition-[max-width] duration-300 focus-within:max-w-[620px] motion-reduce:transition-none"
+            className="mt-6 w-full max-w-[36rem] transition-[max-width] duration-300 focus-within:max-w-[38.75rem] motion-reduce:transition-none"
           >
             <div className="relative">
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/60" aria-hidden="true">
+              <span className="pointer-events-none absolute left-4 top-1/2 z-[1] -translate-y-1/2 text-white/60" aria-hidden="true">
                 <GmaIcon name="search" size={20} />
               </span>
               <input
@@ -100,7 +100,7 @@ export function SearchScreen({ items }: SearchScreenProps) {
                     setQuery("");
                   }
                 }}
-                className="h-12 w-full rounded-full border border-white/10 bg-white/5 pl-12 pr-12 text-[16px] font-medium text-white backdrop-blur-[24px] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-white/50 focus:border-white/30 focus:bg-white/10 focus:shadow-[0_0_0_4px_rgba(34,177,107,0.18)] motion-reduce:transition-none"
+                className="h-12 w-full rounded-full border border-white/10 bg-white/5 pl-12 pr-12 text-[1rem] font-medium text-white backdrop-blur-[1.5rem] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-white/50 focus:border-white/30 focus:bg-white/10 focus:shadow-[0_0_0_0.25rem_rgba(34,177,107,0.18)] motion-reduce:transition-none"
               />
               {query && (
                 <button
@@ -117,7 +117,7 @@ export function SearchScreen({ items }: SearchScreenProps) {
         </header>
 
         <div
-          className="mx-auto mt-10 max-w-[1560px]"
+          className="mx-auto mt-10 max-w-[97.5rem]"
           onClickCapture={(event) => {
             // Cualquier resultado abierto cuenta como búsqueda útil: se recuerda en el historial.
             if (hasQuery && (event.target as HTMLElement).closest("a")) remember(query);
@@ -125,7 +125,7 @@ export function SearchScreen({ items }: SearchScreenProps) {
         >
           {hasQuery ? (
             <>
-              <p aria-live="polite" className="mb-6 text-center text-[14px] text-white/70">
+              <p aria-live="polite" className="mb-6 text-center text-[0.875rem] text-white/70">
                 {results.length === 0
                   ? `Sin resultados para «${deferredQuery.trim()}»`
                   : `${results.length} ${results.length === 1 ? "resultado" : "resultados"} para «${deferredQuery.trim()}»`}
@@ -133,7 +133,7 @@ export function SearchScreen({ items }: SearchScreenProps) {
 
               {creators.length > 0 && (
                 <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
-                  <span className="text-[13px] text-white/60">Creadores</span>
+                  <span className="text-[0.8125rem] text-white/60">Creadores</span>
                   {creators.map((creator) => (
                     <Link key={creator.slug} href={`/creadores/${creator.slug}`} className={CHIP_CLASS}>
                       {creator.name}
@@ -189,8 +189,8 @@ function Idle({ items, collections, recent, onPick, onForget, onClearRecent }: I
   return (
     <div className="flex flex-col gap-10">
       {recent.length > 0 && (
-        <section aria-label="Búsquedas recientes" className="mx-auto flex max-w-[760px] flex-col items-center gap-3">
-          <div className="flex items-center gap-3 text-[13px] text-white/60">
+        <section aria-label="Búsquedas recientes" className="mx-auto flex max-w-[47.5rem] flex-col items-center gap-3">
+          <div className="flex items-center gap-3 text-[0.8125rem] text-white/60">
             <span>Búsquedas recientes</span>
             <button type="button" onClick={onClearRecent} className="underline-offset-2 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#22B16B]">
               Borrar historial
@@ -202,7 +202,7 @@ function Idle({ items, collections, recent, onPick, onForget, onClearRecent }: I
                 <button
                   type="button"
                   onClick={() => onPick(term)}
-                  className="min-h-11 pl-4 pr-2 text-[14px] font-medium text-[#EEF1F6] transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B]"
+                  className="min-h-11 pl-4 pr-2 text-[0.875rem] font-medium text-[#EEF1F6] transition-colors hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-[#22B16B]"
                 >
                   {term}
                 </button>
@@ -221,8 +221,8 @@ function Idle({ items, collections, recent, onPick, onForget, onClearRecent }: I
       )}
 
       {collections.length > 0 && (
-        <section aria-label="Explorar por colección" className="mx-auto flex max-w-[900px] flex-col items-center gap-3">
-          <p className="text-[13px] text-white/60">Explorar por colección</p>
+        <section aria-label="Explorar por colección" className="mx-auto flex max-w-[56.25rem] flex-col items-center gap-3">
+          <p className="text-[0.8125rem] text-white/60">Explorar por colección</p>
           <ul className="flex flex-wrap justify-center gap-2">
             {collections.map((name) => (
               <li key={name}>
@@ -237,7 +237,7 @@ function Idle({ items, collections, recent, onPick, onForget, onClearRecent }: I
 
       {featured.length > 0 && (
         <section aria-label="Destacados hoy">
-          <h2 className="mb-6 text-center text-[20px] font-semibold text-[#EEF1F6]">Destacados hoy</h2>
+          <h2 className="mb-6 text-center text-[1.25rem] font-semibold text-[#EEF1F6]">Destacados hoy</h2>
           <div className={GRID_CLASS}>
             {featured.map((item) => (
               <PosterCard key={item.id} item={item} ratio="landscape" fluid hoverPreview caption href={workPath(item)} />
@@ -260,12 +260,12 @@ interface EmptyStateProps {
 
 function EmptyState({ query, correction, collections, onPick }: EmptyStateProps) {
   return (
-    <div className="mx-auto flex max-w-[640px] flex-col items-center gap-5 py-12 text-center">
-      <p className="max-w-full text-[18px] font-semibold text-white [overflow-wrap:anywhere]">
+    <div className="mx-auto flex max-w-[40rem] flex-col items-center gap-5 py-12 text-center">
+      <p className="max-w-full text-[1.125rem] font-semibold text-white [overflow-wrap:anywhere]">
         No hemos encontrado &ldquo;{query}&rdquo;
       </p>
       {correction && (
-        <p className="text-[15px] text-white/80">
+        <p className="text-[0.9375rem] text-white/80">
           ¿Quisiste decir{" "}
           <button
             type="button"
@@ -277,7 +277,7 @@ function EmptyState({ query, correction, collections, onPick }: EmptyStateProps)
           ?
         </p>
       )}
-      <p className="text-[14px] text-white/60">Prueba con otro título, con el nombre de un autor o con una colección.</p>
+      <p className="text-[0.875rem] text-white/60">Prueba con otro título, con el nombre de un autor o con una colección.</p>
       {collections.length > 0 && (
         <ul className="flex flex-wrap justify-center gap-2">
           {collections.slice(0, 8).map((name) => (

@@ -94,7 +94,7 @@ test('E01 real creator login → Studio upload → READY → publish → catalog
   await titleInput.fill(title);
   await expect(page.getByRole('button', { name: 'Continuar', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-  const publish = page.getByRole('button', { name: 'Publicar en GMA Filmo' });
+  const publish = page.getByRole('button', { name: 'Publicar en Manzoo' });
   await expect(publish).toBeEnabled();
   const publication = page.waitForResponse(response => new URL(response.url()).pathname === '/api/titles'
     && response.request().method() === 'POST', { timeout: 20_000 });

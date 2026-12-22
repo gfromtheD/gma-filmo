@@ -207,7 +207,7 @@ export function HomeScreen({ items, colecciones = [] }: HomeScreenProps) {
 
         {featuredItems.length >= 4 && (
           <TopTenRow
-            title="Selección de GMA"
+            title="Selección de Manzoo"
             subtitle="Los títulos más destacados ahora mismo"
             items={featuredItems.slice(0, 10)}
             hrefFor={hrefFor}
@@ -235,7 +235,7 @@ export function HomeScreen({ items, colecciones = [] }: HomeScreenProps) {
             action={
               <Link
                 href="/mi-espacio"
-                className="inline-flex min-h-11 items-center text-[14px] font-medium text-[#C4C4C4] transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center text-[0.875rem] font-medium text-[#C4C4C4] transition-colors hover:text-white"
               >
                 Ver todas
               </Link>
@@ -255,7 +255,7 @@ export function HomeScreen({ items, colecciones = [] }: HomeScreenProps) {
             action={
               <Link
                 href="/cortos"
-                className="inline-flex min-h-11 items-center text-[14px] font-medium text-[#C4C4C4] transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center text-[0.875rem] font-medium text-[#C4C4C4] transition-colors hover:text-white"
               >
                 Ver todas
               </Link>

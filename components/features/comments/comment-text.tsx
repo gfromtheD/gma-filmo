@@ -80,7 +80,7 @@ export function CommentText({ text, movieSlug, durationSeconds, className = "", 
         type="button"
         aria-expanded={expanded}
         onClick={() => setExpanded((value) => !value)}
-        className="mt-1 rounded-sm text-[13px] font-semibold text-[#C4C4C4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+        className="mt-1 rounded-sm text-[0.8125rem] font-semibold text-[#C4C4C4] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
       >
         {expanded ? "Mostrar menos" : "Leer más"}
       </button>

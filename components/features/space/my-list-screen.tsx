@@ -113,11 +113,11 @@ export function MyListScreen({ items }: { readonly items: readonly MovieMedia[] 
 
   return (
     <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}
-      className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col gap-9 px-4 pb-24 pt-8 sm:px-6">
+      className="mx-auto flex w-full min-w-0 max-w-[90rem] flex-col gap-9 px-4 pb-24 pt-8 sm:px-6">
       <motion.header variants={rise} className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[30px] font-semibold leading-tight text-white sm:text-[36px]">Mi lista</h1>
-          <p className="mt-1.5 text-[15px] text-[#A8A8A8]">{summary}</p>
+          <h1 className="text-[1.875rem] font-semibold leading-tight text-white sm:text-[2.25rem]">Mi lista</h1>
+          <p className="mt-1.5 text-[0.9375rem] text-[#A8A8A8]">{summary}</p>
         </div>
       </motion.header>
 

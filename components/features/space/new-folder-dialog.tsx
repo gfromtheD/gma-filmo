@@ -18,7 +18,7 @@ interface Props {
   readonly onCreate: (name: string, color: string) => Promise<string | null>;
 }
 
-const FIELD = "h-12 w-full rounded-[4px] border border-white/20 bg-black/50 px-3.5 text-[15px] text-white placeholder-white/40 outline-none transition-colors focus:border-[#22B16B]";
+const FIELD = "h-12 w-full rounded-[0.25rem] border border-white/20 bg-black/50 px-3.5 text-[0.9375rem] text-white placeholder-white/40 outline-none transition-colors focus:border-[#22B16B]";
 
 /**
  * Crear una carpeta nueva: eliges un tipo de partida (nombre y color sugeridos), lo cambias a tu gusto y ves la carpeta
@@ -65,12 +65,12 @@ export function NewFolderDialog({ open, onClose, existingNames, onCreate }: Prop
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount aria-describedby={undefined}>
               <motion.div
-                className="fixed left-1/2 top-1/2 z-[501] max-h-[94svh] w-[min(94vw,40rem)] overflow-y-auto rounded-[8px] border border-white/15 bg-[var(--gma-surface-2)] p-5 text-white shadow-[0_40px_120px_rgba(0,0,0,0.85)] outline-none sm:p-7"
+                className="fixed left-1/2 top-1/2 z-[501] max-h-[94svh] w-[min(94vw,40rem)] overflow-y-auto rounded-[0.5rem] border border-white/15 bg-[var(--gma-surface-2)] p-5 text-white shadow-[0_2.5rem_7.5rem_rgba(0,0,0,0.85)] outline-none sm:p-7"
                 style={{ x: "-50%", y: "-50%" }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: "-46%" }} animate={{ opacity: 1, scale: 1, y: "-50%" }}
                 exit={{ opacity: 0, scale: 0.97, y: "-48%" }} transition={{ type: "spring", stiffness: 380, damping: 32 }}>
                 <div className="flex items-start justify-between gap-4">
-                  <Dialog.Title className="text-[24px] font-semibold tracking-[-0.01em]">Nueva carpeta</Dialog.Title>
+                  <Dialog.Title className="text-[1.5rem] font-semibold tracking-[-0.01em]">Nueva carpeta</Dialog.Title>
                   <Dialog.Close aria-label="Cerrar" className="grid size-10 shrink-0 place-items-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white">
                     <Xmark className="size-5" />
                   </Dialog.Close>
@@ -83,11 +83,11 @@ export function NewFolderDialog({ open, onClose, existingNames, onCreate }: Prop
 
                   <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-4">
                     <div>
-                      <p className="mb-2 text-[13px] font-semibold text-[#A8A8A8]">Tipo</p>
+                      <p className="mb-2 text-[0.8125rem] font-semibold text-[#A8A8A8]">Tipo</p>
                       <div className="flex flex-wrap gap-1.5">
                         {FOLDER_TEMPLATES.map((t) => (
                           <button key={t.id} type="button" aria-pressed={templateId === t.id} onClick={() => pickTemplate(t.id)}
-                            className={`min-h-9 rounded-[4px] border px-3 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
+                            className={`min-h-9 rounded-[0.25rem] border px-3 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                               templateId === t.id ? "border-white/60 bg-white/15 text-white" : "border-white/10 bg-white/[0.04] text-[#C4C4C4] hover:bg-white/10 hover:text-white"
                             }`}>
                             {t.label}
@@ -97,13 +97,13 @@ export function NewFolderDialog({ open, onClose, existingNames, onCreate }: Prop
                     </div>
 
                     <div>
-                      <label htmlFor="nueva-carpeta-nombre" className="mb-2 block text-[13px] font-semibold text-[#A8A8A8]">Nombre</label>
+                      <label htmlFor="nueva-carpeta-nombre" className="mb-2 block text-[0.8125rem] font-semibold text-[#A8A8A8]">Nombre</label>
                       <input id="nueva-carpeta-nombre" autoFocus value={name} maxLength={LIST_NAME_MAX + 10} placeholder="Para ver con amigos"
                         onChange={(e) => { setName(e.target.value); setError(null); }} className={FIELD} />
                     </div>
 
                     <div>
-                      <p className="mb-2 text-[13px] font-semibold text-[#A8A8A8]">Color</p>
+                      <p className="mb-2 text-[0.8125rem] font-semibold text-[#A8A8A8]">Color</p>
                       <div role="radiogroup" aria-label="Color de la carpeta" className="flex flex-wrap gap-2">
                         {FOLDER_COLORS.map((c) => (
                           <button key={c.id} type="button" role="radio" aria-checked={c.hex === color} aria-label={c.label} title={c.label} onClick={() => setColor(c.hex)}
@@ -115,12 +115,12 @@ export function NewFolderDialog({ open, onClose, existingNames, onCreate }: Prop
                       </div>
                     </div>
 
-                    {error && <p role="alert" className="text-[13px] text-[#ff7b7b]">{error}</p>}
+                    {error && <p role="alert" className="text-[0.8125rem] text-[#ff7b7b]">{error}</p>}
 
                     <div className="mt-1 flex gap-2">
-                      <Dialog.Close className="min-h-12 flex-1 rounded-[4px] border border-white/20 text-[14px] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white">Cancelar</Dialog.Close>
+                      <Dialog.Close className="min-h-12 flex-1 rounded-[0.25rem] border border-white/20 text-[0.875rem] font-semibold text-[#C4C4C4] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white">Cancelar</Dialog.Close>
                       <button type="submit" disabled={isSaving || !name.trim()}
-                        className="min-h-12 flex-[1.4] rounded-[4px] bg-[#22B16B] text-[15px] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50">
+                        className="min-h-12 flex-[1.4] rounded-[0.25rem] bg-[#22B16B] text-[0.9375rem] font-bold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50">
                         {isSaving ? <LoadingLabel>Creando</LoadingLabel> : "Crear carpeta"}
                       </button>
                     </div>

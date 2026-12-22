@@ -13,8 +13,8 @@
 }
 
 .chip {
-  width: min(100%, 260px);
-  height: 48px;
+  width: min(100%, 16.25rem);
+  height: 3rem;
 }
 
 .chipItem {
@@ -34,7 +34,7 @@
 
   .row {
     visibility: visible;
-    height: 64px;
+    height: 4rem;
     animation: rowGrow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
   }
 
@@ -60,15 +60,15 @@
 
 @keyframes rowGrow {
   from { height: 0; }
-  to { height: var(--row-h, 64px); }
+  to { height: var(--row-h, 4rem); }
 }
 
 /* Esfera: aparece y rebota (0–40 %), después se ensancha hacia los lados (40–100 %). */
 @keyframes orbExpand {
-  0% { width: 48px; transform: scale(0); opacity: 0; }
+  0% { width: 3rem; transform: scale(0); opacity: 0; }
   22% { transform: scale(1.12); opacity: 1; }
-  40% { width: 48px; transform: scale(1); }
-  100% { width: min(100%, 260px); transform: scale(1); opacity: 1; }
+  40% { width: 3rem; transform: scale(1); }
+  100% { width: min(100%, 16.25rem); transform: scale(1); opacity: 1; }
 }
 
 @keyframes chipItemIn {
@@ -106,7 +106,7 @@
   }
 
   .row {
-    --row-h: 80px; /* el chip queda 16 px bajo el reproductor (en escritorio, 8 px) */
+    --row-h: 5rem; /* el chip queda 16 px bajo el reproductor (en escritorio, 8 px) */
     visibility: visible;
     height: var(--row-h);
     animation: rowGrow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
@@ -169,20 +169,20 @@
 /* Móvil en vertical: el chip va siempre abajo (72 px bajo el reproductor) y sube al abrir el texto (16 px). */
 @media (hover: none) and (pointer: coarse) and (min-height: 501px) {
   .row {
-    --row-h: 120px;
+    --row-h: 7.5rem;
     align-items: flex-end;
     animation: rowGrow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
     transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .row[data-info-open="true"] {
-    --row-h: 64px;
+    --row-h: 4rem;
   }
 }
 
 @media (hover: none) and (pointer: coarse) and (max-height: 500px) {
   .content {
-    --reserve: 188px !important;
+    --reserve: 11.75rem !important;
   }
 }
 

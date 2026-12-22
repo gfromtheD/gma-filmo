@@ -94,7 +94,7 @@ test('Studio local Mock uploads through uploadx and publishes only the READY mai
   await expect(page.getByText('Reproducción de prueba local')).toBeVisible({ timeout: 30_000 });
   await page.getByPlaceholder('p. ej. Marea alta').fill('Mock neutral');
   await page.getByRole('button', { name: 'Continuar' }).click();
-  const publish = page.getByRole('button', { name: 'Publicar en GMA Filmo' });
+  const publish = page.getByRole('button', { name: 'Publicar en Manzoo' });
   await expect(publish).toBeEnabled();
   await publish.click();
   await expect.poll(() => publishBody).not.toBeNull();

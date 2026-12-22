@@ -146,7 +146,7 @@ export function ProfileTransitionOverlay() {
                 fontWeight: 600,
                 letterSpacing: "0.01em",
               }}>
-                Bienvenido a GMA Filmo
+                Bienvenido a Manzoo
               </span>
             )}
           </motion.div>

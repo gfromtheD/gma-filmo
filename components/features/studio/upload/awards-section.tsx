@@ -4,7 +4,7 @@ import { TextField } from "./fields";
 import { AddRowButton, ColumnHeads, RemoveRowButton } from "./sheet-row";
 import { errorIf, type StepProps } from "./step-props";
 
-const ROW = "sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_44px]";
+const ROW = "sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem]";
 
 /** Premios y selecciones: festivales por los que ha pasado la obra o premios que ha ganado. Opcional. */
 export function AwardsSection({ draft, update, showErrors }: StepProps) {

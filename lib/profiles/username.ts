@@ -8,9 +8,9 @@ export const USERNAME_MIN = 3;
 export const USERNAME_MAX = 20;
 /** Minúsculas a-z, cifras y «_». Igual que `username_is_valid()` en la base de datos. */
 export const USERNAME_PATTERN = /^[a-z0-9_]{3,20}$/;
-/** Nombres que podrían hacerse pasar por GMA Filmo. Igual que la lista de `username_is_valid()`. */
+/** Nombres que podrían hacerse pasar por Manzoo (antes GMA Filmo). Igual que la lista de `username_is_valid()`, más «manzoo», que la base aún no tiene. */
 export const RESERVED_USERNAMES: ReadonlySet<string> = new Set([
-  "admin", "administrador", "gma", "gmafilmo", "filmo", "soporte", "support",
+  "admin", "administrador", "manzoo", "gma", "gmafilmo", "filmo", "soporte", "support",
   "moderador", "moderacion", "root", "sistema", "system", "oficial", "staff",
 ]);
 /** Un cambio del @ cada `USERNAME_WINDOW_DAYS` días. El primero (desde el @ provisional) es libre. */

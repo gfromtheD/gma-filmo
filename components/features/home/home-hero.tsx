@@ -91,7 +91,7 @@ export function HomeHero({
         if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         if (dx < 0) onNext(); else onPrev();
       } : undefined}
-      className={isOverlay ? "absolute inset-0" : "relative -mt-14 h-[clamp(520px,85vh,900px)] w-full touch-pan-y lg:-mt-16"}
+      className={isOverlay ? "absolute inset-0" : "relative -mt-14 h-[clamp(32.5rem,85vh,56.25rem)] w-full touch-pan-y lg:-mt-[var(--gma-header-h)]"}
     >
       {/* Imagen más alta que el hero (+20vh) con máscara: se desvanece hacia el resplandor ambiental */}
       <div
@@ -146,22 +146,22 @@ export function HomeHero({
           isOverlay ? "hero-text-out" : isTransition ? "hero-text-in" : ""
         }`}
       >
-        <span className="inline-flex h-6 items-center rounded-[3px] bg-[#22B16B] px-2 text-[12px] font-extrabold uppercase text-[#031A0E]">
+        <span className="inline-flex h-6 items-center rounded-[0.1875rem] bg-[#22B16B] px-2 text-[0.75rem] font-extrabold uppercase text-[#031A0E]">
           {item.tag ?? "Destacado"}
         </span>
 
-        <h1 className="mt-3 line-clamp-4 max-w-[640px] text-[clamp(36px,5.4vw,84px)] font-extrabold uppercase leading-[0.96] text-white">
+        <h1 className="mt-3 line-clamp-4 max-w-[40rem] text-[clamp(2.25rem,5.4vw,5.25rem)] font-extrabold uppercase leading-[0.96] text-white">
           <Link href={detailHref} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {item.title}
           </Link>
         </h1>
 
-        {director && <p className="mt-3 text-[20px] font-medium text-white lg:text-[24px]">{director}</p>}
+        {director && <p className="mt-3 text-[1.25rem] font-medium text-white lg:text-[1.5rem]">{director}</p>}
 
         <button
           type="button"
           onClick={onPlay}
-          className="mt-6 inline-flex h-10 items-center rounded-[4px] bg-[#22B16B] px-4 text-[16px] font-medium text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="mt-6 inline-flex h-10 items-center rounded-[0.25rem] bg-[#22B16B] px-4 text-[1rem] font-medium text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Ver ahora
         </button>

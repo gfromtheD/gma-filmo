@@ -19,7 +19,7 @@ const BIO_MAX = 280;
 const IMAGE_NAME: Record<ImageKind, string> = { avatar: "La foto", banner: "El banner" };
 
 const GLASS =
-  "rounded-[22px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_24px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-7";
+  "rounded-[1.375rem] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_1.5rem_3.75rem_-1.875rem_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-7";
 
 interface Props {
   data: StudioData;
@@ -33,8 +33,8 @@ const EMPTY_SUPPORT: Support = { paypal: "", patreon: "", bitcoin: "" };
 function Panel({ title, description, className = "", children }: { readonly title: string; readonly description: string; readonly className?: string; readonly children: ReactNode }) {
   return (
     <section className={`${GLASS} ${className}`}>
-      <h2 className="text-[17px] font-semibold text-white">{title}</h2>
-      <p className="mt-1 text-[13.5px] text-[#8A8A8A]">{description}</p>
+      <h2 className="text-[1.0625rem] font-semibold text-white">{title}</h2>
+      <p className="mt-1 text-[0.8438rem] text-[#8A8A8A]">{description}</p>
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -190,10 +190,10 @@ export function ProfileView({ data, onToast }: Props) {
 
   return (
     <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: reduceMotion ? 0 : 0.07 } } }}
-      className="mx-auto flex max-w-[1080px] flex-col gap-5 pb-28">
+      className="mx-auto flex max-w-[67.5rem] flex-col gap-5 pb-28">
       <motion.header variants={rise}>
-        <h1 className="text-[28px] font-semibold leading-tight text-white sm:text-[32px]">Tu ficha de creador</h1>
-        <p className="mt-1.5 text-[15px] text-[#A8A8A8]">Así te verán los espectadores. Cambia el banner y la foto <span className="[@media(hover:none)]:hidden">pasando el ratón por encima.</span><span className="hidden [@media(hover:none)]:inline">con sus botones.</span></p>
+        <h1 className="text-[1.75rem] font-semibold leading-tight text-white sm:text-[2rem]">Tu ficha de creador</h1>
+        <p className="mt-1.5 text-[0.9375rem] text-[#A8A8A8]">Así te verán los espectadores. Cambia el banner y la foto <span className="[@media(hover:none)]:hidden">pasando el ratón por encima.</span><span className="hidden [@media(hover:none)]:inline">con sus botones.</span></p>
       </motion.header>
 
       <motion.div variants={rise}>
@@ -222,7 +222,7 @@ export function ProfileView({ data, onToast }: Props) {
           </Panel>
         </motion.div>
         <motion.div variants={rise} className="lg:col-span-2">
-          <Panel title="Apoyo al creador" description="Opcional. Si lo rellenas, el público verá un botón y un código QR para apoyarte al terminar tus obras y en tu página. El dinero va directamente a tu cuenta: GMA no interviene.">
+          <Panel title="Apoyo al creador" description="Opcional. Si lo rellenas, el público verá un botón y un código QR para apoyarte al terminar tus obras y en tu página. El dinero va directamente a tu cuenta: Manzoo no interviene.">
             <div className="grid gap-4 sm:grid-cols-3">
               <TextField label="PayPal" value={support.paypal} onChange={(v) => setSupportField("paypal", v)} placeholder="paypal.me/tuusuario" />
               <TextField label="Patreon" value={support.patreon} onChange={(v) => setSupportField("patreon", v)} placeholder="patreon.com/tuusuario" />
@@ -242,13 +242,13 @@ export function ProfileView({ data, onToast }: Props) {
           <motion.div role="region" aria-label="Cambios sin guardar"
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+24px)] z-[41] mx-auto flex max-w-[560px] flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[22px] border border-white/10 bg-[#0C1611]/95 py-2.5 pl-4 pr-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:rounded-full sm:py-2 sm:pl-5 sm:pr-2 lg:bottom-6">
-            <span className="text-[13.5px] font-semibold text-white">Tienes cambios sin guardar</span>
+            className="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] z-[41] mx-auto flex max-w-[35rem] flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[1.375rem] border border-white/10 bg-[#0C1611]/95 py-2.5 pl-4 pr-2.5 shadow-[0_1.5rem_3.75rem_-1.25rem_rgba(0,0,0,0.9)] backdrop-blur-xl sm:rounded-full sm:py-2 sm:pl-5 sm:pr-2 lg:bottom-6">
+            <span className="text-[0.8438rem] font-semibold text-white">Tienes cambios sin guardar</span>
             <span className="flex gap-2">
               <button type="button" onClick={handleDiscard} disabled={isSaving}
-                className="min-h-10 rounded-[4px] px-4 text-[13.5px] font-semibold text-[#C4C4C4] transition-colors hover:text-white disabled:opacity-50">Descartar</button>
+                className="min-h-10 rounded-[0.25rem] px-4 text-[0.8438rem] font-semibold text-[#C4C4C4] transition-colors hover:text-white disabled:opacity-50">Descartar</button>
               <button type="button" onClick={() => void handleSave()} disabled={isSaving}
-                className="min-h-10 rounded-[4px] bg-[#22B16B] px-5 text-[13.5px] font-bold text-[#031A0E] shadow-[0_8px_24px_-8px_rgba(34,177,107,0.7)] transition-colors hover:bg-[#2AC57A] disabled:opacity-50">
+                className="min-h-10 rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.8438rem] font-bold text-[#031A0E] shadow-[0_0.5rem_1.5rem_-0.5rem_rgba(34,177,107,0.7)] transition-colors hover:bg-[#2AC57A] disabled:opacity-50">
                 {isSaving ? "Guardando…" : "Guardar cambios"}
               </button>
             </span>

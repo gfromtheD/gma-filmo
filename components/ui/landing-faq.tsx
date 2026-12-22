@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 const FAQ_ITEMS: readonly { readonly q: string; readonly a: string }[] = [
   {
-    q: "¿Qué es GMA Filmo?",
+    q: "¿Qué es Manzoo?",
     a: "La plataforma de streaming del colectivo Generación Maldita: cortos, animación y películas independientes de creadores reales, pensada para que se descubran y se vean, no para hacer dinero con publicidad.",
   },
   {
@@ -41,7 +41,7 @@ function FaqItem({ q, a, isOpen, onToggle }: FaqItemProps) {
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex min-h-11 w-full items-center justify-between gap-4 text-left text-[18px] font-semibold text-white outline-none transition-colors focus-visible:text-[#58D99B] sm:text-[20px]"
+        className="flex min-h-11 w-full items-center justify-between gap-4 text-left text-[1.125rem] font-semibold text-white outline-none transition-colors focus-visible:text-[#58D99B] sm:text-[1.25rem]"
       >
         {q}
         <motion.span
@@ -62,7 +62,7 @@ function FaqItem({ q, a, isOpen, onToggle }: FaqItemProps) {
             transition={{ height: { type: "spring", stiffness: 280, damping: 30 }, opacity: { duration: 0.2 } }}
             className="overflow-hidden"
           >
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#C4C4C4] sm:text-[17px]">{a}</p>
+            <p className="mt-3 max-w-xl text-[1rem] leading-relaxed text-[#C4C4C4] sm:text-[1.0625rem]">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>

@@ -3,7 +3,7 @@
 import * as React from "react"
 
 /**
- * Carpeta de cristal (basada en «Glass Folder Cards» de 21st.dev), adaptada a GMA Filmo.
+ * Carpeta de cristal (basada en «Glass Folder Cards» de 21st.dev), adaptada a Manzoo.
  *
  * Tres capas, de atrás adelante: un panel trasero del color de la carpeta, las obras que contiene (sus portadas) y un
  * panel frontal de cristal esmerilado que desenfoca lo que hay detrás. Nada es una imagen de una carpeta: las portadas

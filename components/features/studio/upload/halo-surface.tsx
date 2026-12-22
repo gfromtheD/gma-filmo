@@ -115,14 +115,14 @@ interface HaloSurfaceProps {
 export function HaloSurface({ active, tone = "default", className = "", children }: HaloSurfaceProps) {
   const reduceMotion = useReducedMotion() ?? false;
   return (
-    <div className="relative rounded-[14px]">
+    <div className="relative rounded-[0.875rem]">
       <div
-        className={`relative isolate overflow-hidden rounded-[14px] border backdrop-blur-xl backdrop-saturate-150 transition-colors duration-200 ${TONE_BORDER[tone]} ${className}`}
+        className={`relative isolate overflow-hidden rounded-[0.875rem] border backdrop-blur-xl backdrop-saturate-150 transition-colors duration-200 ${TONE_BORDER[tone]} ${className}`}
         style={{ background: "color-mix(in srgb, var(--gma-bg) 58%, transparent)" }}
       >
         {children}
       </div>
-      {!reduceMotion && <div className="pointer-events-none absolute inset-0 rounded-[14px]"><BorderTrails active={active} /></div>}
+      {!reduceMotion && <div className="pointer-events-none absolute inset-0 rounded-[0.875rem]"><BorderTrails active={active} /></div>}
     </div>
   );
 }

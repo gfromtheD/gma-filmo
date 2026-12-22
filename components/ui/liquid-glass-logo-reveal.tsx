@@ -7,7 +7,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /*
- * Glass Reveal (21st.dev), adaptado a GMA Filmo: una marca aparece grande contra el borde de una pieza de cristal
+ * Glass Reveal (21st.dev), adaptado a Manzoo: una marca aparece grande contra el borde de una pieza de cristal
  * transparente, el cristal la dobla en color por las esquinas y luego la suelta y deja la marca.
  * Autocontenido: el motor está dentro. Una pasada de WebGL2, sin dependencias.
  * Shader y línea de tiempo de resorte portados de zanwei/glass-icon-reveal (MIT):
@@ -1052,7 +1052,7 @@ export function GlassIconReveal({
       {fallback && isText(logo) && (
         <span
           aria-hidden
-          className="absolute inset-0 grid place-items-center text-[clamp(48px,14vw,120px)] font-extrabold tracking-tight"
+          className="absolute inset-0 grid place-items-center text-[clamp(3rem,14vw,7.5rem)] font-extrabold tracking-tight"
           style={{ color: settings.logoColor }}
         >
           {logo.slice(TEXT_PREFIX.length).split("|")[0]}

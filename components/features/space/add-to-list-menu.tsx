@@ -60,28 +60,28 @@ export function AddToListMenu({ numericId, title, children, onError, onLoginRequ
       <Popover.Trigger asChild>{children}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align={align} sideOffset={8} collisionPadding={12} aria-label={`Añadir «${title}» a una lista`}
-          className="z-[90] w-[280px] rounded-[16px] border border-white/10 bg-[#0C1611]/95 p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-          <p className="px-2.5 pb-1.5 pt-1 text-[13px] font-semibold text-white">Añadir a una lista</p>
+          className="z-[90] w-[17.5rem] rounded-[1rem] border border-white/10 bg-[#0C1611]/95 p-2 shadow-[0_1.5rem_3.75rem_-1.25rem_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+          <p className="px-2.5 pb-1.5 pt-1 text-[0.8125rem] font-semibold text-white">Añadir a una lista</p>
           {!isAvailable ? (
-            <p className="px-2.5 pb-2 text-[12.5px] leading-5 text-[#A8A8A8]">Las listas propias no están disponibles ahora mismo. Inténtalo más tarde.</p>
+            <p className="px-2.5 pb-2 text-[0.7812rem] leading-5 text-[#A8A8A8]">Las listas propias no están disponibles ahora mismo. Inténtalo más tarde.</p>
           ) : (
             <>
-              <ul className="max-h-[240px] overflow-y-auto">
-                {!isLoaded && <li className="px-2.5 py-2 text-[12.5px] text-[#8A8A8A]">Cargando tus listas…</li>}
+              <ul className="max-h-[15rem] overflow-y-auto">
+                {!isLoaded && <li className="px-2.5 py-2 text-[0.7812rem] text-[#8A8A8A]">Cargando tus listas…</li>}
                 {isLoaded && lists.length === 0 && (
-                  <li className="px-2.5 py-2 text-[12.5px] leading-5 text-[#8A8A8A]">Aún no tienes listas. Crea la primera aquí abajo.</li>
+                  <li className="px-2.5 py-2 text-[0.7812rem] leading-5 text-[#8A8A8A]">Aún no tienes listas. Crea la primera aquí abajo.</li>
                 )}
                 {lists.map((list) => {
                   const isIn = list.itemIds.includes(numericId);
                   return (
                     <li key={list.id}>
                       <button type="button" role="menuitemcheckbox" aria-checked={isIn} onClick={() => void handleToggle(list.id)}
-                        className="flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.07] focus-visible:bg-white/[0.07] focus-visible:outline-none">
-                        <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-[6px] border transition-colors ${isIn ? "border-[#22B16B] bg-[#22B16B] text-[#031A0E]" : "border-white/25"}`}>
+                        className="flex w-full items-center gap-3 rounded-[0.625rem] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.07] focus-visible:bg-white/[0.07] focus-visible:outline-none">
+                        <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-[0.375rem] border transition-colors ${isIn ? "border-[#22B16B] bg-[#22B16B] text-[#031A0E]" : "border-white/25"}`}>
                           {isIn && <Check className="size-3.5" />}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[14px] text-white">{list.name}</span>
-                        <span className="text-[12px] tabular-nums text-[#7C7C7C]">{list.itemIds.length}</span>
+                        <span className="min-w-0 flex-1 truncate text-[0.875rem] text-white">{list.name}</span>
+                        <span className="text-[0.75rem] tabular-nums text-[#7C7C7C]">{list.itemIds.length}</span>
                       </button>
                     </li>
                   );
@@ -91,13 +91,13 @@ export function AddToListMenu({ numericId, title, children, onError, onLoginRequ
                 <div className="flex items-center gap-1.5">
                   <input value={newName} onChange={(e) => { setNewName(e.target.value); setFieldError(null); }} maxLength={LIST_NAME_MAX + 10}
                     placeholder="Nueva lista" aria-label="Nombre de la nueva lista" aria-invalid={fieldError ? true : undefined}
-                    className="min-w-0 flex-1 rounded-[10px] border border-white/10 bg-black/40 px-3 py-2 text-[14px] text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B]" />
+                    className="min-w-0 flex-1 rounded-[0.625rem] border border-white/10 bg-black/40 px-3 py-2 text-[0.875rem] text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B]" />
                   <button type="submit" disabled={isCreating || !newName.trim()} aria-label="Crear lista y añadir"
-                    className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#22B16B] text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:opacity-40">
+                    className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-[#22B16B] text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:opacity-40">
                     <Plus className="size-4" />
                   </button>
                 </div>
-                {fieldError && <p role="alert" className="px-1 pt-1.5 text-[12px] text-[#ff7b7b]">{fieldError}</p>}
+                {fieldError && <p role="alert" className="px-1 pt-1.5 text-[0.75rem] text-[#ff7b7b]">{fieldError}</p>}
               </form>
             </>
           )}

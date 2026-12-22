@@ -7,15 +7,15 @@ import { Check, NavArrowDown } from "@/components/ui/icons";
 /** Bloques de formulario compartidos por todos los pasos de la subida. */
 
 export const INPUT_CLASS =
-  "w-full rounded-[8px] border border-white/15 bg-black/40 px-3.5 py-2.5 text-[15px] leading-6 text-white placeholder-[#7C7C7C] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-50";
+  "w-full rounded-[0.5rem] border border-white/15 bg-black/40 px-3.5 py-2.5 text-[0.9375rem] leading-6 text-white placeholder-[#7C7C7C] outline-none transition-colors focus:border-[#22B16B] disabled:opacity-50";
 
-export const CARD_CLASS = "rounded-[12px] border border-white/10 bg-black/40 p-5 backdrop-blur-md sm:p-6";
+export const CARD_CLASS = "rounded-[0.75rem] border border-white/10 bg-black/40 p-5 backdrop-blur-md sm:p-6";
 
 export const BUTTON_PRIMARY =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-[#22B16B] px-5 text-[14px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-[0.25rem] bg-[#22B16B] px-5 text-[0.875rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export const BUTTON_SECONDARY =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-white/15 bg-white/5 px-5 text-[14px] font-bold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-[0.25rem] border border-white/15 bg-white/5 px-5 text-[0.875rem] font-bold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 interface FieldShellProps {
   readonly id: string;
@@ -32,14 +32,14 @@ interface FieldShellProps {
 export function FieldShell({ id, label, required, hint, error, labelHidden, children }: FieldShellProps) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className={labelHidden ? "sr-only" : "text-[14px] font-bold text-white"}>
+      <label htmlFor={id} className={labelHidden ? "sr-only" : "text-[0.875rem] font-bold text-white"}>
         {label}
-        {required ? <span className="ml-1 text-[#22B16B]" aria-hidden="true">*</span> : <span className="ml-2 text-[12px] font-medium text-[#7C7C7C]">Opcional</span>}
+        {required ? <span className="ml-1 text-[#22B16B]" aria-hidden="true">*</span> : <span className="ml-2 text-[0.75rem] font-medium text-[#7C7C7C]">Opcional</span>}
         {required && <span className="sr-only"> (obligatorio)</span>}
       </label>
       {children}
-      {hint && !error && <p id={`${id}-hint`} className="text-[13px] leading-5 text-[#A8A8A8]">{hint}</p>}
-      {error && <p id={`${id}-error`} role="alert" className="text-[13px] leading-5 text-[#ff7b7b]">{error}</p>}
+      {hint && !error && <p id={`${id}-hint`} className="text-[0.8125rem] leading-5 text-[#A8A8A8]">{hint}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-[0.8125rem] leading-5 text-[#ff7b7b]">{error}</p>}
     </div>
   );
 }
@@ -95,7 +95,7 @@ export function TextAreaField({ label, value, onChange, required, hint, error, m
         onChange={(e) => onChange(e.target.value)} className={`${INPUT_CLASS} resize-y`}
       />
       {maxLength !== undefined && (
-        <p aria-live="polite" className={`text-right text-[12px] tabular-nums ${over ? "text-[#ff7b7b]" : "text-[#7C7C7C]"}`}>
+        <p aria-live="polite" className={`text-right text-[0.75rem] tabular-nums ${over ? "text-[#ff7b7b]" : "text-[#7C7C7C]"}`}>
           {value.length} / {maxLength}
         </p>
       )}
@@ -121,13 +121,13 @@ interface SelectFieldProps {
 }
 
 const MENU_CLASS =
-  "z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-xl border border-white/10 bg-gma-surface shadow-[0_16px_48px_rgba(0,0,0,0.55)]";
+  "z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-xl border border-white/10 bg-gma-surface shadow-[0_1rem_3rem_rgba(0,0,0,0.55)]";
 
 const OPTION_CLASS =
-  "flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px] font-medium text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:bg-white/10 focus-visible:outline-none";
+  "flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[0.875rem] font-medium text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:bg-white/10 focus-visible:outline-none";
 
 const SEARCH_CLASS =
-  "w-full rounded-[8px] border border-white/15 bg-black/40 px-3 py-2 text-[14px] text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B]";
+  "w-full rounded-[0.5rem] border border-white/15 bg-black/40 px-3 py-2 text-[0.875rem] text-white placeholder-[#7C7C7C] outline-none focus:border-[#22B16B]";
 
 /** Elección única en desplegable (mismo estilo que los filtros del catálogo); con buscador si hay muchas opciones. */
 export function SelectField({ label, value, options, onChange, required, hint, error, placeholder = "Elige una opción", labelHidden }: SelectFieldProps) {
@@ -156,7 +156,7 @@ export function SelectField({ label, value, options, onChange, required, hint, e
                 <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar…" aria-label={`Buscar en ${label}`} className={SEARCH_CLASS} />
               </div>
             )}
-            <ul role="listbox" aria-label={`${label}: opciones`} className="max-h-[min(50vh,300px)] overflow-y-auto p-1.5">
+            <ul role="listbox" aria-label={`${label}: opciones`} className="max-h-[min(50vh,18.75rem)] overflow-y-auto p-1.5">
               {!required && value !== "" && !query && (
                 <li role="presentation">
                   <button type="button" role="option" aria-selected={false} onClick={() => pick("")} className={`${OPTION_CLASS} text-[#A8A8A8]`}>{placeholder}</button>
@@ -175,7 +175,7 @@ export function SelectField({ label, value, options, onChange, required, hint, e
                   </li>
                 );
               })}
-              {visible.length === 0 && <li role="presentation" className="px-3 py-2 text-[13px] text-[#7C7C7C]">Nada coincide con tu búsqueda.</li>}
+              {visible.length === 0 && <li role="presentation" className="px-3 py-2 text-[0.8125rem] text-[#7C7C7C]">Nada coincide con tu búsqueda.</li>}
             </ul>
           </Popover.Content>
         </Popover.Portal>
@@ -213,9 +213,9 @@ export function CheckboxField({ label, checked, onChange, hint }: CheckboxFieldP
         <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" />
         <CircleMark checked={checked} />
       </span>
-      <label htmlFor={id} className="cursor-pointer text-[15px] leading-6 text-white">
+      <label htmlFor={id} className="cursor-pointer text-[0.9375rem] leading-6 text-white">
         {label}
-        {hint && <span className="block text-[13px] leading-5 text-[#A8A8A8]">{hint}</span>}
+        {hint && <span className="block text-[0.8125rem] leading-5 text-[#A8A8A8]">{hint}</span>}
       </label>
     </div>
   );
@@ -271,7 +271,7 @@ export function MultiSelect({ label, options, value, onChange, required, hint, e
                 />
               </div>
             )}
-            <ul role="listbox" aria-multiselectable="true" aria-label={`${label}: opciones`} className="max-h-[min(50vh,300px)] overflow-y-auto p-1.5">
+            <ul role="listbox" aria-multiselectable="true" aria-label={`${label}: opciones`} className="max-h-[min(50vh,18.75rem)] overflow-y-auto p-1.5">
               {visible.map((o) => {
                 const checked = value.includes(o.value);
                 const blocked = atLimit && !checked;
@@ -279,7 +279,7 @@ export function MultiSelect({ label, options, value, onChange, required, hint, e
                   <li key={o.value} role="presentation">
                     <button
                       type="button" role="option" aria-selected={checked} disabled={blocked} onClick={() => toggle(o.value)}
-                      className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px] font-medium text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:bg-white/10 focus-visible:outline-none"
+                      className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[0.875rem] font-medium text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:bg-white/10 focus-visible:outline-none"
                     >
                       <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors ${checked ? "border-[#22B16B] bg-[#22B16B] text-[#031A0E]" : "border-white/25 bg-white/10"}`}>
                         {checked && <Check size={13} strokeWidth={3} />}
@@ -289,7 +289,7 @@ export function MultiSelect({ label, options, value, onChange, required, hint, e
                   </li>
                 );
               })}
-              {visible.length === 0 && <li role="presentation" className="px-3 py-2 text-[13px] text-[#7C7C7C]">Nada coincide con tu búsqueda.</li>}
+              {visible.length === 0 && <li role="presentation" className="px-3 py-2 text-[0.8125rem] text-[#7C7C7C]">Nada coincide con tu búsqueda.</li>}
             </ul>
           </Popover.Content>
         </Popover.Portal>
@@ -300,7 +300,7 @@ export function MultiSelect({ label, options, value, onChange, required, hint, e
             <li key={v}>
               <button
                 type="button" onClick={() => onChange(value.filter((x) => x !== v))} aria-label={`Quitar ${labelOf.get(v) ?? v}`}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-[4px] border border-[#22B16B]/50 bg-[#22B16B]/15 px-3 text-[13px] font-semibold text-white hover:bg-[#22B16B]/25 focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-[0.25rem] border border-[#22B16B]/50 bg-[#22B16B]/15 px-3 text-[0.8125rem] font-semibold text-white hover:bg-[#22B16B]/25 focus-visible:outline-2 focus-visible:outline-white"
               >
                 {labelOf.get(v) ?? v}<span aria-hidden="true" className="text-[#A8A8A8]">×</span>
               </button>
@@ -316,8 +316,8 @@ export function MultiSelect({ label, options, value, onChange, required, hint, e
 export function StepHeading({ title, intro }: { readonly title: string; readonly intro: string }) {
   return (
     <header className="mb-6">
-      <h2 className="text-[26px] font-extrabold leading-tight text-white">{title}</h2>
-      <p className="mt-2 max-w-[62ch] text-[15px] leading-6 text-[#BBBBBB]">{intro}</p>
+      <h2 className="text-[1.625rem] font-extrabold leading-tight text-white">{title}</h2>
+      <p className="mt-2 max-w-[62ch] text-[0.9375rem] leading-6 text-[#BBBBBB]">{intro}</p>
     </header>
   );
 }

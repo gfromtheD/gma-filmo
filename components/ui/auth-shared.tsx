@@ -30,7 +30,7 @@ export function GuestIcon() {
 }
 
 const AUTH_BUTTON =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-[4px] px-6 text-[16px] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58D99B] disabled:opacity-60";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-[0.25rem] px-6 text-[1rem] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58D99B] disabled:opacity-60";
 
 /** Camino principal: Google, en blanco y bien visible. */
 export const AUTH_GOOGLE = `${AUTH_BUTTON} bg-white text-[#0E0E11] hover:bg-[#E9ECEA]`;
@@ -39,6 +39,6 @@ export const AUTH_SECONDARY = `${AUTH_BUTTON} border border-white/35 bg-black/35
 /** Enviar el formulario. */
 export const AUTH_SUBMIT = `${AUTH_BUTTON} bg-[#22B16B] font-bold text-[#031A0E] hover:bg-[#2AC57A]`;
 export const AUTH_INPUT =
-  "h-14 w-full rounded-[4px] border border-white/25 bg-black/60 px-4 text-[16px] text-white placeholder-white/55 outline-none transition-colors focus:border-[#22B16B] focus:bg-black/55";
-export const AUTH_NOTICE_ERROR = "w-full rounded-[4px] bg-[#ff5252]/12 px-4 py-3 text-center text-[14px] text-[#ff8a8a]";
-export const AUTH_NOTICE_OK = "w-full rounded-[4px] bg-[#22B16B]/12 px-4 py-3 text-center text-[14px] text-[#58D99B]";
+  "h-14 w-full rounded-[0.25rem] border border-white/25 bg-black/60 px-4 text-[1rem] text-white placeholder-white/55 outline-none transition-colors focus:border-[#22B16B] focus:bg-black/55";
+export const AUTH_NOTICE_ERROR = "w-full rounded-[0.25rem] bg-[#ff5252]/12 px-4 py-3 text-center text-[0.875rem] text-[#ff8a8a]";
+export const AUTH_NOTICE_OK = "w-full rounded-[0.25rem] bg-[#22B16B]/12 px-4 py-3 text-center text-[0.875rem] text-[#58D99B]";

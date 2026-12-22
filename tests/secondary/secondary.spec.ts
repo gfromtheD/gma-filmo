@@ -114,7 +114,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     // LandingHero is server-rendered. Wait for its client hydration before the first interaction.
     await page.waitForTimeout(800);
     await expect(page.getByPlaceholder("Tu email")).toHaveCount(0);
-    await page.getByRole("button", { name: "Entrar a GMA Filmo" }).click();
+    await page.getByRole("button", { name: "Entrar a Manzoo" }).click();
     await expect(page).toHaveURL(/\/inicio$/);
     const cookies = await context.cookies();
     expect(cookies.some(cookie => cookie.name === "gma_guest" && cookie.value === "1")).toBeTruthy();

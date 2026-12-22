@@ -106,7 +106,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
       </div>
 
       {/* ── Identity row (overlaps banner) ────────────────────────── */}
-      <div className="relative z-10 mx-auto min-w-0 max-w-[1100px] px-4 sm:px-6">
+      <div className="relative z-10 mx-auto min-w-0 max-w-[68.75rem] px-4 sm:px-6">
         <div className="-mt-10 flex flex-wrap items-end gap-5">
           {/* Avatar */}
           <div className="shrink-0 rounded-full ring-2 ring-[#22B16B] ring-offset-2 ring-offset-gma-surface-2">
@@ -117,7 +117,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
                 alt={creator.nombre}
                 width={72}
                 height={72}
-                className="h-[72px] w-[72px] rounded-full object-cover"
+                className="h-[4.5rem] w-[4.5rem] rounded-full object-cover"
               />
             ) : (
               <InitialAvatar nombre={creator.nombre} size={72} />
@@ -125,13 +125,13 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
           </div>
 
           {/* Name + nationality */}
-          <div className="flex min-w-0 flex-1 basis-[180px] flex-col gap-0.5 pb-1">
-            <h1 className="break-words text-[24px] font-extrabold leading-tight sm:text-[28px] tracking-[-0.02em] text-white">
+          <div className="flex min-w-0 flex-1 basis-[11.25rem] flex-col gap-0.5 pb-1">
+            <h1 className="break-words text-[1.5rem] font-extrabold leading-tight sm:text-[1.75rem] tracking-[-0.02em] text-white">
               {creator.nombre}
             </h1>
-            {creator.editorial && !creator.gestionado && <p className="break-words text-[12px] text-[#7C7C7C]">Ficha del catálogo · No requiere una cuenta del creador</p>}
+            {creator.editorial && !creator.gestionado && <p className="break-words text-[0.75rem] text-[#7C7C7C]">Ficha del catálogo · No requiere una cuenta del creador</p>}
             {creator.nacionalidad && (
-              <p className="break-words text-[13px] text-[#7C7C7C]">{creator.nacionalidad}</p>
+              <p className="break-words text-[0.8125rem] text-[#7C7C7C]">{creator.nacionalidad}</p>
             )}
           </div>
 
@@ -148,7 +148,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex min-h-11 max-w-full items-center gap-2 rounded-[4px] border border-gma-line-strong px-4 py-2 text-[13px] font-semibold text-[#C4C4C4] transition-colors duration-150 hover:border-[#22B16B]/40 hover:bg-[#22B16B]/10 hover:text-[#22B16B]"
+                  className="flex min-h-11 max-w-full items-center gap-2 rounded-[0.25rem] border border-gma-line-strong px-4 py-2 text-[0.8125rem] font-semibold text-[#C4C4C4] transition-colors duration-150 hover:border-[#22B16B]/40 hover:bg-[#22B16B]/10 hover:text-[#22B16B]"
                   style={{ background: "rgba(255,255,255,0.04)" }}
                 >
                   {icon}
@@ -160,16 +160,16 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
         </div>
 
         {creator.gestionado && (
-          // Perfil que lleva el equipo de GMA en nombre del autor: cuando él quiera, se le traspasa entero.
-          <aside aria-label="Perfil gestionado por GMA Filmo" className="mt-6 flex max-w-xl flex-col gap-3 rounded-2xl border border-[#22B16B]/30 bg-[#22B16B]/[0.06] p-5 sm:flex-row sm:items-center">
+          // Perfil que lleva el equipo de Manzoo en nombre del autor: cuando él quiera, se le traspasa entero.
+          <aside aria-label="Perfil gestionado por Manzoo" className="mt-6 flex max-w-xl flex-col gap-3 rounded-2xl border border-[#22B16B]/30 bg-[#22B16B]/[0.06] p-5 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1 break-words">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2AC57A]">Perfil gestionado por el equipo de GMA Filmo</p>
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#2AC57A]">Perfil gestionado por el equipo de Manzoo</p>
               <p className="mt-1.5 text-sm leading-6 text-[#C4C4C4]">
                 ¿Eres {creator.nombre}? Reclama tu perfil y te traspasamos todo: tus obras, tu ficha y tu panel de Mi Estudio.
               </p>
             </div>
             <a href={claimHref(creator.nombre)} target="_blank" rel="noopener noreferrer"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[4px] border border-[#22B16B]/50 px-5 text-sm font-semibold text-[#2AC57A] transition-colors hover:bg-[#22B16B] hover:text-[#031A0E] focus-visible:outline-2 focus-visible:outline-[#22B16B]">
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[0.25rem] border border-[#22B16B]/50 px-5 text-sm font-semibold text-[#2AC57A] transition-colors hover:bg-[#22B16B] hover:text-[#031A0E] focus-visible:outline-2 focus-visible:outline-[#22B16B]">
               Reclamar mi perfil
             </a>
           </aside>
@@ -182,8 +182,8 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
             </div>}
             <div className="min-w-0 break-words">
               <h2 className="text-lg font-bold text-white">Apoya a {creator.nombre}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#C4C4C4]">Escanea el QR con tu móvil para abrir sus opciones de apoyo. No necesitas iniciar sesión en GMA.</p>
-              <Link href={supportPath(creator.slug)} className="mt-4 inline-flex min-h-12 items-center rounded-[4px] bg-[#22B16B] px-5 font-semibold text-[#031A0E]">Apoyar al creador</Link>
+              <p className="mt-2 text-sm leading-6 text-[#C4C4C4]">Escanea el QR con tu móvil para abrir sus opciones de apoyo. No necesitas iniciar sesión en Manzoo.</p>
+              <Link href={supportPath(creator.slug)} className="mt-4 inline-flex min-h-12 items-center rounded-[0.25rem] bg-[#22B16B] px-5 font-semibold text-[#031A0E]">Apoyar al creador</Link>
             </div>
           </section>
         )}
@@ -193,7 +193,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
             {creator.redes_sociales.map(({ platform, url }, index) => {
               const href = socialUrl(platform.toLowerCase(), url);
               return href ? <a key={`${platform}-${index}`} href={href} target="_blank" rel="noopener noreferrer"
-                className="flex min-h-11 max-w-full items-center break-words rounded-[4px] border border-white/15 px-4 py-2 text-sm text-[#C4C4C4] transition-colors hover:text-[#22B16B]">
+                className="flex min-h-11 max-w-full items-center break-words rounded-[0.25rem] border border-white/15 px-4 py-2 text-sm text-[#C4C4C4] transition-colors hover:text-[#22B16B]">
                 {getSocialPlatform(platform.toLowerCase())?.label ?? platform}
               </a> : null;
             })}
@@ -202,7 +202,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
 
         {/* ── Bio ────────────────────────────────────────────────────── */}
         {creator.bio && (
-          <p className="mt-6 max-w-[680px] break-words text-[15px] leading-[1.7] text-[#C4C4C4]">
+          <p className="mt-6 max-w-[42.5rem] break-words text-[0.9375rem] leading-[1.7] text-[#C4C4C4]">
             {creator.bio}
           </p>
         )}
@@ -217,15 +217,15 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
 
         {/* ── Filmography ────────────────────────────────────────────── */}
         <section className="mt-10 pb-20">
-          <h2 className="mb-6 text-[18px] font-extrabold tracking-[-0.01em] text-white">
-            Filmografía en GMA Filmo
+          <h2 className="mb-6 text-[1.125rem] font-extrabold tracking-[-0.01em] text-white">
+            Filmografía en Manzoo
           </h2>
           {films.length === 0 ? (
-            <p className="text-[14px] text-[#7C7C7C]">
+            <p className="text-[0.875rem] text-[#7C7C7C]">
               Próximamente más contenido de este creador.
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 min-[1800px]:grid-cols-5">
               {films.map((film) => (
                 <Link key={film.id} href={workPath(film)} className="block min-w-0">
                   <PosterCard item={film} ratio="portrait" fluid />

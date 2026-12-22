@@ -54,7 +54,7 @@ export function ScoreScale({ value, onChange, isDisabled = false }: ScoreScalePr
                 disabled={isDisabled}
                 onClick={() => onChange(score)}
                 onKeyDown={(event) => handleKeyDown(event, score)}
-                className={`flex aspect-square w-full items-center justify-center rounded-[3px] border-2 text-[clamp(28px,4vw,56px)] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${
+                className={`flex aspect-square w-full items-center justify-center rounded-[0.1875rem] border-2 text-[clamp(1.75rem,4vw,3.5rem)] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${
                   isSelected
                     ? "border-[#22B16B] bg-[#22B16B]/10 text-[#22B16B]"
                     : "border-[#3A3A52] text-[#909090] hover:border-white/70 hover:text-white"
@@ -64,7 +64,7 @@ export function ScoreScale({ value, onChange, isDisabled = false }: ScoreScalePr
               </button>
               <span
                 aria-hidden="true"
-                className={`hidden text-center text-[14px] leading-tight sm:block ${isSelected ? "font-bold text-white" : "text-[#909090]"}`}
+                className={`hidden text-center text-[0.875rem] leading-tight sm:block ${isSelected ? "font-bold text-white" : "text-[#909090]"}`}
               >
                 {scoreLabel(score)}
               </span>
@@ -73,7 +73,7 @@ export function ScoreScale({ value, onChange, isDisabled = false }: ScoreScalePr
         })}
       </div>
 
-      <p aria-live="polite" className="mt-3 min-h-[1.5em] text-center text-[15px] font-bold text-white sm:hidden">
+      <p aria-live="polite" className="mt-3 min-h-[1.5em] text-center text-[0.9375rem] font-bold text-white sm:hidden">
         {value !== null ? `${value} · ${scoreLabel(value)}` : ""}
       </p>
     </div>

@@ -28,7 +28,7 @@ interface Props {
 }
 
 const OVERLAY_BUTTON =
-  "inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center gap-2 rounded-[4px] border border-white/15 bg-black/55 px-3.5 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/75 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-white";
+  "inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center gap-2 rounded-[0.25rem] border border-white/15 bg-black/55 px-3.5 text-[0.7812rem] font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/75 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-white";
 
 /**
  * Cabecera de la ficha de creador: es a la vez la vista previa de la ficha pública y el sitio donde se cambian el banner y la foto
@@ -52,12 +52,12 @@ export function ProfileHero(props: Props) {
 
   return (
     <section aria-label="Vista previa de tu ficha pública"
-      className="relative overflow-clip rounded-[22px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_24px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      className="relative overflow-clip rounded-[1.375rem] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_1.5rem_3.75rem_-1.875rem_rgba(0,0,0,0.9)] backdrop-blur-xl">
       <input ref={bannerInput} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={pick("banner")} />
       <input ref={avatarInput} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={pick("avatar")} />
 
       {/* Banner */}
-      <div className="group/banner relative aspect-[4/1] min-h-[150px] w-full overflow-hidden">
+      <div className="group/banner relative aspect-[4/1] min-h-[9.375rem] w-full overflow-hidden">
         {bannerUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={bannerUrl} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover/banner:scale-[1.02] motion-reduce:transition-none" />
@@ -86,12 +86,12 @@ export function ProfileHero(props: Props) {
           <StudioLogo colors={logoColors} size={112} name={studioName || "Estudio"} rounded={56} imageUrl={avatarUrl ?? undefined} />
           <button type="button" disabled={busy === "avatar"} onClick={() => avatarInput.current?.click()}
             aria-label={avatarUrl ? "Cambiar foto o logo" : "Añadir foto o logo"}
-            className="absolute inset-0 grid place-items-center rounded-full bg-black/55 text-[12.5px] font-semibold text-white opacity-0 transition-opacity group-hover/avatar:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-100 [@media(hover:none)]:bg-transparent">
+            className="absolute inset-0 grid place-items-center rounded-full bg-black/55 text-[0.7812rem] font-semibold text-white opacity-0 transition-opacity group-hover/avatar:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-100 [@media(hover:none)]:bg-transparent">
             {busy === "avatar" ? "Subiendo…" : <EditPencil aria-hidden="true" className="size-6 [@media(hover:none)]:hidden" />}
           </button>
           {/* Sin cursor no hay «pasar por encima»: en pantallas táctiles el lápiz se queda siempre visible en la esquina. */}
           <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 hidden size-9 place-items-center rounded-full border border-white/20 bg-[#0C1611] text-white shadow-lg [@media(hover:none)]:grid">
-            <EditPencil className="size-[18px]" />
+            <EditPencil className="size-[1.125rem]" />
           </span>
           {avatarUrl && busy !== "avatar" && (
             <button type="button" onClick={() => props.onRemoveImage("avatar")} aria-label="Quitar foto o logo"
@@ -102,31 +102,31 @@ export function ProfileHero(props: Props) {
         </div>
 
         <div className="min-w-0 flex-1 pt-3">
-          <h2 className="flex items-center gap-2 text-[26px] font-semibold leading-tight tracking-[-0.02em] text-white">
+          <h2 className="flex items-center gap-2 text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] text-white">
             <span className="line-clamp-2 min-w-0 break-words sm:truncate">{studioName.trim() || "Nombre de tu estudio"}</span>
             {verified && <CheckCircle aria-label="Verificado" className="size-5 shrink-0 text-[#2AC57A]" />}
           </h2>
-          {subtitle && <p className="mt-1 text-[14.5px] text-[#C4C4C4]">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-[0.9062rem] text-[#C4C4C4]">{subtitle}</p>}
           {location.trim() && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-[#8A8A8A]"><MapPin aria-hidden="true" className="size-3.5" />{location.trim()}</p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-[0.8125rem] text-[#8A8A8A]"><MapPin aria-hidden="true" className="size-3.5" />{location.trim()}</p>
           )}
         </div>
 
         <dl className="flex gap-8 pb-1">
           <div>
-            <dd className="text-[24px] font-semibold tabular-nums text-white">{props.publishedCount}</dd>
-            <dt className="text-[12.5px] text-[#8A8A8A]">{props.publishedCount === 1 ? "Obra publicada" : "Obras publicadas"}</dt>
+            <dd className="text-[1.5rem] font-semibold tabular-nums text-white">{props.publishedCount}</dd>
+            <dt className="text-[0.7812rem] text-[#8A8A8A]">{props.publishedCount === 1 ? "Obra publicada" : "Obras publicadas"}</dt>
           </div>
           <div>
-            <dd className="text-[24px] font-semibold tabular-nums text-white">{props.avgRating ? props.avgRating.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—"}</dd>
-            <dt className="text-[12.5px] text-[#8A8A8A]">Valoración (sobre 10)</dt>
+            <dd className="text-[1.5rem] font-semibold tabular-nums text-white">{props.avgRating ? props.avgRating.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—"}</dd>
+            <dt className="text-[0.7812rem] text-[#8A8A8A]">Valoración (sobre 10)</dt>
           </div>
         </dl>
       </div>
 
       {(bio.trim() || links.length > 0) && (
         <div className="border-t border-white/[0.06] px-5 py-5 sm:px-7">
-          {bio.trim() && <p className="max-w-[70ch] text-[14.5px] leading-6 text-[#C4C4C4]">{bio.trim()}</p>}
+          {bio.trim() && <p className="max-w-[70ch] text-[0.9062rem] leading-6 text-[#C4C4C4]">{bio.trim()}</p>}
           {links.length > 0 && (
             <ul className={`flex flex-wrap gap-2 ${bio.trim() ? "mt-4" : ""}`}>
               {links.map((l) => (

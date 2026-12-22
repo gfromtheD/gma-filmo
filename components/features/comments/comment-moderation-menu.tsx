@@ -42,7 +42,7 @@ export function CommentModerationMenu({ commentId, canReport, canHide, onHidden 
 
   if (isConfirmingHide) {
     return (
-      <span className="flex items-center gap-3 text-[13px] font-bold">
+      <span className="flex items-center gap-3 text-[0.8125rem] font-bold">
         <span className="text-white">¿Ocultar este comentario?</span>
         <button type="button" onClick={() => void handleHide()} disabled={status === "busy"} className={`text-red-300 hover:underline disabled:opacity-50 ${FOCUS}`}>
           {status === "busy" ? "Ocultando…" : "Sí, ocultar"}
@@ -61,21 +61,21 @@ export function CommentModerationMenu({ commentId, canReport, canHide, onHidden 
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
-          <DropdownMenu.Content align="start" sideOffset={4} className="z-[210] min-w-[200px] rounded-[8px] bg-gma-border p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10">
+          <DropdownMenu.Content align="start" sideOffset={4} className="z-[210] min-w-[12.5rem] rounded-[0.5rem] bg-gma-border p-1.5 shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10">
             {canReport && (
-              <DropdownMenu.Item onSelect={() => void handleReport()} className="flex min-h-10 cursor-pointer items-center rounded-[6px] px-3 text-[14px] font-medium text-white outline-none data-[highlighted]:bg-white/10">
+              <DropdownMenu.Item onSelect={() => void handleReport()} className="flex min-h-10 cursor-pointer items-center rounded-[0.375rem] px-3 text-[0.875rem] font-medium text-white outline-none data-[highlighted]:bg-white/10">
                 Denunciar
               </DropdownMenu.Item>
             )}
             {canHide && (
-              <DropdownMenu.Item onSelect={() => setIsConfirmingHide(true)} className="flex min-h-10 cursor-pointer items-center rounded-[6px] px-3 text-[14px] font-medium text-red-300 outline-none data-[highlighted]:bg-white/10">
+              <DropdownMenu.Item onSelect={() => setIsConfirmingHide(true)} className="flex min-h-10 cursor-pointer items-center rounded-[0.375rem] px-3 text-[0.875rem] font-medium text-red-300 outline-none data-[highlighted]:bg-white/10">
                 Ocultar comentario
               </DropdownMenu.Item>
             )}
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
-      <span role="status" aria-live="polite" className="text-[12.5px] text-[#9A9A9A]">
+      <span role="status" aria-live="polite" className="text-[0.7812rem] text-[#9A9A9A]">
         {status === "reported" ? "Denuncia enviada" : status === "failed" ? "No se pudo completar. Inténtalo de nuevo." : ""}
       </span>
     </span>

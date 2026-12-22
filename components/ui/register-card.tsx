@@ -148,7 +148,7 @@ export function RegisterCard({ onLogin }: RegisterCardProps) {
         Continuar como invitado
       </button>
 
-      <p className="text-center text-[15px] font-medium text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.9)]">
+      <p className="text-center text-[0.9375rem] font-medium text-white [text-shadow:0_1px_0.875rem_rgba(0,0,0,0.9)]">
         ¿Ya tienes cuenta?{" "}
         <button type="button" onClick={onLogin} className="font-semibold text-white transition-colors hover:text-[#22B16B]">
           Inicia sesión →

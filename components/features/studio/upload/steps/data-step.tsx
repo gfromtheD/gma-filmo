@@ -31,7 +31,7 @@ export function DataStep(props: StepProps) {
         <StepHeading title="Completa los detalles" intro="La ficha técnica de tu obra. Lo marcado con * es obligatorio; el resto ayuda a que la encuentren en el catálogo." />
       </div>
 
-      <div className="divide-y divide-white/[0.08] overflow-clip rounded-[14px] border border-white/10 bg-black/40 backdrop-blur-md">
+      <div className="divide-y divide-white/[0.08] overflow-clip rounded-[0.875rem] border border-white/10 bg-black/40 backdrop-blur-md">
         <SheetRow id="datos-obra" title="La obra" description="Cuándo se terminó, cuánto dura y de dónde es.">
           <div className="flex flex-col gap-6">
             <div className="grid gap-5 sm:grid-cols-2">

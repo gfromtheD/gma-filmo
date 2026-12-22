@@ -21,7 +21,7 @@ export function StudioSidebar({ active, onSelect }: StudioSidebarProps) {
                 type="button"
                 onClick={() => onSelect(tab.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex h-11 w-full items-center gap-3 rounded-[8px] px-3.5 text-left text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
+                className={`flex h-11 w-full items-center gap-3 rounded-[0.5rem] px-3.5 text-left text-[0.9375rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                   isActive ? "bg-white/10 text-white" : "text-[#C4C4C4] hover:bg-white/5 hover:text-white"
                 }`}
               >

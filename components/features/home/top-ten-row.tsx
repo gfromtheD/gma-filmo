@@ -24,7 +24,7 @@ const EXPAND_DELAY_MS = 90;
 const reveal = (index: number): CSSProperties => ({ animation: `top-ten-rise 620ms cubic-bezier(0.34, 1.36, 0.5, 1) ${220 + index * 70}ms both` });
 
 const ARROW_CLASS =
-  "absolute top-[calc(150px*var(--s))] z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 hover:bg-black/90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white group-hover/row:opacity-100 disabled:pointer-events-none disabled:!opacity-0 lg:flex motion-reduce:transition-none";
+  "absolute top-[calc(9.375rem*var(--s))] z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 hover:bg-black/90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-white group-hover/row:opacity-100 disabled:pointer-events-none disabled:!opacity-0 lg:flex motion-reduce:transition-none";
 
 /** Velo en degradado desde la izquierda (medido en la referencia) para leer el texto sobre la imagen. */
 const WIDE_WASH =
@@ -48,7 +48,8 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setScale(topTenScale(el.clientWidth, window.innerWidth));
+    const measure = () =>
+      setScale(topTenScale(el.clientWidth, window.innerWidth, parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -73,7 +74,7 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
   if (items.length === 0) return null;
 
   return (
-    <section className="group/row pt-12 lg:pt-16" aria-label={title}>
+    <section className="group/row pt-6 lg:pt-7" aria-label={title}>
       <SectionHeader title={title} subtitle={subtitle} />
 
       <div className="relative" style={{ "--s": scale } as CSSProperties}>
@@ -89,7 +90,7 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
 
         <div
           ref={ref}
-          className="flex snap-x gap-2 overflow-x-auto px-3 pb-1 [scroll-padding-inline:12px] [scrollbar-width:none] lg:px-16 lg:[scroll-padding-inline:64px] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x gap-1.5 overflow-x-auto px-3 pb-1 [scroll-padding-inline:0.75rem] [scrollbar-width:none] lg:[mask-image:linear-gradient(to_right,black_0%,black_96%,transparent_100%)] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, index) => {
             const isActive = index === activeIndex;
@@ -100,13 +101,13 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
               <article
                 key={item.id}
                 className={`group/slot shrink-0 snap-start transition-[width] duration-[700ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none ${
-                  isActive ? "w-[140px] lg:w-[calc(616px*var(--s))]" : "w-[140px] lg:w-[calc(200px*var(--s))]"
+                  isActive ? "w-[8.75rem] lg:w-[calc(38.5rem*var(--s))]" : "w-[8.75rem] lg:w-[calc(12.5rem*var(--s))]"
                 }`}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") activate(index); }}
                 onPointerLeave={cancelPending}
                 onFocusCapture={() => setActiveIndex(index)}
               >
-                <div className="relative h-[210px] overflow-hidden rounded-[8px] lg:h-[calc(300px*var(--s))]">
+                <div className="relative h-[13.125rem] overflow-hidden rounded-[0.5rem] lg:h-[calc(18.75rem*var(--s))]">
                   <div className="absolute inset-0">
                     <PosterArt fill style={item.style} title={item.title} kind={item.kind} ratio="landscape" imageUrl={item.imageUrl} />
                   </div>
@@ -118,28 +119,28 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
                     style={{ background: WIDE_WASH }}
                   />
 
-                  <Link href={href} aria-label={item.title} className="absolute inset-0 z-[1] rounded-[8px] outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-[#22B16B]" />
+                  <Link href={href} aria-label={item.title} className="absolute inset-0 z-[1] rounded-[0.5rem] outline-offset-[-0.1875rem] focus-visible:outline-2 focus-visible:outline-[#22B16B]" />
 
                   {/* Marca del puesto: crece con la tarjeta (mismo factor `--s`); en móvil vale 1 y no cambia. */}
                   <span
                     data-top-rank
-                    className="pointer-events-none absolute left-0 top-0 z-[2] flex h-[calc(36px*var(--s))] w-[calc(30px*var(--s))] flex-col items-center justify-center rounded-br-[calc(8px*var(--s))] bg-[#22B16B] font-extrabold leading-none text-[#031A0E]"
+                    className="pointer-events-none absolute left-0 top-0 z-[2] flex h-[calc(2.25rem*var(--s))] w-[calc(1.875rem*var(--s))] flex-col items-center justify-center rounded-br-[calc(0.5rem*var(--s))] bg-[#22B16B] font-extrabold leading-none text-[#031A0E]"
                   >
-                    <span className="text-[calc(8px*var(--s))] uppercase tracking-wide">Top</span>
-                    <span className="text-[calc(13px*var(--s))]">{index + 1}</span>
+                    <span className="text-[calc(0.5rem*var(--s))] uppercase tracking-wide">Top</span>
+                    <span className="text-[calc(0.8125rem*var(--s))]">{index + 1}</span>
                   </span>
 
                   {isActive && (
                     <div className="pointer-events-none absolute inset-0 z-[2] hidden flex-col justify-center gap-2 p-4 pl-5 lg:flex">
-                      <h3 style={reveal(0)} className="line-clamp-2 max-w-[calc(474px*var(--s))] text-[34px] font-extrabold uppercase leading-[1] text-white">{item.title}</h3>
-                      {director && <p style={reveal(1)} className="text-[14px] text-[#949494]">{director}</p>}
+                      <h3 style={reveal(0)} className="line-clamp-2 max-w-[calc(29.625rem*var(--s))] text-[2.125rem] font-extrabold uppercase leading-[1] text-white">{item.title}</h3>
+                      {director && <p style={reveal(1)} className="text-[0.875rem] text-[#949494]">{director}</p>}
                       {item.synopsis && (
-                        <p style={reveal(2)} className="line-clamp-4 max-w-[calc(474px*var(--s))] text-[15px] leading-[1.5] text-[#EEF1F6]/75">{item.synopsis}</p>
+                        <p style={reveal(2)} className="line-clamp-4 max-w-[calc(29.625rem*var(--s))] text-[0.9375rem] leading-[1.5] text-[#EEF1F6]/75">{item.synopsis}</p>
                       )}
                       <Link
                         href={`/ver/${item.id}`}
                         style={reveal(3)}
-                        className="pointer-events-auto mt-2 inline-flex h-8 w-fit items-center gap-2 rounded-[4px] bg-[#22B16B] px-3 text-[14px] font-semibold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="pointer-events-auto mt-2 inline-flex h-8 w-fit items-center gap-2 rounded-[0.25rem] bg-[#22B16B] px-3 text-[0.875rem] font-semibold text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <GmaIcon name="play" size={12} />
                         Ver ahora
@@ -149,10 +150,10 @@ export function TopTenRow({ title, subtitle, items, hrefFor }: TopTenRowProps) {
                 </div>
 
                 <Link href={href} tabIndex={-1} aria-hidden="true" className="mt-2.5 block px-0.5">
-                  <span className="line-clamp-1 block text-[15px] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/slot:text-[#22B16B] motion-reduce:transition-none">
+                  <span className="line-clamp-1 block text-[0.9375rem] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/slot:text-[#22B16B] motion-reduce:transition-none">
                     {item.title}
                   </span>
-                  <span className="mt-1 flex items-center gap-x-1.5 text-[13px] leading-[14px] text-[#949494]">
+                  <span className="mt-1 flex items-center gap-x-1.5 text-[0.8125rem] leading-[0.875rem] text-[#949494]">
                     <span className="tabular-nums">{item.year}</span>
                     {category && (
                       <>

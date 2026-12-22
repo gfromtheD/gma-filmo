@@ -14,8 +14,8 @@ export function FolderColorMenu({ color, onColor }: { readonly color: string; re
     </DropdownMenu.Trigger>
     <DropdownMenu.Portal>
       <DropdownMenu.Content align="end" sideOffset={6}
-        className="z-50 rounded-[8px] border border-white/10 bg-[#0C1611]/95 p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-        <p className="mb-2 px-0.5 text-[12.5px] font-semibold text-[#A8A8A8]">Color de la carpeta</p>
+        className="z-50 rounded-[0.5rem] border border-white/10 bg-[#0C1611]/95 p-3 shadow-[0_1.5rem_3.75rem_-1.25rem_rgba(0,0,0,0.9)] backdrop-blur-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+        <p className="mb-2 px-0.5 text-[0.7812rem] font-semibold text-[#A8A8A8]">Color de la carpeta</p>
         <div className="grid grid-cols-4 gap-2">
           {FOLDER_COLORS.map((c) => (
             <DropdownMenu.Item key={c.id} onSelect={() => onColor(c.hex)} aria-label={c.label} title={c.label}

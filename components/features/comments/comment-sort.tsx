@@ -30,7 +30,7 @@ export function CommentSortControl({ value, onChange }: CommentSortControlProps)
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger
-        className="flex min-h-11 items-center gap-2.5 rounded-[4px] px-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B] data-[state=open]:bg-white/10"
+        className="flex min-h-11 items-center gap-2.5 rounded-[0.25rem] px-3 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22B16B] data-[state=open]:bg-white/10"
       >
         <SortIcon />
         Ordenar por
@@ -39,7 +39,7 @@ export function CommentSortControl({ value, onChange }: CommentSortControlProps)
         <DropdownMenu.Content
           align="start"
           sideOffset={6}
-          className="z-50 w-[min(92vw,300px)] overflow-hidden rounded-2xl border border-white/10 bg-gma-surface p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.55)]"
+          className="z-50 w-[min(92vw,18.75rem)] overflow-hidden rounded-2xl border border-white/10 bg-gma-surface p-1.5 shadow-[0_1rem_3rem_rgba(0,0,0,0.55)]"
         >
           <DropdownMenu.RadioGroup value={value} onValueChange={(next) => onChange(next as CommentSort)}>
             {OPTIONS.map((option) => (
@@ -53,8 +53,8 @@ export function CommentSortControl({ value, onChange }: CommentSortControlProps)
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                 </DropdownMenu.ItemIndicator>
-                <span className="text-[15px] font-semibold text-white">{option.label}</span>
-                <span className="text-[12.5px] leading-snug text-white/60">{option.hint}</span>
+                <span className="text-[0.9375rem] font-semibold text-white">{option.label}</span>
+                <span className="text-[0.7812rem] leading-snug text-white/60">{option.hint}</span>
               </DropdownMenu.RadioItem>
             ))}
           </DropdownMenu.RadioGroup>
