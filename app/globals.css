@@ -100,7 +100,7 @@
   --gma-r-container:    0.75rem;
   --gma-r-pill:         999px;
 
-  /* Alto de la cabecera fija: 3.5rem en móvil y 4rem desde el punto de cambio de la navbar (lg = 1024px); crece con la escala. */
+  /* Alto de la cabecera fija: 3.5rem en móvil y 4rem desde el punto de cambio de la navbar (lg = 1024px). */
   --gma-header-h:       3.5rem;
 
   /* shadcn light defaults (unused — app is always .dark) */
@@ -173,58 +173,9 @@
   --sidebar-ring: #22B16B;
 }
 
-/* La barra de navegación va algo más grande que el resto (ver la escala de abajo): `--nav-zoom` la amplía y la altura
-   de la cabecera crece con ella, para que lo que empieza debajo (destacado, fichas) siga encajando. */
-:root {
-  --nav-zoom: 1;
-}
 @media (min-width: 1024px) {
   :root {
-    --gma-header-h: calc(4rem * var(--nav-zoom));
-  }
-}
-@media (min-width: 1280px) {
-  :root {
-    --nav-zoom: 1.1;
-  }
-}
-@media (min-width: 1536px) {
-  :root {
-    --nav-zoom: 1.2;
-  }
-}
-
-/*
- * Escala de la interfaz: todas las medidas van en rem, así que basta con mover el tamaño de la raíz. En móvil y
- * tableta se queda en 16px; desde 1024px crece con el ancho hasta 1,125× (18px) a 1536px. La barra de navegación
- * suma su `--nav-zoom` (1,2) y llega a 1,35×. Los puntos de corte (en px) no cambian.
- */
-@media (min-width: 1024px) {
-  html {
-    font-size: clamp(16px, calc(16px + (100vw - 1024px) * 0.00390625), 18px);
-  }
-}
-
-/*
- * Dentro de la plataforma (páginas con `AppShell`), en escritorio la interfaz va compacta: se ve como la escala de
- * arriba con el navegador al 50 % (raíz de 9 px). Para que los puntos de corte también se comporten como al 50 %, las
- * filas y cuadrículas de la plataforma usan anchos «de ventana doble» (ver `layoutViewportWidth` y `lib/catalog/grid.ts`).
- * La barra de navegación conserva su tamaño de antes: su `--nav-zoom` compensa la raíz más pequeña.
- */
-@media (min-width: 1024px) {
-  html:has([data-app-shell]) {
-    font-size: 9px;
-    --nav-zoom: 1.78;
-  }
-}
-@media (min-width: 1280px) {
-  html:has([data-app-shell]) {
-    --nav-zoom: 2.08;
-  }
-}
-@media (min-width: 1536px) {
-  html:has([data-app-shell]) {
-    --nav-zoom: 2.4;
+    --gma-header-h: 4rem;
   }
 }
 

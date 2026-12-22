@@ -116,16 +116,18 @@ export function Navbar() {
   return (
     <header
       data-scrolled={isScrolled}
-      className="sticky top-0 z-50 bg-transparent lg:[zoom:var(--nav-zoom)] transition-colors duration-300 ease-in data-[scrolled=true]:bg-gma-bg motion-reduce:transition-none"
+      className="sticky top-0 z-50 bg-transparent transition-colors duration-300 ease-in data-[scrolled=true]:bg-gma-bg motion-reduce:transition-none"
     >
-      <div className="relative grid h-14 grid-cols-[1fr_auto] items-center gap-2 px-4 lg:h-16 lg:grid-cols-[auto_auto_1fr] lg:gap-5 lg:px-16">
+      {/* En escritorio, tres columnas: marca a la izquierda, secciones en el centro exacto de la barra (las columnas de
+          los lados miden lo mismo, 1fr) e iconos a la derecha, como la cabecera de Filmin. */}
+      <div className="relative grid h-14 grid-cols-[1fr_auto] items-center gap-2 px-4 lg:h-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-5 lg:px-16">
         {/* ── Left: menú móvil + marca ──────────────────────────────── */}
-        <div className="flex items-center gap-1 lg:gap-0">
+        <div className="flex items-center gap-1 lg:gap-0 lg:justify-self-start">
           <MobileNavDrawer />
           <NavbarBrand />
         </div>
 
-        {/* ── Menú de secciones: a la izquierda, junto a la marca ────── */}
+        {/* ── Menú de secciones: centrado en la barra ───────────────── */}
         <nav
           ref={navRef}
           aria-label="Principal"
@@ -137,7 +139,7 @@ export function Navbar() {
               const isPressed = pressedNavId === item.id;
               const hoverColor = isPressed ? "" : "hover:text-[#22B16B] ";
               const linkClass =
-                `relative flex h-full items-center px-3.5 text-[1rem] font-medium text-white transition-colors ${hoverColor}focus-visible:outline-2 focus-visible:outline-offset-[-0.25rem] focus-visible:outline-white`;
+                `relative flex h-full items-center px-3.5 text-[16px] font-medium text-white transition-colors ${hoverColor}focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white`;
 
               return (
                 <Link
@@ -161,7 +163,7 @@ export function Navbar() {
             <Link
               href={isKnownDevice ? "/?login=1" : "/?register=1"}
               aria-label={isKnownDevice ? "Iniciar sesión" : "Registrarse"}
-              className="mr-1 inline-flex h-8 shrink-0 max-sm:order-last items-center justify-center rounded-[0.25rem] bg-[#22B16B] px-3 text-[0.8125rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[0.875rem] lg:mr-2"
+              className="mr-1 inline-flex h-8 shrink-0 max-sm:order-last items-center justify-center rounded-[4px] bg-[#22B16B] px-3 text-[13px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] lg:mr-2"
             >
               <span className="sm:hidden">{isKnownDevice ? "Entrar" : "Registro"}</span>
               <span className="hidden sm:inline">{isKnownDevice ? "Iniciar sesión" : "Registrarse"}</span>

@@ -20,10 +20,10 @@ type CardSize = "sm" | "md" | "lg";
 const WIDTH: Record<CardSize, number> = { sm: 140, md: 180, lg: 340 };
 
 const CARD_CLASS =
-  `relative block w-full overflow-hidden rounded-[0.375rem] border border-transparent bg-transparent transition-[transform,border-color,box-shadow] duration-[500ms] ease-[cubic-bezier(0.34,1.36,0.5,1)] active:scale-[0.97] ${styles.card}`;
+  `relative block w-full overflow-hidden rounded-[6px] border border-transparent bg-transparent transition-[transform,border-color,box-shadow] duration-[500ms] ease-[cubic-bezier(0.34,1.36,0.5,1)] active:scale-[0.97] ${styles.card}`;
 
 const CAPTION_LINK_CLASS =
-  "block w-full rounded-[0.5rem] text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#22B16B]";
+  "block w-full rounded-[8px] text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#22B16B]";
 
 interface PosterCardProps {
   readonly item: MediaItem;
@@ -125,7 +125,7 @@ export function PosterCard({
   // Con pie de texto la barra va dentro del recuadro de la imagen; si no, se superpondría al año y la categoría.
   const progressBar = showProgress && item.progress != null ? (
     <div
-      className="pointer-events-none absolute bottom-2 left-2 right-2 z-10 h-[0.1875rem] overflow-hidden rounded-full"
+      className="pointer-events-none absolute bottom-2 left-2 right-2 z-10 h-[3px] overflow-hidden rounded-full"
       style={{ background: "rgba(255,255,255,0.18)" }}
     >
       <div className="h-full rounded-full bg-[#22B16B]" style={{ width: `${item.progress * 100}%` }} />
@@ -135,7 +135,7 @@ export function PosterCard({
   const cardContent = (
     <>
       {caption ? (
-        <div className="relative aspect-video w-full overflow-hidden rounded-[0.5rem]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[8px]">
           <div className="absolute inset-0 transition-transform duration-[550ms] ease-[cubic-bezier(0.34,1.36,0.5,1)] group-hover/card:scale-[1.08] motion-reduce:transition-none">
             <PosterArt fill style={item.style} title={item.title} kind={item.kind} ratio="landscape" imageUrl={item.imageUrl} />
           </div>
@@ -152,10 +152,10 @@ export function PosterCard({
   const category = item.categories.find((c) => c !== "Cortometraje");
   const captionNode = caption ? (
     <div className="mt-2.5 px-0.5">
-      <h3 className="line-clamp-1 text-[max(0.9375rem,15px)] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/card:text-[#22B16B] motion-reduce:transition-none">
+      <h3 className="line-clamp-1 text-[15px] font-medium leading-snug text-[#EEF1F6] transition-colors duration-200 group-hover/card:text-[#22B16B] motion-reduce:transition-none">
         {item.title}
       </h3>
-      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[max(0.8125rem,13px)] leading-[max(0.875rem,15px)] text-[#949494]">
+      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[13px] leading-[14px] text-[#949494]">
         <span className="tabular-nums">{item.year}</span>
         {category && (
           <>

@@ -9,7 +9,7 @@ import { SaveIcon } from "@/components/ui/save-icon";
 import { useCommunityScore } from "@/hooks/use-community-score";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { formatCommunityScore } from "@/lib/ratings/summary";
-import { computePreviewLayout, interfaceUnit, previewWidth, type PreviewLayout } from "@/lib/hover-preview-layout";
+import { computePreviewLayout, previewWidth, type PreviewLayout } from "@/lib/hover-preview-layout";
 import { TrailerVideo } from "@/components/ui/trailer-video";
 import { trailerEndpointFor } from "@/lib/media/player-adapter";
 import { prefetchPlaybackSource } from "@/hooks/use-media-playback";
@@ -160,7 +160,6 @@ export function HoverPreviewCard({
         panel.offsetHeight,
         { width: window.innerWidth, height: window.innerHeight },
         headerBottom,
-        interfaceUnit(),
       ),
     );
   }, [anchorBox, item.numericId]);
@@ -197,7 +196,7 @@ export function HoverPreviewCard({
     if (!saved) onSaveError();
   }
 
-  const width = layout?.width ?? previewWidth(anchorBox.width, interfaceUnit());
+  const width = layout?.width ?? previewWidth(anchorBox.width);
   const from = layout?.from;
   const transform = isClosing
     ? "translateY(-4px) scale(0.985)"
@@ -232,7 +231,7 @@ export function HoverPreviewCard({
         onPointerLeave();
       }}
       onPointerMove={tiltTowards}
-      className="fixed z-[45] cursor-default select-none overflow-hidden rounded-[0.375rem] text-white shadow-[0_2.125rem_5rem_-1.125rem_rgba(0,0,0,0.92)] ring-1 ring-white/15 motion-reduce:!transition-none"
+      className="fixed z-[45] cursor-default select-none overflow-hidden rounded-[6px] text-white shadow-[0_34px_80px_-18px_rgba(0,0,0,0.92)] ring-1 ring-white/15 motion-reduce:!transition-none"
       style={{
         left: layout?.left ?? 0,
         top: layout?.top ?? 0,
@@ -287,7 +286,7 @@ export function HoverPreviewCard({
           <Link
             href={`/ver/${item.id}`}
             onClick={onClose}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-[0.25rem] bg-[#22B16B] px-3 text-[0.875rem] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#22B16B] px-3 text-[14px] font-extrabold uppercase text-[#031A0E] transition-colors hover:bg-[#2AC57A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <GmaIcon name="play" size={16} />
             Ver ahora
@@ -297,7 +296,7 @@ export function HoverPreviewCard({
             onClick={() => void toggleList()}
             aria-pressed={inList}
             aria-label={inList ? "Quitar de mi lista" : "Guardar en mi lista"}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.25rem] bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <SaveIcon saved={inList} size={20} />
           </button>
@@ -308,12 +307,12 @@ export function HoverPreviewCard({
           onClick={onClose}
           // Solo el propio texto del título se ilumina en verde al pasar el cursor; el resto de la zona clicable
           // (el enlace de arriba) solo cambia el cursor.
-          className="relative z-10 self-start text-[0.9375rem] font-bold leading-tight hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="relative z-10 self-start text-[15px] font-bold leading-tight hover:text-[#22B16B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {item.title}
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 text-[0.875rem] font-medium">
+        <div className="flex flex-wrap items-center gap-2 text-[14px] font-medium">
           <span>{meta.join(" · ")}</span>
           {/* La nota va en esta línea (que existe siempre): al llegar no empuja nada hacia abajo. Antes tenía una línea
               propia que se reservaba mientras cargaba y desaparecía si la obra no tenía votos: la tarjeta daba un salto. */}
@@ -325,7 +324,7 @@ export function HoverPreviewCard({
             </span>
           )}
           {(item.tags ?? []).slice(0, 3).map((t) => (
-            <span key={t} className="rounded-[0.1875rem] bg-white/10 px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase">
+            <span key={t} className="rounded-[3px] bg-white/10 px-1.5 py-0.5 text-[11px] font-bold uppercase">
               {t}
             </span>
           ))}
@@ -334,14 +333,14 @@ export function HoverPreviewCard({
         {genres.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {genres.map((g) => (
-              <li key={g} className="rounded-[0.1875rem] border border-white/70 px-2 py-0.5 text-[0.6875rem] font-extrabold uppercase">
+              <li key={g} className="rounded-[3px] border border-white/70 px-2 py-0.5 text-[11px] font-extrabold uppercase">
                 {g}
               </li>
             ))}
           </ul>
         )}
 
-        {item.synopsis && <p className="line-clamp-5 [@media(max-height:820px)]:line-clamp-3 text-[0.875rem] leading-[1.5] text-[#DDE3DF]">{item.synopsis}</p>}
+        {item.synopsis && <p className="line-clamp-5 text-[14px] leading-[1.5] text-[#DDE3DF]">{item.synopsis}</p>}
       </div>
     </div>,
     document.body,
