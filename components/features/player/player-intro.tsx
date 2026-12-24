@@ -107,7 +107,7 @@ export function PlayerIntro({ volume, muted, onComplete }: PlayerIntroProps) {
     <>
       <video
         ref={ref}
-        src="/intro-gma-v6.mp4"
+        src="/intro-manzoo.mp4"
         aria-label="Manzoo"
         className="pointer-events-none absolute inset-0 z-[60] h-full w-full bg-black object-fill"
         playsInline
