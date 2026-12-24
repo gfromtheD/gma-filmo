@@ -302,7 +302,7 @@ export function TextRevealPreloader({
   return (
     <motion.div
       role="status"
-      aria-label="GMA Filmo"
+      aria-label="Manzoo"
       className="absolute inset-0 z-[60] grid place-items-center overflow-hidden pointer-events-none select-none"
       style={{
         backgroundColor,

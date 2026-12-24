@@ -1,10 +1,10 @@
-# Cómo contribuir a GMA Filmo
+# Cómo contribuir a Manzoo
 
-¡Gracias por querer ayudar! GMA Filmo es un proyecto abierto y cualquier aporte cuenta: código, diseño, pruebas, documentación, traducciones o un buen reporte de fallo.
+¡Gracias por querer ayudar! Manzoo es un proyecto abierto y cualquier aporte cuenta: código, diseño, pruebas, documentación, traducciones o un buen reporte de fallo.
 
 ## Antes de empezar
 
-- **Busca en los [issues](https://github.com/gfromtheD/gma-filmo/issues)** por si alguien ya está con lo mismo.
+- **Busca en los [issues](https://github.com/gfromtheD/manzoo/issues)** por si alguien ya está con lo mismo.
 - **Si el cambio es grande** (una función nueva, cambios en la base de datos o en el motor multimedia), abre primero un issue y cuéntalo. Así nadie pierde tiempo.
 - Para fallos de seguridad, **no abras un issue público**: contacta de forma privada con quien mantiene el proyecto.
 
@@ -13,8 +13,8 @@
 Sigue los pasos de [Empezar en local](./README.md#-empezar-en-local) del README. En resumen:
 
 ```bash
-git clone https://github.com/<tu-usuario>/gma-filmo.git
-cd gma-filmo
+git clone https://github.com/<tu-usuario>/manzoo.git
+cd manzoo
 npm install
 cp .env.uploads.example .env.local   # rellena tus claves de Supabase
 npm run dev

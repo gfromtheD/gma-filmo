@@ -39,7 +39,8 @@
     ".next-responsive/types/**/*.ts",
     ".next-support/types/**/*.ts",
     ".next-player/types/**/*.ts",
-    ".next-cuarentena/types/**/*.ts"
+    ".next-cuarentena/types/**/*.ts",
+    ".next-nombre/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { localFixtureImage } from '../../infrastructure/media-local/image-loader.ts';
 
 const required = {
-  UPLOAD_ENVIRONMENT: 'local', UPLOAD_ISOLATION_ACK: 'true', MEDIA_LOCAL_PROJECT_ID: 'gma-filmo-media-local',
+  UPLOAD_ENVIRONMENT: 'local', UPLOAD_ISOLATION_ACK: 'true', MEDIA_LOCAL_PROJECT_ID: 'manzoo-media-local',
   MEDIA_LOCAL_ISOLATED: 'true', UPLOAD_ENGINE_V2: 'true', NEXT_PUBLIC_UPLOAD_ENGINE_V2: 'true', MEDIA_VIDEO_PROVIDER: 'mock', MEDIA_AUXILIARY_PROVIDER: 'mock', MEDIA_MOCK_ENABLED: 'true',
   PEERTUBE_PROVIDER_ENABLED: 'false', STREAM_PROVIDER_ENABLED: 'false', SUPABASE_URL: 'http://127.0.0.1:54341',
   NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54341', MEDIA_GATEWAY_URL: 'http://127.0.0.1:4319',

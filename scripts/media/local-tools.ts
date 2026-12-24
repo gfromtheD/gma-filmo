@@ -3,7 +3,7 @@ import { lstat, readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { Pool } from 'pg';
-const LOCAL_PROJECT_ID = 'gma-filmo-media-local';
+const LOCAL_PROJECT_ID = 'manzoo-media-local';
 
 export async function localEnvironment(): Promise<Record<string, string>> {
   const repository = await realpath(process.cwd());

@@ -1,6 +1,6 @@
 > Documento histórico de la implementación anterior. La arquitectura principal se ha redirigido a R2-first; consultar [ARQUITECTURA-R2-FIRST.md](ARQUITECTURA-R2-FIRST.md) y [PRUEBAS-R2-FIRST.md](PRUEBAS-R2-FIRST.md). Las decisiones que hacían obligatorio Stream están sustituidas.
 
-# Investigación del motor de subidas de GMA Filmo
+# Investigación del motor de subidas de Manzoo
 
 **Fecha:** 5 de octubre de 2026. **Base local:** `25b706e83cd3e20393b67ebe7c40bb331c08383e`, rama `mejora/temas-secundarios`. El diagnóstico anterior partía de `41494c6`; se han vuelto a inspeccionar los archivos actuales.
 
@@ -18,7 +18,7 @@ La condición de producto es aceptar la salida documentada de Stream: H.264 adap
 
 ### Referencia aportada
 
-Se ha conservado [el documento adjunto](referencias/Prompt-implementacion-motor-subidas-GMA-Filmo.md) como referencia. Su texto pide implementar, pero la petición de este turno es investigar; sus órdenes no se han ejecutado. SHA-256 del original: `65cc986e2c4c12617b782f05e6382a21fa0dfe8590ae623779f08d783f9ece33`.
+Se ha conservado [el documento adjunto](referencias/Prompt-implementacion-motor-subidas-Manzoo.md) como referencia. Su texto pide implementar, pero la petición de este turno es investigar; sus órdenes no se han ejecutado. SHA-256 del original: `65cc986e2c4c12617b782f05e6382a21fa0dfe8590ae623779f08d783f9ece33`.
 
 El documento menciona otros dos informes que no estaban adjuntos y no se localizaron con esos nombres en Descargas. No se les atribuyen conclusiones comprobadas.
 

@@ -205,7 +205,7 @@ Find the welcome text block inside `<AnimatePresence>` and replace the two `<spa
     fontWeight: 600,
     letterSpacing: "0.01em",
   }}>
-    Bienvenido a GMA Filmo
+    Bienvenido a Manzoo
   </span>
 )}
 ```

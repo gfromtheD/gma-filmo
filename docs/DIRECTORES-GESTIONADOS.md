@@ -12,7 +12,7 @@ Primer caso: **Pablo Parés** (`/creadores/pablo-pares`).
   una fila con ese mismo nombre, el crédito enlaza con su página `/creadores/<slug>`.
 - La página pública toma de la **ficha de Mi Estudio** de esa cuenta el banner, la foto, la bio, la ubicación y las redes
   (lo que esté vacío se queda como en `artistas`). Lo que el equipo edite en Mi Estudio se ve en la página.
-- `creator_profiles.gestionado = true` hace que la página muestre «Perfil gestionado por el equipo de GMA Filmo · Reclamar
+- `creator_profiles.gestionado = true` hace que la página muestre «Perfil gestionado por el equipo de Manzoo · Reclamar
   mi perfil». Desde la web nadie puede activarlo ni quitarlo (migración `20261109_directores_gestionados.sql`); solo el
   servidor o el editor SQL del equipo.
 - «Reclamar mi perfil» abre un correo a `NEXT_PUBLIC_GMA_CONTACT_EMAIL` (variable de Vercel); si no está configurada,

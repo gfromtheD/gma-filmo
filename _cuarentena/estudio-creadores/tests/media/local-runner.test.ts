@@ -8,7 +8,7 @@ import { createServer } from 'node:net';
 import { assertContainerLoopback, assertLocalProject, assertLocalUrl, assertLocalDockerEndpoint, assertWorkspace, assertPortsFree, isolatedEnvironment, localRuntime, LOCAL_MIGRATION_SOURCES, prepareLocal, runLocalAction, LOCAL_PROJECT_ID } from '../../scripts/media/local-stack';
 
 test('Docker bindings accept IPv4/IPv6 loopback only and require IPv4 API/database reachability', () => {
-  const fixture = (hosts: string[]) => [{ Name: '/supabase_kong_gma-filmo-media-local', NetworkSettings: { Ports: {
+  const fixture = (hosts: string[]) => [{ Name: '/supabase_kong_manzoo-media-local', NetworkSettings: { Ports: {
     '8000/tcp': hosts.map(HostIp => ({ HostIp, HostPort: '54341' })),
     '5432/tcp': hosts.map(HostIp => ({ HostIp, HostPort: '54342' })),
   } } }];
@@ -31,8 +31,8 @@ test('runner rejects remote or alternate-port project URLs and IDs', () => {
   for (const url of ['https://prod.supabase.co', 'http://localhost:54341', 'http://127.0.0.1:54321', 'http://127.0.0.1:54341/?project=remote', 'https://127.0.0.1:54341']) {
     assert.throws(() => assertLocalUrl(url, 54341, ['http:']));
   }
-  assertLocalProject('project_id = "gma-filmo-media-local"\n');
-  for (const config of ['project_id = "production"', 'project_id = "gma-filmo-media-local"\nproject_id = "other"', '# project_id = "gma-filmo-media-local"']) assert.throws(() => assertLocalProject(config));
+  assertLocalProject('project_id = "manzoo-media-local"\n');
+  for (const config of ['project_id = "production"', 'project_id = "manzoo-media-local"\nproject_id = "other"', '# project_id = "manzoo-media-local"']) assert.throws(() => assertLocalProject(config));
 });
 
 test('runner discards inherited remote credentials and empties keys from historical .env files', () => {
@@ -76,7 +76,7 @@ test('prepare copies an explicit ordered list without importing unsafe history o
   try {
     await mkdir(path.join(root, 'infrastructure/media-local'), { recursive: true });
     await mkdir(path.join(root, 'supabase/migrations'), { recursive: true });
-    await writeFile(path.join(root, 'infrastructure/media-local/config.toml'), 'project_id = "gma-filmo-media-local"\n');
+    await writeFile(path.join(root, 'infrastructure/media-local/config.toml'), 'project_id = "manzoo-media-local"\n');
     await writeFile(path.join(root, 'infrastructure/media-local/baseline.sql'), '-- local baseline\n');
     for (const source of LOCAL_MIGRATION_SOURCES) await writeFile(path.join(root, 'supabase/migrations', source), `-- original ${source}\n`);
     await writeFile(path.join(root, 'supabase/migrations/unsafe_history.sql'), 'TRUNCATE public.peliculas;');
@@ -115,7 +115,7 @@ test('stop recovers a dead owned supervisor only through the exact local Supabas
     await writeFile(path.join(root, 'package.json'), JSON.stringify({ devDependencies: { supabase: '2.120.0' } }));
     await mkdir(path.join(root, 'node_modules/supabase'), { recursive: true });
     await writeFile(path.join(root, 'node_modules/supabase/package.json'), JSON.stringify({ version: '2.120.0' }));
-    const config = 'project_id = "gma-filmo-media-local"\n';
+    const config = 'project_id = "manzoo-media-local"\n';
     await writeFile(path.join(workspace, 'supabase/config.toml'), config);
     const fixtureId = randomUUID();
     await writeFile(path.join(workspace, 'fixture-owner.json'), JSON.stringify({ projectId: LOCAL_PROJECT_ID, repository: await realpath(root),

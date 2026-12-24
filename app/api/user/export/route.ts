@@ -67,7 +67,7 @@ export async function GET(request: Request) {
   return new NextResponse(isJson ? JSON.stringify(data, null, 2) : renderExportHtml(data), {
     headers: {
       "Content-Type": isJson ? "application/json; charset=utf-8" : "text/html; charset=utf-8",
-      "Content-Disposition": `attachment; filename="gma-filmo-mis-datos-${stamp}.${isJson ? "json" : "html"}"`,
+      "Content-Disposition": `attachment; filename="manzoo-mis-datos-${stamp}.${isJson ? "json" : "html"}"`,
       "Cache-Control": "no-store",
     },
   });

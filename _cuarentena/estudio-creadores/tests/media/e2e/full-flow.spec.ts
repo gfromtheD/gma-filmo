@@ -7,7 +7,7 @@ import { Pool } from 'pg';
 
 const repository = process.cwd();
 const workspace = path.join(repository, 'work/media-local');
-const localProjectId = 'gma-filmo-media-local';
+const localProjectId = 'manzoo-media-local';
 const allowedOrigins = new Set(['http://127.0.0.1:4318', 'http://127.0.0.1:4319', 'http://127.0.0.1:54341']);
 
 function parseLocalEnvironment(source: string): Record<string, string> {

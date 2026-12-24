@@ -1,4 +1,4 @@
-# Adaptación de GMA Filmo a móviles y tablets
+# Adaptación de Manzoo a móviles y tablets
 
 Fecha: 5 de octubre de 2026. Rama de trabajo: `mejora/temas-secundarios`.
 

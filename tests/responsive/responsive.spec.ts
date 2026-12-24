@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   browserErrors.set(page, errors);
   page.on("pageerror", error => errors.push(error.message));
   // Every data request is synthetic; these tests never use live accounts or storage.
-  await page.route("https://gma-filmo-test.supabase.co/**", async route => {
+  await page.route("https://manzoo-test.supabase.co/**", async route => {
     const url = new URL(route.request().url());
     const view = selectedViews.get(page);
     let json: unknown = [];

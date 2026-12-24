@@ -22,9 +22,9 @@ test.describe("getSiteSocials", () => {
   });
 
   test("al configurarlas (usuario o dirección) TikTok y YouTube pasan a ser enlaces", () => {
-    const socials = getSiteSocials({ ...BASE, tiktok: "@gmafilmo", youtube: "https://www.youtube.com/@gmafilmo" });
-    expect(socials[2]!.href).toBe("https://tiktok.com/@gmafilmo");
-    expect(socials[3]!.href).toBe("https://www.youtube.com/@gmafilmo");
+    const socials = getSiteSocials({ ...BASE, tiktok: "@manzoo", youtube: "https://www.youtube.com/@manzoo" });
+    expect(socials[2]!.href).toBe("https://tiktok.com/@manzoo");
+    expect(socials[3]!.href).toBe("https://www.youtube.com/@manzoo");
   });
 
   test("un valor de otra web o con esquema peligroso no se enlaza", () => {
@@ -34,7 +34,7 @@ test.describe("getSiteSocials", () => {
   });
 
   test("todo enlace es https", () => {
-    for (const s of getSiteSocials({ ...BASE, tiktok: "gmafilmo", youtube: "gmafilmo" })) {
+    for (const s of getSiteSocials({ ...BASE, tiktok: "manzoo", youtube: "manzoo" })) {
       expect(s.href === null || s.href.startsWith("https://")).toBe(true);
     }
   });

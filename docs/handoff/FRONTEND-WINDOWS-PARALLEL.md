@@ -1,4 +1,4 @@
-# GMA Filmo — Seguimiento del frontend en Windows (desarrollo paralelo)
+# Manzoo — Seguimiento del frontend en Windows (desarrollo paralelo)
 
 > Documento vivo. Permite al agente de la migración Mac → Windows saber exactamente
 > qué se cambió en Windows mientras el motor multimedia se desarrollaba en el Mac.
@@ -6,7 +6,7 @@
 
 ## 1. Contexto
 
-GMA Filmo se desarrolló inicialmente en este equipo Windows. Durante una interrupción
+Manzoo se desarrolló inicialmente en este equipo Windows. Durante una interrupción
 de acceso, el desarrollo continuó en un Mac (Codex), donde se implementó el nuevo
 motor multimedia. Existen dos líneas de desarrollo que deberán fusionarse:
 
@@ -20,7 +20,7 @@ El código de este repo NO es la versión arquitectónica más reciente.
 
 ## 2. Estado del Mac (según sus informes, no verificado en Windows)
 
-Documentado en `PLAN-MAESTRO-MOTOR-MEDIA-GMA-FILMO.md` (en el Mac). 80 pasos: 64 locales
+Documentado en `PLAN-MAESTRO-MOTOR-MEDIA-MANZOO.md` (en el Mac). 80 pasos: 64 locales
 (8 fases, completadas; 351 pruebas aprobadas, 0 fallidas, 1 omitida) y 16 de
 infraestructura/VPS/despliegue pendientes.
 
@@ -32,7 +32,7 @@ PeerTube real aún no está instalado ni conectado en producción.
 ## 3. Estado de partida en Windows (2026-10-13)
 
 - Repo real: `GMA/streaming-app/` (el `.git` de `C:\Users\gfrom` está vacío; ignorarlo).
-- Remoto: `origin` = `gfromtheD/gma-filmo`. `main` local == `origin/main` == `41494c6`.
+- Remoto: `origin` = `gfromtheD/manzoo`. `main` local == `origin/main` == `41494c6`.
 - Stack: Next.js 14 (App Router), React 18, TypeScript, Tailwind 4, shadcn/radix, motion, zustand, Supabase.
 - Validación: `npx tsc --noEmit` limpio; `npm run lint` sin errores (4 warnings previos
   en Studio, Player y DM). No hay script de tests.

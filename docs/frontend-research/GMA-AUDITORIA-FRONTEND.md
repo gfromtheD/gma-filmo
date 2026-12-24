@@ -1,4 +1,4 @@
-# GMA Filmo — auditoría del frontend (Windows, rama `feature/frontend-windows`)
+# Manzoo — auditoría del frontend (Windows, rama `feature/frontend-windows`)
 
 > Fecha: 2026-10-13. Base: `main` @ `41494c6` + 3 commits propios. Sin cambios de código en esta auditoría.
 > Esta versión **no** incluye el motor multimedia del Mac; Studio y Player se auditan

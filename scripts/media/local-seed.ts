@@ -2,7 +2,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CREATOR_GENRES } from '@/lib/genres';
 
-export const MEDIA_LOCAL_PROJECT_ID = 'gma-filmo-media-local';
+export const MEDIA_LOCAL_PROJECT_ID = 'manzoo-media-local';
 export const MEDIA_LOCAL_SUPABASE_URL = 'http://127.0.0.1:54341';
 const FIXTURE_SLUG = 'media-local-legacy-mp4';
 const FIXTURE_PREFIX = 'http://127.0.0.1:4319/fixtures/';

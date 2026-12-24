@@ -10,12 +10,12 @@ test('local Mock preflight validates isolated endpoints and signing keys without
   try {
     await mkdir(path.join(root, 'infrastructure/media-local'), { recursive: true });
     await mkdir(path.join(root, 'supabase/migrations'), { recursive: true });
-    await writeFile(path.join(root, 'infrastructure/media-local/config.toml'), 'project_id = "gma-filmo-media-local"\n');
+    await writeFile(path.join(root, 'infrastructure/media-local/config.toml'), 'project_id = "manzoo-media-local"\n');
     await writeFile(path.join(root, 'infrastructure/media-local/baseline.sql'), '-- fixture schema\n');
     for (const source of LOCAL_MIGRATION_SOURCES) await writeFile(path.join(root, 'supabase/migrations', source), `-- fixture ${source}\n`);
     await prepareLocal(root);
     const environment = {
-      UPLOAD_ENVIRONMENT: 'local', UPLOAD_ISOLATION_ACK: 'true', MEDIA_LOCAL_PROJECT_ID: 'gma-filmo-media-local', MEDIA_LOCAL_ISOLATED: 'true',
+      UPLOAD_ENVIRONMENT: 'local', UPLOAD_ISOLATION_ACK: 'true', MEDIA_LOCAL_PROJECT_ID: 'manzoo-media-local', MEDIA_LOCAL_ISOLATED: 'true',
       MEDIA_VIDEO_PROVIDER: 'mock', MEDIA_AUXILIARY_PROVIDER: 'mock', MEDIA_MOCK_ENABLED: 'true', PEERTUBE_PROVIDER_ENABLED: 'false',
       STREAM_PROVIDER_ENABLED: 'false', MEDIA_P2P_ENABLED: 'false', NEXT_PUBLIC_R2_PUBLIC_URL: '',
       SUPABASE_URL: 'http://127.0.0.1:54341', NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54341',

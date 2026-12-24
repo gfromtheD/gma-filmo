@@ -1,7 +1,7 @@
 {
   "name": "peertube-plugin-gma-codificacion",
   "version": "1.1.0",
-  "description": "Perfil de x264 «gma» para GMA Filmo: preset medium y techo de 1080p o más a 0,07 bits por píxel",
+  "description": "Perfil de x264 «gma» para Manzoo: preset medium y techo de 1080p o más a 0,07 bits por píxel",
   "engine": {
     "peertube": ">=8.0.0"
   },
@@ -9,9 +9,9 @@
     "peertube",
     "plugin"
   ],
-  "homepage": "https://github.com/gfromtheD/gma-filmo",
-  "author": "GMA Filmo",
-  "bugs": "https://github.com/gfromtheD/gma-filmo/issues",
+  "homepage": "https://github.com/gfromtheD/manzoo",
+  "author": "Manzoo",
+  "bugs": "https://github.com/gfromtheD/manzoo/issues",
   "library": "./main.js",
   "staticDirs": {},
   "css": [],

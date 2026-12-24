@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 
-export const LOCAL_PROJECT_ID = 'gma-filmo-media-local';
+export const LOCAL_PROJECT_ID = 'manzoo-media-local';
 export const LOCAL_PORTS = { web: 4318, gateway: 4319, api: 54341, db: 54342, studio: 54343, mail: 54344 } as const;
 export const LOCAL_MIGRATION_SOURCES = [
   '20261005_upload_engine_v2.sql', '20261006_upload_engine_r2_first.sql', '20261007_r2_capacity.sql',
@@ -184,7 +184,7 @@ export function assertContainerLoopback(value: unknown): void {
   if (!Array.isArray(value) || !value.length) throw new Error('MEDIA_LOCAL_CONTAINER_INSPECTION_REQUIRED');
   const boundPorts = new Set<number>();
   for (const item of value as unknown[]) {
-    if (!item || typeof item !== 'object' || !('Name' in item) || typeof item.Name !== 'string' || !/^\/?supabase_[a-z0-9_-]+_gma-filmo-media-local$/.test(item.Name)
+    if (!item || typeof item !== 'object' || !('Name' in item) || typeof item.Name !== 'string' || !/^\/?supabase_[a-z0-9_-]+_manzoo-media-local$/.test(item.Name)
       || !('NetworkSettings' in item) || !item.NetworkSettings || typeof item.NetworkSettings !== 'object'
       || !('Ports' in item.NetworkSettings) || !item.NetworkSettings.Ports || typeof item.NetworkSettings.Ports !== 'object') throw new Error('MEDIA_LOCAL_CONTAINER_PROJECT_REQUIRED');
     for (const binding of Object.values(item.NetworkSettings.Ports)) {
@@ -203,7 +203,7 @@ export function assertContainerLoopback(value: unknown): void {
 function inspectLocalContainers(repository: string, env: Environment): void {
   const names = spawnSync('docker', ['ps', '--format', '{{.Names}}'], { encoding: 'utf8', env, cwd: repository, timeout: 10_000 });
   if (names.status !== 0) throw new Error('MEDIA_LOCAL_CONTAINER_INSPECTION_REQUIRED');
-  const owned = names.stdout.trim().split('\n').filter(name => /^supabase_[a-z0-9_-]+_gma-filmo-media-local$/.test(name));
+  const owned = names.stdout.trim().split('\n').filter(name => /^supabase_[a-z0-9_-]+_manzoo-media-local$/.test(name));
   if (!owned.length) throw new Error('MEDIA_LOCAL_CONTAINER_INSPECTION_REQUIRED');
   const inspect = spawnSync('docker', ['inspect', ...owned], { encoding: 'utf8', env, cwd: repository, timeout: 10_000 });
   if (inspect.status !== 0) throw new Error('MEDIA_LOCAL_CONTAINER_INSPECTION_REQUIRED');

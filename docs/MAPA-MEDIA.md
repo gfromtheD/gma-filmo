@@ -1,4 +1,4 @@
-# Mapa de media de GMA Filmo
+# Mapa de media de Manzoo
 
 Qué le pedimos al creador, dónde se guarda cada cosa y con qué límites. Las reglas viven en el servidor
 (`gma_media_reserve` en Supabase); la pantalla de Mi Estudio enseña los mismos números.

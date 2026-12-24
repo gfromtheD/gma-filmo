@@ -6,7 +6,7 @@ const R2_PUBLIC_URL = process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.trim() || "pub-5809
 const r2Hostname = R2_PUBLIC_URL.replace(/^https?:\/\//, "").split("/")[0];
 const localMediaEnabled = process.env.UPLOAD_ENVIRONMENT === "local"
   && process.env.UPLOAD_ISOLATION_ACK === "true"
-  && process.env.MEDIA_LOCAL_PROJECT_ID === "gma-filmo-media-local"
+  && process.env.MEDIA_LOCAL_PROJECT_ID === "manzoo-media-local"
   && process.env.MEDIA_LOCAL_ISOLATED === "true"
   && process.env.UPLOAD_ENGINE_V2 === "true"
   && process.env.NEXT_PUBLIC_UPLOAD_ENGINE_V2 === "true"

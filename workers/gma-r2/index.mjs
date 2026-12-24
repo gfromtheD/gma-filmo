@@ -1,5 +1,6 @@
 const encoder = new TextEncoder();
-const site = 'https://gma-filmo.vercel.app';
+// La web vive en manzoo.vercel.app; gma-filmo.vercel.app (nombre anterior) redirige allí, pero se sigue aceptando.
+const sites = ['https://manzoo.vercel.app', 'https://gma-filmo.vercel.app'];
 
 async function authorized(env, path, expires, signature) {
   const remaining = Number(expires) - Date.now();
@@ -14,8 +15,11 @@ async function authorized(env, path, expires, signature) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const origin = req.headers.get('Origin');
+    const site = sites.includes(origin) ? origin : sites[0];
     const headers = new Headers({
       'Access-Control-Allow-Origin':site,
+      'Vary':'Origin',
       'Access-Control-Allow-Methods':'GET, HEAD, OPTIONS',
       'Access-Control-Allow-Headers':'Range',
       'Access-Control-Expose-Headers':'Content-Length, Content-Range, Accept-Ranges',

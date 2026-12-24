@@ -9,7 +9,7 @@ export async function authenticateLocal(page:Page,request:APIRequestContext) {
     if(!line||line.startsWith('#'))continue;const at=line.indexOf('=');const value:unknown=JSON.parse(line.slice(at+1));
     if(typeof value!=='string')throw new Error('LOCAL_AUTH_ENV_INVALID');env[line.slice(0,at)]=value;
   }
-  if(env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54341'||env.MEDIA_LOCAL_PROJECT_ID!=='gma-filmo-media-local')throw new Error('LOCAL_AUTH_REQUIRED');
+  if(env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54341'||env.MEDIA_LOCAL_PROJECT_ID!=='manzoo-media-local')throw new Error('LOCAL_AUTH_REQUIRED');
   const response=await request.post('http://127.0.0.1:54341/auth/v1/token?grant_type=password',{
     headers:{apikey:env.NEXT_PUBLIC_SUPABASE_ANON_KEY!},data:{email:'gma.creator-a@example.invalid',password:env.MEDIA_LOCAL_TEST_PASSWORD},
   });

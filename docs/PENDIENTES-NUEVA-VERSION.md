@@ -1,4 +1,4 @@
-# Pendientes de la próxima versión de GMA Filmo
+# Pendientes de la próxima versión de Manzoo
 
 Fecha: 3 de octubre de 2026. Base inspeccionada: rama `main`, commit `41494c6289e3c60af9ef94a65875cadcac6508b8`.
 
@@ -126,7 +126,7 @@ No consta una medición de que el despliegue pueda completar esos tamaños. Hay 
 - [x] SUB-01.2 Reproducir la incidencia con un vídeo pequeño y guardar fase exacta, HTTP, error de navegador y registro de servidor, sin tokens ni URLs firmadas en el documento público. **Descartado:** el flujo que fallaba (pasarela orbital + `/api/upload/presign`) ya no existe: el componente se eliminó y esa ruta responde 410 con el motor activo. *(3/11/2026, comparado con el motor actual; ver «Comparación con el motor actual» al final)*
 - [x] SUB-01.3 Seguir selección → detección → autenticación → firma → CORS/PUT → confirmación → publicación → catálogo → reproducción → muro del creador. **Hecho por el motor:** el recorrido completo (reserva, transporte, recepción, publicación, catálogo, HLS) está cubierto por E01/E02 y las suites (`docs/media/REVISION-ENTREGA.md`). *(3/11/2026, comparado con el motor actual; ver «Comparación con el motor actual» al final)*
 - [x] SUB-01.4 Inventariar todas las rutas de subida y sus consumidores, incluidos avatar, formularios alternativos y llamadas fuera de la interfaz orbital. Auditoría local del 5 de octubre: presign/orbital y file utilizado por los dos formularios de avatar; véase el informe de investigación.
-- [~] SUB-01.5 Comprobar políticas y valores reales en Vercel/R2: plan, operación PUT o multipart, tamaños, duración, expiración, orígenes, permisos, memoria cuando intervenga servidor y costes/capacidad. Registrar fuente oficial y fecha en la revisión futura. **Abierto en parte:** R2 funciona en producción desde el 20/10 con bucket privado; falta dejar por escrito plan Vercel, CORS y orígenes verificados. **CORS comprobado (4/11/2026):** el bucket permite PUT, GET y HEAD solo desde `https://gma-filmo.vercel.app`, expone `ETag` y caduca a 3.600 s (configuración pasada por G). Queda sin confirmar el plan de Vercel: la API no lo devuelve; se ve en el panel de Vercel.
+- [~] SUB-01.5 Comprobar políticas y valores reales en Vercel/R2: plan, operación PUT o multipart, tamaños, duración, expiración, orígenes, permisos, memoria cuando intervenga servidor y costes/capacidad. Registrar fuente oficial y fecha en la revisión futura. **Abierto en parte:** R2 funciona en producción desde el 20/10 con bucket privado; falta dejar por escrito plan Vercel, CORS y orígenes verificados. **CORS comprobado (4/11/2026):** el bucket permite PUT, GET y HEAD solo desde `https://manzoo.vercel.app`, expone `ETag` y caduca a 3.600 s (configuración pasada por G). Queda sin confirmar el plan de Vercel: la API no lo devuelve; se ve en el panel de Vercel.
 - [x] SUB-01.6 Comprobar tablas, columnas, función RPC, permisos y relación de propiedad en el Supabase desplegado; no asumir que las migraciones locales ya se ejecutaron. **Hecho el 3/11/2026:** la base real tiene 22 tablas `gma_*` (sesiones, borradores, assets, cuota, ledger, política, jobs, métricas…) y 51 funciones `gma_*`. *(3/11/2026, comparado con el motor actual; ver «Comparación con el motor actual» al final)*
 - [~] SUB-01.7 Medir concurrencia, velocidad, tiempo, fallos y almacenamiento con muestras crecientes y redes distintas. Definir capacidad verificada con condiciones concretas, no solo un número máximo. **Abierto en parte:** la capacidad de reproducción está medida (≈260 espectadores en 1080p); la de subida simultánea no. **De G (4/11/2026):** la subida real la hace G; sin eso no hay dato de capacidad de subida.
 - [x] SUB-01.8 Entregar diagnóstico y decisión de arquitectura antes de rehacer el motor. Conservar lo que se haya demostrado útil y justificar cada cambio. **Hecho:** decisión de arquitectura tomada y aplicada: motor neutral (reserva, transporte tus/uploadx/multipart, recepción autoritativa, publicación por UUID). *(3/11/2026, comparado con el motor actual; ver «Comparación con el motor actual» al final)*
@@ -273,18 +273,18 @@ Los planes existentes en `docs/superpowers/` sirven como contexto de decisiones 
 
 Estos enlaces apuntan al commit analizado para que las líneas sigan siendo verificables cuando el código cambie.
 
-- [Entrada invitado: login-card, línea 204](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/ui/login-card.tsx#L204)
-- [Datos ficticios del estudio: studio-data, línea 14](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-data.ts#L14)
-- [Carga y sustitución parcial: studio-screen, línea 24](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-screen.tsx#L24)
-- [Límites: cliente R2, línea 15](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/lib/r2/client.ts#L15)
-- [Motor del navegador: upload-orbital, línea 419](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-upload-orbital.tsx#L419)
-- [Validación y firma: presign, línea 14](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/upload/presign/route.ts#L14)
-- [Recepción alternativa: upload/file, línea 12](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/upload/file/route.ts#L12)
-- [Publicación: titles, línea 27](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/titles/route.ts#L27)
-- [Redes sin enlace en el estudio: profile-view, línea 276](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-profile-view.tsx#L276)
-- [QR con destino de prueba: donation-panel, línea 45](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/player/donation-panel.tsx#L45)
-- [Resolución del perfil público: queries, línea 425](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/lib/supabase/queries.ts#L425)
-- [Nombres sin enlace en el hero: hero, línea 27](https://github.com/gfromtheD/gma-filmo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/media/hero.tsx#L27)
+- [Entrada invitado: login-card, línea 204](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/ui/login-card.tsx#L204)
+- [Datos ficticios del estudio: studio-data, línea 14](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-data.ts#L14)
+- [Carga y sustitución parcial: studio-screen, línea 24](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-screen.tsx#L24)
+- [Límites: cliente R2, línea 15](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/lib/r2/client.ts#L15)
+- [Motor del navegador: upload-orbital, línea 419](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-upload-orbital.tsx#L419)
+- [Validación y firma: presign, línea 14](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/upload/presign/route.ts#L14)
+- [Recepción alternativa: upload/file, línea 12](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/upload/file/route.ts#L12)
+- [Publicación: titles, línea 27](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/app/api/titles/route.ts#L27)
+- [Redes sin enlace en el estudio: profile-view, línea 276](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/studio/studio-profile-view.tsx#L276)
+- [QR con destino de prueba: donation-panel, línea 45](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/player/donation-panel.tsx#L45)
+- [Resolución del perfil público: queries, línea 425](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/lib/supabase/queries.ts#L425)
+- [Nombres sin enlace en el hero: hero, línea 27](https://github.com/gfromtheD/manzoo/blob/41494c6289e3c60af9ef94a65875cadcac6508b8/components/features/media/hero.tsx#L27)
 
 
 ## Registro de implementación local — temas secundarios
@@ -387,14 +387,14 @@ La presentación del QR y sus destinos está verificada con pruebas; la configur
 
 - [x] Sustituir la composición dividida por portadas del catálogo en un fondo de pantalla completa, con perspectiva y desplazamiento diagonal.
 - [x] Retirar el gradiente verde inferior y proteger la lectura del texto mediante una capa oscura detrás del contenido.
-- [x] Presentación con título, propuesta de la plataforma y un botón «Entrar a GMA Filmo» que abre las opciones de acceso.
+- [x] Presentación con título, propuesta de la plataforma y un botón «Entrar a Manzoo» que abre las opciones de acceso.
 - [x] Iniciar sesión, registrarse e invitado con igual tamaño; invitado debajo del registro, sin exigir datos para explorar.
 - [x] Conservar formularios de acceso/registro, acceso de creadores y enlaces directos de autenticación.
 - [x] Control de pausa para el fondo y respeto de la preferencia de movimiento reducido.
 
 Esta actualización corresponde a la bienvenida; la revisión global del frontend y el motor de subidas siguen pendientes. La verificación se registra tras las comprobaciones de composición y navegación.
 
-Verificación de bienvenida: 16 pruebas de regresión pasan, incluido el acceso invitado desde el nuevo selector a 390 y 1440 px. Revisión visual y de encuadre a 360×640, 390×844, 1024×600 y 1440×900; igualdad de botones y navegación al login y vuelta; pausa efectiva y animaciones desactivadas con movimiento reducido. Sin errores de interfaz en estos recorridos. Comprobación TypeScript correcta; compilación de producción correcta y despliegue publicado en `https://gma-filmo.vercel.app`. Comprobación pública: respuesta 200, selector con las tres opciones, 70 portadas visibles cargadas y ningún error de interfaz en el recorrido verificado.
+Verificación de bienvenida: 16 pruebas de regresión pasan, incluido el acceso invitado desde el nuevo selector a 390 y 1440 px. Revisión visual y de encuadre a 360×640, 390×844, 1024×600 y 1440×900; igualdad de botones y navegación al login y vuelta; pausa efectiva y animaciones desactivadas con movimiento reducido. Sin errores de interfaz en estos recorridos. Comprobación TypeScript correcta; compilación de producción correcta y despliegue publicado en `https://manzoo.vercel.app`. Comprobación pública: respuesta 200, selector con las tres opciones, 70 portadas visibles cargadas y ningún error de interfaz en el recorrido verificado.
 
 ### Recuperación del título animado — 4 de octubre de 2026
 

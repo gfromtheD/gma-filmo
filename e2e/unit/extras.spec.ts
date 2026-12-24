@@ -17,7 +17,7 @@ const row = (partial: Partial<ExtraRow> = {}): ExtraRow => ({
   description: null,
   kind: "making_of",
   provider: "r2",
-  video_url: "https://media.gmafilmo.test/uploads/u/1/extras.mp4",
+  video_url: "https://media.manzoo.test/uploads/u/1/extras.mp4",
   media_ref: null,
   poster_url: null,
   duration_seconds: 125,
@@ -52,7 +52,7 @@ test("convierte una fila en un extra de la interfaz (sin URL no se muestra)", ()
     kind: "making_of",
     kindLabel: "Making of",
     durationLabel: "2:05",
-    videoUrl: "https://media.gmafilmo.test/uploads/u/1/extras.mp4",
+    videoUrl: "https://media.manzoo.test/uploads/u/1/extras.mp4",
   });
   expect(rowToExtra(row({ video_url: "" }))).toBeNull();
   expect(rowToExtra(row({ status: "draft" }))).toBeNull();
@@ -94,10 +94,10 @@ test("valida la entrada de un creador: título, tipo, https y límites", () => {
 });
 
 test("el tipo explícito manda sobre la extensión; sin él se deduce de la URL", () => {
-  const opaque = "https://media.gmafilmo.test/uploads/u/1/abc123";
+  const opaque = "https://media.manzoo.test/uploads/u/1/abc123";
   expect(rowToExtra(row({ video_url: opaque, media_type: "image" }))?.mediaType).toBe("image");
-  expect(rowToExtra(row({ video_url: "https://media.gmafilmo.test/a.jpg", media_type: "video" }))?.mediaType).toBe("video");
-  expect(rowToExtra(row({ video_url: "https://media.gmafilmo.test/a.jpg", media_type: null }))?.mediaType).toBe("image");
+  expect(rowToExtra(row({ video_url: "https://media.manzoo.test/a.jpg", media_type: "video" }))?.mediaType).toBe("video");
+  expect(rowToExtra(row({ video_url: "https://media.manzoo.test/a.jpg", media_type: null }))?.mediaType).toBe("image");
   expect(rowToExtra(row({ video_url: opaque }))?.mediaType).toBe("video");
 });
 

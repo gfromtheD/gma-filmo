@@ -1,4 +1,4 @@
-# GMA Filmo — Panel de Donación y Fichas Públicas de Creadores
+# Manzoo — Panel de Donación y Fichas Públicas de Creadores
 
 **Fecha:** 2026-06-15
 **Estado:** Aprobado
@@ -30,7 +30,7 @@ Dos funcionalidades complementarias:
 | `donacion_paypal` | `text` | URL directa a página PayPal |
 | `donacion_patreon` | `text` | URL directa a Patreon |
 | `donacion_bitcoin` | `text` | Dirección BTC (no URL) |
-| `titulos` | `text[] DEFAULT '{}'` | Slugs de sus films en GMA Filmo |
+| `titulos` | `text[] DEFAULT '{}'` | Slugs de sus films en Manzoo |
 | `created_at` | `timestamptz DEFAULT now()` | |
 
 **RLS:** Lectura pública (`SELECT` para `anon`). Sin escritura pública.
@@ -110,7 +110,7 @@ components/features/creator/creator-profile.tsx
 │  └────┘  [PayPal] [Patreon] [Bitcoin]  (si no null) │
 └──────────────────────────────────────────────────────┘
 │                                                      │
-│  FILMOGRAFÍA EN GMA FILMO                           │
+│  FILMOGRAFÍA EN MANZOO                              │
 │  Grid responsive: 2 cols mobile → 4 cols desktop    │
 │  Usa <PosterCard> existente (clicable → /cortos/id) │
 │                                                      │
@@ -125,7 +125,7 @@ components/features/creator/creator-profile.tsx
 - **Foto de perfil:** 60×60, `rounded-full`, ring `#22B16B` 2px, superpuesta en la zona inferior del banner. Si `foto_perfil` es null: inicial del nombre con color generativo (misma lógica que `creditInitialColor` del player).
 - **Botones de donación:** `rounded-full`, borde `#1E2D42`, fondo `rgba(255,255,255,0.04)`. Solo se renderizan si el campo correspondiente no es null. Abren en `target="_blank" rel="noopener noreferrer"`.
 - **notFound():** si el slug no existe en `creator_public_profiles`.
-- **generateMetadata:** título `"[nombre] — GMA Filmo"`.
+- **generateMetadata:** título `"[nombre] — Manzoo"`.
 
 ### 2.4 Sistema de diseño aplicado
 

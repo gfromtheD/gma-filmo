@@ -64,7 +64,7 @@ Ejemplo **no ejecutado** de acceso técnico posterior, solo después de autoriza
 
 ```sh
 ssh -o ClearAllForwardings=no -o ExitOnForwardFailure=yes \
-  -L 127.0.0.1:9000:127.0.0.1:9000 -N gma-filmo-vps
+  -L 127.0.0.1:9000:127.0.0.1:9000 -N manzoo-vps
 ```
 
 El alias actual bloquea forwarding por defecto: override explícito limitado a este puerto y bind del Macloopback; no configurar un alias global permisivo. El puerto debe estar libre en el Mac y conservarse coherente con origen upstream. El usuario final no utiliza UI/iframe PeerTube; acceso técnico no es el recorrido GMA.

@@ -304,7 +304,7 @@ function DataExportRow() {
       const url = URL.createObjectURL(await res.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = `gma-filmo-mis-datos-${new Date().toISOString().slice(0, 10)}.${format}`;
+      link.download = `manzoo-mis-datos-${new Date().toISOString().slice(0, 10)}.${format}`;
       link.click();
       URL.revokeObjectURL(url);
       setFeedback({ text: format === "html" ? "Descargado. Ábrelo con doble clic y se ve en el navegador." : "Descargado." });

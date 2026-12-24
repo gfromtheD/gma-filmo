@@ -1,4 +1,4 @@
-# Runbook del motor multimedia GMA-Filmo
+# Runbook del motor multimedia Manzoo
 
 Aceptación funcional **solo local: Fase 8 CERRADA (2026-10-11)**. El detalle y los resultados definitivos se registran en `EVIDENCIAS-IMPLEMENTACION.md`. La exposición externa sigue bloqueada por `DEPENDENCIAS-SEGURIDAD.md`; preparación local y autorización para publicar son gates diferentes.
 
@@ -10,7 +10,7 @@ npm run media:local:start
 npm run media:preflight
 ```
 
-El runner exige proyecto literal `gma-filmo-media-local`, DB `127.0.0.1:54342`, Auth/PostgREST `127.0.0.1:54341`, GMA `127.0.0.1:4318`, gateway `127.0.0.1:4319` y puertos Docker ligados a loopback. Mock está activado; PeerTube, Stream y P2P apagados. CLI Supabase local fijada en package-lock. No ejecutar login/link/db push contra una instancia alojada. `.env.media.local`, owner, credenciales y claves son privados, no se imprimen ni se versionan.
+El runner exige proyecto literal `manzoo-media-local`, DB `127.0.0.1:54342`, Auth/PostgREST `127.0.0.1:54341`, GMA `127.0.0.1:4318`, gateway `127.0.0.1:4319` y puertos Docker ligados a loopback. Mock está activado; PeerTube, Stream y P2P apagados. CLI Supabase local fijada en package-lock. No ejecutar login/link/db push contra una instancia alojada. `.env.media.local`, owner, credenciales y claves son privados, no se imprimen ni se versionan.
 
 `media:local:stop` conserva volumen/spool/keys/env; `start` valida las credenciales existentes sin cambiar contraseñas ni revocar sesiones Auth. `media:local:reset` es destructivo y **no pertenece a la batería sobre esta fixture**. Tampoco ejecutar `test:media:local-runner-live` sobre ella: esa prueba anterior hace reset; sus cuatro criterios de Fase 5 se conservan y el reinicio actual se acepta con E02, sin reset.
 
@@ -147,7 +147,7 @@ Quedan para VPS: TLS/CORS/IPv6/firewall público, SSRF/DNS, credenciales/config 
 En Terminal del Mac:
 
 ```sh
-ssh gma-filmo-vps
+ssh manzoo-vps
 ```
 
 Alias: `gmaadmin@77.42.52.127:22`, identidad Ed25519 dedicada, host checking estricto con archivo dedicado, sin fallback a contraseña SSH ni forwarding. Cuando pida la passphrase de la clave, introducirla únicamente en Terminal. Después:
@@ -167,7 +167,7 @@ Ubuntu24.04.5/KVM/x86_64, 8vCPU, RAM15,25GiB/sin swap, raíz231,44GiB/229,15GiB 
 
 PeerTube v8.3.1 fijado, tar.xz solo local con SHA `b2026b99ee6a2e07098230bb68fafbad634b44ce5a67a3e48e0b163ba9b5304a`; manifest de procedencia conservado. pnpm>=10.9/packageManager10.15.1. Contratos locales repetidos 2/2 y schema offline; no instancia real.
 
-Enviar personalmente el [borrador de soporte](SOLICITUD-SOPORTE-V1.md) desde el panel HTTPS para huella independiente, contrato/egress, backup/snapshot y recuperación noVNC. No se envió por el agente ni se autorizan cambios/cargos en ese texto. El usuario anuncia envío del ticket, respuesta pendiente. Staging sigue propuesto: dirección actual `gma-filmo.vercel.app`, dominio propio no confirmado; no inventar subdominios de vercel.app. No DNS/TLS/exposición. El usuario autorizó restaurar el backup sintético guardado en otra copia local; ensayo terminado con fuente y fixture actuales intactas, sin transferir archivos al VPS. El snapshot F8 protege fuentes, no DB/Auth/objetos.
+Enviar personalmente el [borrador de soporte](SOLICITUD-SOPORTE-V1.md) desde el panel HTTPS para huella independiente, contrato/egress, backup/snapshot y recuperación noVNC. No se envió por el agente ni se autorizan cambios/cargos en ese texto. El usuario anuncia envío del ticket, respuesta pendiente. Staging sigue propuesto: dirección actual `manzoo.vercel.app`, dominio propio no confirmado; no inventar subdominios de vercel.app. No DNS/TLS/exposición. El usuario autorizó restaurar el backup sintético guardado en otra copia local; ensayo terminado con fuente y fixture actuales intactas, sin transferir archivos al VPS. El snapshot F8 protege fuentes, no DB/Auth/objetos.
 
 Nueva evidencia privada en `work/vps-preflight/`: lectura inicial, creación autorizada, comprobación sudo y postcheck. Checkpoint del avance en `outputs/v1-access-snapshot-20261011`; conserva snapshots anteriores, excluye work/env/claves/dumps. Revisar atribución del WIP antes de commits; no stagear el árbol completo.
 
