@@ -38,8 +38,7 @@
     "**/*.mts",
     ".next-responsive/types/**/*.ts",
     ".next-support/types/**/*.ts",
-    ".next-player/types/**/*.ts",
-    ".next-cuarentena/types/**/*.ts"
+    ".next-player/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

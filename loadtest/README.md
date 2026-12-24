@@ -1,4 +1,4 @@
-# Pruebas de carga de GMA Filmo
+# Pruebas de carga de Manzoo
 
 Herramienta: [k6](https://k6.io) (código abierto). Recorridos reales, no peticiones sueltas:
 

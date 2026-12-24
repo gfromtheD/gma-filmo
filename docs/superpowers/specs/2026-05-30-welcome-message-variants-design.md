@@ -19,7 +19,7 @@ The name always appears as the large element below the greeting. The greeting is
 [BIG profile name]        ← always the profile name
 ```
 
-Edge case: if the profile has no name, show only "Bienvenido a GMA Filmo" centered, with no large name below.
+Edge case: if the profile has no name, show only "Bienvenido a Manzoo" centered, with no large name below.
 
 ---
 
@@ -67,7 +67,7 @@ Selection within a slot: `Math.random()` at the moment the overlay renders.
 - Replace hardcoded `"Hola de nuevo,"` with a `getGreeting(isFirstVisit)` function:
   - Returns `"Bienvenido,"` if first visit
   - Otherwise picks randomly from the time-of-day pool
-- Handle no-name edge case: if `profileName` is empty, render a single centered `"Bienvenido a GMA Filmo"` instead of the two-element layout
+- Handle no-name edge case: if `profileName` is empty, render a single centered `"Bienvenido a Manzoo"` instead of the two-element layout
 
 ---
 

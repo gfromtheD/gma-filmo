@@ -1,4 +1,4 @@
-# Satoshi (tipografía de GMA Filmo)
+# Satoshi (tipografía de Manzoo)
 
 Satoshi, de Indian Type Foundry (Fontshare), bajo la **ITF Free Font License 2.0** (ver `FFL.txt`): uso gratuito, también
 comercial, y se puede alojar en nuestra propia web con `@font-face`.

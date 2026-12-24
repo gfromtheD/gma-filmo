@@ -7,7 +7,7 @@ Fecha: 2026-10-11. **EN CURSO / NO CERRADO.** Solo V.1; no se inicia V.2. Fases 
 | Área | Resultado real | Pendiente para aceptación |
 |---|---|---|
 | VPS | Host Ilimitado, producto 5515 / VM 106, IPv4 `77.42.52.127`; hostname Ubuntu `xptawLk3` | Contrastar recursos con el contrato del panel |
-| SSH | Root por contraseña comprobado por el usuario; segunda conexión `ssh gma-filmo-vps` autenticada mediante **publickey**, usuario `gmaadmin` | Confirmación independiente del proveedor de la host key |
+| SSH | Root por contraseña comprobado por el usuario; segunda conexión `ssh manzoo-vps` autenticada mediante **publickey**, usuario `gmaadmin` | Confirmación independiente del proveedor de la host key |
 | Huella del servidor | Ed25519 `SHA256:jo9VT5Z9U3L4Yq5VdBdCRXPr2uc15Yo3JLI3gX2eDi8`; coincide con la aceptada por el usuario y la leída en el servidor | **TOFU, NO identidad certificada**. Dos lecturas SSH no son dos canales independientes |
 | Clave dedicada del Mac | Ed25519 cifrada con passphrase, fichero privado 0600; par público/privado concordante; clave privada nunca copiada | Conservar protección local; no registrar passphrase |
 | Operador | `gmaadmin` UID 1000 / grupo sudo 27; authorized_keys contiene exclusivamente la pública GMA, propietario correcto, directorio 0700 / fichero 0600 | Sudo comprobado: UID 0, política `(ALL : ALL) ALL`, con contraseña |
@@ -17,7 +17,7 @@ Fecha: 2026-10-11. **EN CURSO / NO CERRADO.** Solo V.1; no se inicia V.2. Fases 
 | Red | eth0 IPv4 /32, ruta onlink; IPv6 link-local, sin ruta global observada | Egress/transferencia contractual y benchmark pendientes; hostname de panel no resuelve desde el Mac |
 | Firewall | UFW inactivo, iptables IPv4/IPv6 políticas ACCEPT, nft sin reglas observadas; proveedor desactivado según panel comunicado | Ninguna regla cambiada. No hay aislamiento de red certificado |
 | Listeners | SSH en IPv4/IPv6 :22 y DNS de sistema loopback; sin listeners de aplicación/DB/Redis/PeerTube observados | El inventario local no sustituye certificación externa de puertos |
-| Staging | Usuario identifica `gma-filmo.vercel.app` como dirección actual; no confirma dominio propio. Operador SSH existe; cuentas/hosts de staging no | Dominio definitivo pendiente; preparar arquitectura sin DNS/certificados/exposición |
+| Staging | Usuario identifica `manzoo.vercel.app` como dirección actual; no confirma dominio propio. Operador SSH existe; cuentas/hosts de staging no | Dominio definitivo pendiente; preparar arquitectura sin DNS/certificados/exposición |
 | Backup | Ensayo local COMPLETADO, evidencias/snapshot544fuentes conservados, no repetir | Soluciones externas aplazadas/NO implementadas; gate real/V.13 permanece |
 | Dependencias | 27 entradas vulnerables: **2 críticas / 19 altas / 4 moderadas / 2 bajas** | Exposición pública bloqueada hasta remediación y regresión |
 | PeerTube | v8.3.1 oficial y SHA local comprobado; contrato local repetido 2/2 | No instalado, no activado; REST/runtime reales pertenecen a V.4 y posteriores |
@@ -29,7 +29,7 @@ El usuario aceptó personalmente la huella inicial en Terminal y accedió como r
 
 - Mac: `~/.ssh/gma_filmo_vps_ed25519`, Ed25519 cifrada con bcrypt y passphrase introducida exclusivamente por el usuario. Privada 0600, pública 0644, `.ssh` 0700. No se sobrescribieron otras claves.
 - Huella **pública del cliente**: `SHA256:M++R+F22q252IN3YeZI0NzKN0qKq/mmwgwTb3bRUYJQ`. No confundir con la huella del servidor.
-- Alias `gma-filmo-vps` en `~/.ssh/config` 0600: HostName IP, puerto 22, User gmaadmin, IdentityFile dedicado, IdentitiesOnly yes, PreferredAuthentications publickey, PasswordAuthentication/KbdInteractiveAuthentication no, StrictHostKeyChecking yes, UpdateHostKeys no, HostKeyAlgorithms ssh-ed25519, ForwardAgent/ForwardX11 no, ClearAllForwardings yes, AddKeysToAgent/UseKeychain no. Timeout 10 s. No cambios en el SSH del servidor.
+- Alias `manzoo-vps` en `~/.ssh/config` 0600: HostName IP, puerto 22, User gmaadmin, IdentityFile dedicado, IdentitiesOnly yes, PreferredAuthentications publickey, PasswordAuthentication/KbdInteractiveAuthentication no, StrictHostKeyChecking yes, UpdateHostKeys no, HostKeyAlgorithms ssh-ed25519, ForwardAgent/ForwardX11 no, ClearAllForwardings yes, AddKeysToAgent/UseKeychain no. Timeout 10 s. No cambios en el SSH del servidor.
 - `~/.ssh/gma_filmo_vps_known_hosts` 0600 fija únicamente la Ed25519 aceptada por el usuario; el known_hosts original se conserva. El archivo dedicado no acredita un canal independiente.
 - VPS: usuario `/bin/bash` con home; `.ssh` 0700 y authorized_keys 0600, ambos gmaadmin:gmaadmin. Contraseña propia introducida directamente en Terminal (`passwd` confirmó éxito). `visudo -c` correcto; **no** NOPASSWD ni cambios en sudoers.
 - Segunda sesión desde el Mac: el diagnóstico confirma `Authenticated to 77.42.52.127 ... using "publickey"` y prompt `gmaadmin@xptawLk3`. No hubo fallback a contraseña SSH. Root original sigue abierto.
@@ -51,7 +51,7 @@ Evidencias privadas: `local-key-checks.json`, `remote-admin-create-20261011.log`
 
 ## Propuesta de staging — no son recursos existentes
 
-El usuario confirma como dirección actual **`gma-filmo.vercel.app`**, sin un dominio personalizado confirmado bajo su control. Se registra como dato comunicado, no como un recurso de staging verificado; no se accede ni cambia ese proyecto. **No generar `staging.gma-filmo.vercel.app` ni presumir que se controla la zona vercel.app.** Para el frontend puede aprobarse posteriormente un proyecto/preview Vercel aislado con su hostname propio; ningún proyecto/env está creado en V.1. `media-staging` y `engine-staging` quedan como etiquetas lógicas hasta aprobar una zona DNS propia. Mientras tanto, pruebas locales y futuros túneles explícitos autorizados, sin TLS público/DNS/certificados ni exposición. El alias SSH tiene forwarding desactivado por defecto; cada túnel futuro debe ser deliberado.
+El usuario confirma como dirección actual **`manzoo.vercel.app`**, sin un dominio personalizado confirmado bajo su control. Se registra como dato comunicado, no como un recurso de staging verificado; no se accede ni cambia ese proyecto. **No generar `staging.gma-filmo.vercel.app` ni presumir que se controla la zona vercel.app.** Para el frontend puede aprobarse posteriormente un proyecto/preview Vercel aislado con su hostname propio; ningún proyecto/env está creado en V.1. `media-staging` y `engine-staging` quedan como etiquetas lógicas hasta aprobar una zona DNS propia. Mientras tanto, pruebas locales y futuros túneles explícitos autorizados, sin TLS público/DNS/certificados ni exposición. El alias SSH tiene forwarding desactivado por defecto; cada túnel futuro debe ser deliberado.
 
 **Recomendación:** este VPS será exclusivamente staging durante el piloto, sin producción ni bucket histórico. Primer acceso a aplicaciones por túnel SSH explícito/loopback, una vez autorizado y verificado SSH. No abrir puertos públicos de GMA mientras quedan críticas sin remediar.
 
@@ -137,7 +137,7 @@ Rama/HEAD y staging intactos. Cambios de producto, lock y migraciones anteriores
 **Pendientes:**
 
 1. Soporte del proveedor: huella por canal independiente, recursos/egress exactos y política real de snapshots/backups del producto 5515 / VM106. Ticket preparado; el usuario anuncia que lo enviará. **Respuesta pendiente**; el agente no lo envía ni asume confirmación.
-2. Dominio propio todavía sin confirmar; arquitectura propuesta autorizada, dominio definitivo/DB/secretos/cuentas/DNS/exposición pendientes de aprobación. `gma-filmo.vercel.app` es la dirección actual, no un hostname nuevo de staging.
+2. Dominio propio todavía sin confirmar; arquitectura propuesta autorizada, dominio definitivo/DB/secretos/cuentas/DNS/exposición pendientes de aprobación. `manzoo.vercel.app` es la dirección actual, no un hostname nuevo de staging.
 3. **Ensayo local completado**, no repetir. Backups externos definitivos aplazados, no implementados; condiciones del proveedor pendientes de soporte. No contratar VM/snapshot ni restaurar remotamente con la autorización local anterior.
 4. Aprobar remediación de dependencias como trabajo separado y comprobar regresiones antes de exposición. No desactivar el gate público.
 5. Firewall, política SSH/root/password/forwarding, reboot, usuarios de servicio, DNS/certificados y costes requieren aprobación por operación y corresponden a fases posteriores.

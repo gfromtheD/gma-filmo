@@ -37,7 +37,7 @@ estado local. También usa el mapping offline de Manrope/Instrument Serif a
 partir de CSS y WOFF2 ya presentes en `.next`; si faltan, falla antes de
 arrancar Next sin descargar fuentes.
 
-El `project_id` es siempre `gma-filmo-media-local`. El runner rechaza URLs
+El `project_id` es siempre `manzoo-media-local`. El runner rechaza URLs
 remotas, archivos de proyecto linked y valores de entorno de producción.
 Nunca ejecutar `supabase link`, `db push`, `db pull` ni `db reset --linked`.
 Start/stop/reset solo pueden afectar los hijos y volúmenes de esta fixture.

@@ -8,7 +8,7 @@ Actúa como investigador técnico de arquitecturas de subida y publicación de v
 
 ## Contexto del proyecto
 
-Repositorio público: https://github.com/gfromtheD/gma-filmo. Base de nuestro diagnóstico: commit `41494c6289e3c60af9ef94a65875cadcac6508b8`. Si puedes acceder al código, cita el archivo y línea de cada hallazgo; si no puedes, usa los hechos siguientes como contexto aportado y declara esa limitación. El código posterior puede incorporar correcciones ajenas al motor de subidas.
+Repositorio público: https://github.com/gfromtheD/manzoo. Base de nuestro diagnóstico: commit `41494c6289e3c60af9ef94a65875cadcac6508b8`. Si puedes acceder al código, cita el archivo y línea de cada hallazgo; si no puedes, usa los hechos siguientes como contexto aportado y declara esa limitación. El código posterior puede incorporar correcciones ajenas al motor de subidas.
 
 Stack actual: Next.js 14.2, React 18, TypeScript, Supabase Auth/PostgreSQL y RLS, almacenamiento Cloudflare R2 mediante API S3 y despliegue previsto en Vercel. Se suben vídeos principales, tráileres, extras, intros, imágenes y subtítulos. Se desea reproducción web y publicar obras asociadas al creador y su muro público.
 

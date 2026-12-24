@@ -7,7 +7,7 @@
 
 import { sleep } from "k6";
 
-export const BASE_URL = __ENV.BASE_URL || "https://gma-filmo.vercel.app";
+export const BASE_URL = __ENV.BASE_URL || "https://manzoo.vercel.app";
 
 const usuarios = Number(__ENV.USUARIOS || 5);
 const rampa = Number(__ENV.RAMPA || 60);

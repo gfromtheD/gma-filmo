@@ -32,9 +32,9 @@ test.describe("formatos admitidos por red", () => {
     expect(socialUrl("tiktok", "gma")).toBe("https://tiktok.com/@gma");
     expect(socialUrl("threads", "@gma")).toBe("https://threads.net/@gma");
     expect(socialUrl("x", "@gma")).toBe("https://x.com/gma");
-    expect(socialUrl("facebook", "gma.filmo")).toBe("https://facebook.com/gma.filmo");
+    expect(socialUrl("facebook", "manzoo.cine")).toBe("https://facebook.com/manzoo.cine");
     expect(socialUrl("vimeo", "gma")).toBe("https://vimeo.com/gma");
-    expect(socialUrl("instagram", "gma.filmo")).toBe("https://instagram.com/gma.filmo");
+    expect(socialUrl("instagram", "manzoo.cine")).toBe("https://instagram.com/manzoo.cine");
   });
 
   test("YouTube admite todas las rutas de canal", () => {
@@ -57,7 +57,7 @@ test.describe("formatos admitidos por red", () => {
   });
 
   test("la web propia admite dominio solo o URL, y vacío no genera enlace", () => {
-    expect(socialUrl("website", "gmafilmo.com")).toBe("https://gmafilmo.com/");
+    expect(socialUrl("website", "manzoo.com")).toBe("https://manzoo.com/");
     expect(socialUrl("website", "ftp://x.com")).toBeNull();
     expect(socialUrl("instagram", "   ")).toBeNull();
   });

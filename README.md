@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/images/logo-gma.png#gh-dark-mode-only" alt="GMA Filmo" width="220" />
+<img src="public/images/logo-gma.png#gh-dark-mode-only" alt="Manzoo" width="220" />
 
-# GMA Filmo
+# Manzoo
 
 ### *el cine es nuestro*
 
@@ -23,7 +23,7 @@
 [![PeerTube](https://img.shields.io/badge/PeerTube-v8.3-f1680d?logo=peertube&logoColor=white)](https://joinpeertube.org)
 [![Playwright](https://img.shields.io/badge/tests-Playwright-2ead33?logo=playwright&logoColor=white)](https://playwright.dev)
 
-[**Qué es**](#-qué-es-gma-filmo) ·
+[**Qué es**](#-qué-es-manzoo) ·
 [**Funciones**](#-funciones) ·
 [**Arquitectura**](#-arquitectura) ·
 [**Empezar**](#-empezar-en-local) ·
@@ -34,9 +34,9 @@
 
 ---
 
-## 🎬 Qué es GMA Filmo
+## 🎬 Qué es Manzoo
 
-GMA Filmo nace de la comunidad **[Generación Maldita](https://generacionmaldita.com)** con una idea sencilla: que el cine hecho fuera de los grandes estudios tenga una casa propia, cuidada y abierta.
+Manzoo nace de la comunidad **[Generación Maldita](https://generacionmaldita.com)** con una idea sencilla: que el cine hecho fuera de los grandes estudios tenga una casa propia, cuidada y abierta.
 
 Es una plataforma de streaming completa (catálogo, reproductor, perfiles, valoraciones, comunidad) en la que **los propios creadores suben y publican su obra** desde un estudio integrado. Y es **open source**: cualquiera puede leer el código, ejecutarlo, mejorarlo o usarlo como base para su propia plataforma.
 
@@ -116,12 +116,12 @@ Un proyecto real en Next.js + Supabase con un motor multimedia propio, neutral r
 
 ## 🧭 Arquitectura
 
-GMA Filmo separa con claridad **quién decide** (la aplicación y la base de datos) de **quién mueve los bytes** (el proveedor de vídeo y una pasarela propia). Así, las películas nunca pasan por el servidor web y el proveedor de vídeo se puede cambiar sin tocar la interfaz.
+Manzoo separa con claridad **quién decide** (la aplicación y la base de datos) de **quién mueve los bytes** (el proveedor de vídeo y una pasarela propia). Así, las películas nunca pasan por el servidor web y el proveedor de vídeo se puede cambiar sin tocar la interfaz.
 
 ```mermaid
 flowchart LR
   subgraph Navegador
-    UI["🖥️ Web GMA Filmo<br/>catálogo · Mi Estudio · reproductor"]
+    UI["🖥️ Web Manzoo<br/>catálogo · Mi Estudio · reproductor"]
   end
 
   subgraph Aplicación["Aplicación (Next.js)"]
@@ -216,8 +216,8 @@ sequenceDiagram
 
 ```bash
 # 1. Clona el repositorio
-git clone https://github.com/gfromtheD/gma-filmo.git
-cd gma-filmo
+git clone https://github.com/gfromtheD/manzoo.git
+cd manzoo
 
 # 2. Instala las dependencias
 npm install
@@ -301,7 +301,7 @@ npm run test:uploads               # motor de subidas
 ## 🗂️ Estructura del proyecto
 
 ```text
-gma-filmo/
+manzoo/
 ├── app/                    Rutas de Next.js (App Router)
 │   ├── (platform)/         inicio, cortos, películas, series, buscador, creadores
 │   │   └── (protected)/    mi-espacio, mi-estudio, mi-perfil, configuración
@@ -338,7 +338,7 @@ gma-filmo/
 
 ## 🤝 Cómo contribuir
 
-GMA Filmo es de todos los que quieran construirlo. Toda ayuda suma: código, diseño, pruebas, traducciones, documentación o simplemente reportar un fallo.
+Manzoo es de todos los que quieran construirlo. Toda ayuda suma: código, diseño, pruebas, traducciones, documentación o simplemente reportar un fallo.
 
 ```mermaid
 flowchart LR
@@ -373,7 +373,7 @@ Lee la guía completa en **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 - [ ] CSP con *nonces* y límite de peticiones distribuido
 - [ ] Traducción de la interfaz a otros idiomas
 
-¿Echas algo en falta? [Propónlo en un issue](https://github.com/gfromtheD/gma-filmo/issues).
+¿Echas algo en falta? [Propónlo en un issue](https://github.com/gfromtheD/manzoo/issues).
 
 ---
 
@@ -381,7 +381,7 @@ Lee la guía completa en **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 | Documento | Contenido |
 |---|---|
-| [Plan maestro del motor multimedia](./docs/PLAN-MAESTRO-MOTOR-MEDIA-GMA-FILMO.md) | Decisiones, contratos y máquina de estados del motor |
+| [Plan maestro del motor multimedia](./docs/PLAN-MAESTRO-MOTOR-MEDIA-MANZOO.md) | Decisiones, contratos y máquina de estados del motor |
 | [Runbook del motor](./docs/media/RUNBOOK.md) | Operación diaria, incidentes y marcha atrás |
 | [PeerTube](./infrastructure/peertube/README.md) | Cómo se integra PeerTube y qué queda en el servidor |
 | [Entorno local](./infrastructure/media-local/README.md) | Stack multimedia aislado para desarrollar |
@@ -402,6 +402,6 @@ Publicado bajo la **[licencia MIT](./LICENSE)**. Puedes usar, copiar, modificar 
 
 Hecho con ❤️ por la comunidad de **[Generación Maldita](https://generacionmaldita.com)**
 
-**[⬆ Volver arriba](#gma-filmo)**
+**[⬆ Volver arriba](#manzoo)**
 
 </div>

@@ -55,7 +55,7 @@ Expected: TypeScript declarations present (no `@types/qrcode.react` needed — t
 In `.env.example`, add after the last line:
 
 ```
-NEXT_PUBLIC_APP_URL=https://gma-filmo.vercel.app  # Public base URL for QR codes
+NEXT_PUBLIC_APP_URL=https://manzoo.vercel.app  # Public base URL for QR codes
 ```
 
 ---
@@ -446,7 +446,7 @@ export function CreatorProfilePage({ creator, films }: CreatorProfileProps) {
         {/* ── Filmography ────────────────────────────────────────────────── */}
         <section className="mt-10 pb-20">
           <h2 className="mb-6 text-[18px] font-extrabold tracking-[-0.01em] text-white">
-            Filmografía en GMA Filmo
+            Filmografía en Manzoo
           </h2>
           {films.length === 0 ? (
             <p className="text-[14px] text-[#6D7D94]">
@@ -485,7 +485,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const creator = await getCreatorBySlug(params.slug);
   if (!creator) return { title: "Creador" };
-  return { title: `${creator.nombre} — GMA Filmo` };
+  return { title: `${creator.nombre} — Manzoo` };
 }
 
 export default async function CreatorPage({ params }: Props) {
@@ -761,7 +761,7 @@ After the `DonationBanner` render line (~line 839), add:
 {showDonationPanel && (
   <DonationPanel
     creator={creator ?? null}
-    appUrl={process.env.NEXT_PUBLIC_APP_URL ?? "https://gma-filmo.vercel.app"}
+    appUrl={process.env.NEXT_PUBLIC_APP_URL ?? "https://manzoo.vercel.app"}
     onClose={() => setShowDonationPanel(false)}
   />
 )}

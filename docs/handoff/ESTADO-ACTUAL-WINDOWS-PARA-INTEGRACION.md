@@ -1,4 +1,4 @@
-# GMA Filmo — Estado actual del Windows para integrar el motor multimedia del Mac
+# Manzoo — Estado actual del Windows para integrar el motor multimedia del Mac
 
 > Documento de traspaso para el agente que integre el motor multimedia del Mac (Codex u otro) sin perder el trabajo hecho en Windows.
 > Captura: **2026-10-16, ~12:00 (hora de España)**. Autor: Claude Code en el equipo Windows.
@@ -39,7 +39,7 @@
 | Rama actual | `trabajo-local` | [V] |
 | HEAD | `1d31150` (2026-10-15, «style: centrar la fila de pestañas de la ficha») | [V] |
 | `main` / `origin/main` | `a0ff76a` (2026-10-14, merge del PR #9) | [V] `trabajo-local` = `main` + 2. |
-| Remoto | `origin` = `https://github.com/gfromtheD/gma-filmo.git` | [V] |
+| Remoto | `origin` = `https://github.com/gfromtheD/manzoo.git` | [V] |
 | Worktree de pruebas | `GMA\streaming-app-base`, rama `feature/extras` (`1d31150`) | [V] Copia donde se ejecutan las suites Playwright en el puerto 3100. Tiene cambios sin commitear **parecidos pero no idénticos**: es una copia de pruebas sin limpiar y **no es fuente de verdad**. |
 | Servidor de desarrollo del usuario | `npm run dev` en `streaming-app`, `http://localhost:3000` | [V] Arrancado. **No pararlo ni ejecutar en esa carpeta suites que lancen su propio `next dev`**: pisan `.next` y dejan la web sin estilos [R]. |
 | Supabase usado | Proyecto real (`NEXT_PUBLIC_SUPABASE_URL` = `https://zeod….supabase.co`) | [V] No hay Supabase local en Windows. |

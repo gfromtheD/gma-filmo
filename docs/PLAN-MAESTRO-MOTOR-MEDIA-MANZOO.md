@@ -1,4 +1,4 @@
-# PLAN MAESTRO DEL MOTOR MEDIA — GMA-FILMO
+# PLAN MAESTRO DEL MOTOR MEDIA — MANZOO
 
 **Versión 1.0 · 7 de octubre de 2026 · Estado: especificación auditada, implementación pendiente.**
 
@@ -30,7 +30,7 @@ Estas decisiones afectan contratos duraderos y deben mantenerse entre fases. Nin
 | Elemento | Resultado observado |
 |---|---|
 | Clon inspeccionado | `/Users/aseidkonna/Documents/Codex/Proyectos/gma-filmo` |
-| Repositorio GitHub | [gfromtheD/gma-filmo](https://github.com/gfromtheD/gma-filmo) |
+| Repositorio GitHub | [gfromtheD/manzoo](https://github.com/gfromtheD/manzoo) |
 | Rama local | `feature/upload-engine-v2` |
 | HEAD local | `c5b3483b137624c96f389e487bb7c4d33897f41a` |
 | Remoto actual, comprobado con GitHub y `ls-remote` | `main`, `41494c6289e3c60af9ef94a65875cadcac6508b8` |
@@ -708,7 +708,7 @@ Elegir **Supabase local real con Auth/PostgREST/PostgreSQL**, más pasarela Mock
 
 La CLI oficial requiere runtime compatible Docker; la misión actual no lo instala ni dispone de Docker en PATH. Es un requisito local resoluble, no un bloqueo de VPS. No usar comandos Supabase linked/reset remoto. [Desarrollo local oficial Supabase](https://supabase.com/docs/guides/local-development).
 
-El historial del repo **no es un bootstrap seguro**: hay migrations de datos/TRUNCATE y falta un baseline completo inequívoco. Crear fixture local aislada en `infrastructure/media-local/` y workspace generado `work/media-local/supabase/`. Config project_id `gma-filmo-media-local`, API 54341, DB 54342, Studio 54343, mail 54344, todo loopback; Next 4318, gateway 4319. No copiar configuración/IDs de producción.
+El historial del repo **no es un bootstrap seguro**: hay migrations de datos/TRUNCATE y falta un baseline completo inequívoco. Crear fixture local aislada en `infrastructure/media-local/` y workspace generado `work/media-local/supabase/`. Config project_id `manzoo-media-local`, API 54341, DB 54342, Studio 54343, mail 54344, todo loopback; Next 4318, gateway 4319. No copiar configuración/IDs de producción.
 
 `scripts/media/local-stack.ts` genera local workdir, copia baseline de pruebas y migrations del motor bajo timestamps ordenados de 14 dígitos, arranca CLI con `--workdir work/media-local`, espera health y obtiene variables locales sin imprimir service-role. Seed vía Auth admin crea creator A/B/viewer email password locales y perfiles/colecciones/título MP4 legacy. `legacy_inventory_verified=true` se limita a esta DB fixture y sus contadores, no a una migración productiva.
 
@@ -1517,7 +1517,7 @@ Las fases **1–8 están aceptadas funcionalmente solo en local**. Es posible in
 
 #### Paso V.1 — Preflight externo y versión compatible
 
-**Estado 2026-10-11: EN CURSO, NO CERRADO.** Ver `docs/media/V1-PREFLIGHT.md`. Clave dedicada cifrada creada en el Mac; `ssh gma-filmo-vps` autenticado por publickey como `gmaadmin`, sudo real UID 0. Creación/grupo/permisos explícitamente autorizados; root/firewall/sshd intactos. Host Ed25519 fijado por TOFU del usuario, **confirmación independiente del proveedor pendiente**. Ubuntu24.04.5/x86_64/KVM, 8vCPU, RAM15,25GiB, raíz231,44GiB; UFW inactivo/iptables ACCEPT, reinicio pendiente NO ejecutado. Release v8.3.1/SHA revalidados, contratos locales 2/2. Snapshot F8 íntegro y WIP sin commit. Audit27 entradas (2 críticas) mantiene bloqueo de exposición pública. Nuevo ensayo autorizado de backup sintético local completado: 69tablas/Auth/objetos, HLS privado con decode real, pausa/cancelación y origen/fixture intactos. Backups externos aplazados por D-VPS-TEST-01, no implementados; contrato y dominio/staging definitivo siguen pendientes: dirección actual comunicada `gma-filmo.vercel.app`, sin dominio propio confirmado. Solicitud soporte preparada; usuario anuncia envío, respuesta pendiente. V.2 privado preparado; EX-VPS-PRIVATE-01 y modificaciones no autorizados todavía.
+**Estado 2026-10-11: EN CURSO, NO CERRADO.** Ver `docs/media/V1-PREFLIGHT.md`. Clave dedicada cifrada creada en el Mac; `ssh manzoo-vps` autenticado por publickey como `gmaadmin`, sudo real UID 0. Creación/grupo/permisos explícitamente autorizados; root/firewall/sshd intactos. Host Ed25519 fijado por TOFU del usuario, **confirmación independiente del proveedor pendiente**. Ubuntu24.04.5/x86_64/KVM, 8vCPU, RAM15,25GiB, raíz231,44GiB; UFW inactivo/iptables ACCEPT, reinicio pendiente NO ejecutado. Release v8.3.1/SHA revalidados, contratos locales 2/2. Snapshot F8 íntegro y WIP sin commit. Audit27 entradas (2 críticas) mantiene bloqueo de exposición pública. Nuevo ensayo autorizado de backup sintético local completado: 69tablas/Auth/objetos, HLS privado con decode real, pausa/cancelación y origen/fixture intactos. Backups externos aplazados por D-VPS-TEST-01, no implementados; contrato y dominio/staging definitivo siguen pendientes: dirección actual comunicada `manzoo.vercel.app`, sin dominio propio confirmado. Solicitud soporte preparada; usuario anuncia envío, respuesta pendiente. V.2 privado preparado; EX-VPS-PRIVATE-01 y modificaciones no autorizados todavía.
 
 Checklist V.1 actualizado (no sustituye criterios del paso):
 
@@ -1683,4 +1683,4 @@ Segunda pasada ejecutora de cierre local (2026-10-11): `docs/media/REVISION-ENTR
 
 ## 30. Instrucción mínima para el agente ejecutor
 
-> Ejecuta la fase X de `docs/PLAN-MAESTRO-MOTOR-MEDIA-GMA-FILMO.md`. Comprueba el snapshot y las dependencias; conserva el working tree ajeno. Implementa los pasos de esa fase con los contratos fijados, ejecuta sus tests y actualiza evidencia. No abras producción, no borres Legacy, no sustituyas ownership/cuotas por decisiones del cliente. Si algo contradice el código nuevo, aporta evidencia y corrige este plan antes de inventar arquitectura. Termina con pasos completados, pruebas reales y bloqueos concretos.
+> Ejecuta la fase X de `docs/PLAN-MAESTRO-MOTOR-MEDIA-MANZOO.md`. Comprueba el snapshot y las dependencias; conserva el working tree ajeno. Implementa los pasos de esa fase con los contratos fijados, ejecuta sus tests y actualiza evidencia. No abras producción, no borres Legacy, no sustituyas ownership/cuotas por decisiones del cliente. Si algo contradice el código nuevo, aporta evidencia y corrige este plan antes de inventar arquitectura. Termina con pasos completados, pruebas reales y bloqueos concretos.

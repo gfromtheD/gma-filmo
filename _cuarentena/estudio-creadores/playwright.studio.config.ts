@@ -18,7 +18,7 @@ export default defineConfig({
       NEXT_DIST_DIR: '.next-responsive',
       UPLOAD_ENVIRONMENT: 'local',
       UPLOAD_ISOLATION_ACK: 'true',
-      MEDIA_LOCAL_PROJECT_ID: 'gma-filmo-media-local',
+      MEDIA_LOCAL_PROJECT_ID: 'manzoo-media-local',
       MEDIA_LOCAL_ISOLATED: 'true',
       UPLOAD_ENGINE_V2: 'true',
       NEXT_PUBLIC_UPLOAD_ENGINE_V2: 'true',

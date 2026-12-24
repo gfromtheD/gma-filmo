@@ -1,4 +1,4 @@
-project_id = "gma-filmo-media-local"
+project_id = "manzoo-media-local"
 
 [api]
 enabled = true

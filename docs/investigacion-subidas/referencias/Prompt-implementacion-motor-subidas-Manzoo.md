@@ -1,14 +1,14 @@
-# Prompt de implementación — motor de subidas de GMA-Filmo
+# Prompt de implementación — motor de subidas de Manzoo
 
-Actúa como ingeniero principal encargado de **implementar y verificar** la reconstrucción del motor de subidas de GMA-Filmo.
+Actúa como ingeniero principal encargado de **implementar y verificar** la reconstrucción del motor de subidas de Manzoo.
 
-Repositorio: https://github.com/gfromtheD/gma-filmo
+Repositorio: https://github.com/gfromtheD/manzoo
 
 **Empieza a trabajar en el código.** Inspecciona el estado actual, concreta un plan breve y ejecuta la implementación por fases hasta entregar un flujo funcional y revisable. Resuelve las decisiones rutinarias con criterio técnico. Si falta una credencial o configuración externa, termina el trabajo independiente y señala exactamente qué comprobación o activación queda bloqueada.
 
 ## 1. Objetivo y contexto
 
-GMA-Filmo es una plataforma de películas, cortometrajes y creadores. “Mi Estudio” permite subir un vídeo principal y complementos, editar sus datos y publicar el título.
+Manzoo es una plataforma de películas, cortometrajes y creadores. “Mi Estudio” permite subir un vídeo principal y complementos, editar sus datos y publicar el título.
 
 Queremos sustituir un motor frágil para archivos de varios GiB por una ingesta reanudable, segura y duradera, con cuotas fiables, recuperación ante fallos, procesamiento verificable y publicación controlada.
 
@@ -28,7 +28,7 @@ Esta orden se centra en el **funcionamiento interno y sus integraciones necesari
 Si están adjuntos, lee:
 
 1. `Actúa como arquitecto de software especializado en.md`: investigación externa.
-2. `GMA-Filmo-arquitectura-subidas-dictamen.md`: comparación y decisión final.
+2. `Manzoo-arquitectura-subidas-dictamen.md`: comparación y decisión final.
 
 Este prompt recoge las decisiones ejecutables. El dictamen corrige algunas simplificaciones de la investigación externa; no copies sus ejemplos sin comprobar las garantías reales.
 

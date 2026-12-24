@@ -18,7 +18,7 @@ for (const line of fs.readFileSync(path.join(root, '.env.media.local'), 'utf8').
   if (!line || line.startsWith('#')) continue;
   const at = line.indexOf('='); environment[line.slice(0, at)] = JSON.parse(line.slice(at + 1));
 }
-if (environment.NEXT_PUBLIC_SUPABASE_URL !== 'http://127.0.0.1:54341' || environment.MEDIA_LOCAL_PROJECT_ID !== 'gma-filmo-media-local') throw new Error('Local Auth fixture required');
+if (environment.NEXT_PUBLIC_SUPABASE_URL !== 'http://127.0.0.1:54341' || environment.MEDIA_LOCAL_PROJECT_ID !== 'manzoo-media-local') throw new Error('Local Auth fixture required');
 const runtime = { ...process.env, ...environment,
   NODE_ENV: 'production', NEXT_DIST_DIR: '.next-responsive', NEXT_TELEMETRY_DISABLED: '1',
   NEXT_FONT_GOOGLE_MOCKED_RESPONSES: path.join(root, 'work/media-local/fonts/google-font-responses.cjs'),

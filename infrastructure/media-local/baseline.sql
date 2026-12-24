@@ -10,7 +10,7 @@ END $$;
 
 CREATE TABLE public.gma_media_local_fixture (
   id boolean PRIMARY KEY DEFAULT true CHECK(id),
-  project_id text NOT NULL DEFAULT 'gma-filmo-media-local' CHECK(project_id='gma-filmo-media-local'),
+  project_id text NOT NULL DEFAULT 'manzoo-media-local' CHECK(project_id='manzoo-media-local'),
   inventory_seeded boolean NOT NULL DEFAULT false,
   inventory_bytes bigint NOT NULL DEFAULT 0 CHECK(inventory_bytes>=0)
 );
@@ -234,7 +234,7 @@ LANGUAGE plpgsql SECURITY INVOKER SET search_path=public AS $$
 DECLARE f gma_media_local_fixture; b bigint; r record;
 BEGIN
   SELECT * INTO f FROM gma_media_local_fixture WHERE id FOR UPDATE;
-  IF NOT FOUND OR f.project_id<>'gma-filmo-media-local' THEN RAISE EXCEPTION 'MEDIA_LOCAL_FIXTURE_REQUIRED'; END IF;
+  IF NOT FOUND OR f.project_id<>'manzoo-media-local' THEN RAISE EXCEPTION 'MEDIA_LOCAL_FIXTURE_REQUIRED'; END IF;
   IF EXISTS(SELECT 1 FROM peliculas WHERE playback_kind='legacy' AND r2_video_url IS NOT NULL
     AND (r2_video_url<>'http://127.0.0.1:4319/fixtures/legacy.mp4' OR file_size_bytes IS NULL)) THEN
     RAISE EXCEPTION 'MEDIA_LOCAL_INVENTORY_UNVERIFIED';

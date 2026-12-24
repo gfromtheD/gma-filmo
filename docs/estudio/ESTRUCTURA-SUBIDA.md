@@ -1,4 +1,4 @@
-# Estructura de la subida de un título (ingeniería inversa de Festhome → adaptación a GMA Filmo)
+# Estructura de la subida de un título (ingeniería inversa de Festhome → adaptación a Manzoo)
 
 Fuente: editor de película de Festhome (`filmmakers.festhome.com/edit_film/<id>`), recorrido con una sesión de usuario real,
 **solo lectura** (no se guardó ni se subió nada). Se documenta el **esqueleto**: qué se pide, en qué orden, de qué tipo,
@@ -109,9 +109,9 @@ Utilización de IA.**
 ### 2.10 Otras pantallas del proyecto (no son la subida)
 Listado, Copias de proyección (DCP, etc.), Estadísticas por festival, Sala de proyecciones (enlaces privados). **No aplican** a GMA.
 
-## 3. Qué se queda, qué se adapta y qué se deja fuera en GMA Filmo
+## 3. Qué se queda, qué se adapta y qué se deja fuera en Manzoo
 
-| Festhome | En GMA Filmo |
+| Festhome | En Manzoo |
 |---|---|
 | Inscripciones, On demand/DRM/PayPal/precios, anuncios, copias de proyección, sala de proyecciones, estadísticas por festival | **Fuera** (GMA es gratuita y sin publicidad). |
 | Subir archivo / Dropbox / Vimeo | **Se adapta:** subir archivo (motor propio) y enlace externo opcional. El motor real se conecta después. |
