@@ -78,23 +78,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/inicio", request.url));
   }
 
-  // Creator onboarding gate: if the user is mid-creator-setup they must
-  // finish (or cancel) the form before accessing any other part of the app.
-  const creatorSetupVal = request.cookies.get("gma_creator_setup")?.value;
-  const isCreatorSetup = creatorSetupVal === "1" || creatorSetupVal === "confirmed";
-  const CREATOR_SETUP_ALLOWED = [
-    "/configurar-perfil-creador",
-    "/terminos",
-    "/privacidad",
-    "/auth/callback",
-  ];
-  if (
-    isCreatorSetup &&
-    user &&
-    !isPublic &&
-    !CREATOR_SETUP_ALLOWED.some((p) => pathname.startsWith(p))
-  ) {
-    return NextResponse.redirect(new URL("/configurar-perfil-creador", request.url));
+  // El alta de creadores está en cuarentena: si alguien se quedó a medias con la cookie que le obligaba a terminarla,
+  // se le borra para que pueda usar la web con normalidad.
+  if (request.cookies.get("gma_creator_setup")) {
+    supabaseResponse.cookies.set("gma_creator_setup", "", { path: "/", maxAge: 0, sameSite: "lax" });
   }
 
   return supabaseResponse;

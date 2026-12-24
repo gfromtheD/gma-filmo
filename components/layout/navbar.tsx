@@ -3,23 +3,19 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, useAnimation, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, useAnimation, AnimatePresence } from "motion/react";
 import { DropdownMenu } from "radix-ui";
 import { UserAvatar, GuestAvatarIcon } from "@/components/layout/navbar-parts/avatars";
 import { NavbarBrand } from "@/components/layout/navbar-parts/brand";
 import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
 import { AccountMenuContent } from "@/components/layout/navbar-parts/account-menu-content";
-import { StudioTabsRow } from "@/components/layout/navbar-parts/studio-tabs-row";
 import { GmaIcon } from "@/components/ui/gma-icon";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { useUserProfile } from "@/hooks/use-user-profile";
 import { useActiveProfileDisplay } from "@/hooks/use-active-profile-display";
 import { useIsGuest } from "@/hooks/use-is-guest";
 import { useIsKnownDevice } from "@/hooks/use-is-known-device";
-import { useIsCreator } from "@/hooks/use-is-creator";
 import { useTransitionStore } from "@/store/use-transition-store";
-import { useStudioTabStore } from "@/store/use-studio-tab-store";
-import { STUDIO_TABS } from "@/components/features/studio/studio-sub-nav";
 import { useNotifications } from "@/hooks/use-notifications";
 import { useScrollThreshold } from "@/hooks/use-scroll-threshold";
 import { getNavItems, type NavItem } from "@/lib/layout/nav-items";
@@ -38,15 +34,13 @@ export function Navbar() {
 
   const isGuest      = useIsGuest();
   const isKnownDevice = useIsKnownDevice();
-  const { isCreator } = useIsCreator();
-  const notifications = useNotifications(!isGuest, isCreator);
+  const notifications = useNotifications(!isGuest);
   const setChipPos   = useTransitionStore((s) => s.setChipPos);
   const phase        = useTransitionStore((s) => s.phase);
   const chipBtnRef   = useRef<HTMLButtonElement>(null);
   const avatarRef    = useRef<HTMLSpanElement>(null);
   const prevPhase    = useRef(phase);
   const avatarCtrl   = useAnimation();
-  const reduceMotion = useReducedMotion();
   const isScrolled    = useScrollThreshold();
   // Sección del menú recién pulsada: se queda en blanco (sin el verde del cursor) hasta que el cursor salga de ella.
   const [pressedNavId, setPressedNavId] = useState<string | null>(null);
@@ -89,9 +83,7 @@ export function Navbar() {
 
   // ── Sliding pill ─────────────────────────────────────────────────────────
 
-  const isStudioNav = isCreator && pathname.startsWith("/mi-estudio");
   const navRef = useRef<HTMLElement>(null);
-  const { activeTab: studioTab, setActiveTab: setStudioTab } = useStudioTabStore();
 
   const handleSignOut = useCallback(async () => {
     setSigningOut(true);
@@ -106,12 +98,7 @@ export function Navbar() {
     router.refresh();
   }, [router, isGuest]);
 
-  const navItems = getNavItems(isCreator);
-
-  function handleStudioTabSelect(id: (typeof STUDIO_TABS)[number]["id"]) {
-    setStudioTab(id);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  }
+  const navItems = getNavItems();
 
   return (
     <header
@@ -241,7 +228,6 @@ export function Navbar() {
               avatarColor={avatarColor}
               avatarImageUrl={avatarImageUrl}
               avatarIconId={avatarIconId}
-              isCreator={isCreator}
               isSigningOut={signingOut}
               notifications={{ items: notifications.items, unread: notifications.unread, isLoaded: notifications.isLoaded, onMarkAllRead: () => void notifications.markAllRead() }}
               onSignOut={() => void handleSignOut()}
@@ -250,10 +236,6 @@ export function Navbar() {
           </DropdownMenu.Root>
         </div>
       </div>
-
-      {isStudioNav && (
-        <StudioTabsRow tabs={STUDIO_TABS} activeId={studioTab} onSelect={handleStudioTabSelect} />
-      )}
     </header>
   );
 }

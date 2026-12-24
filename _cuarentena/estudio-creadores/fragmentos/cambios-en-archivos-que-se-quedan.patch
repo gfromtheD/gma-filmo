@@ -1,0 +1,1612 @@
+diff --git a/.eslintrc.json b/.eslintrc.json
+index 3722418..df91a65 100644
+--- a/.eslintrc.json
++++ b/.eslintrc.json
+@@ -1,3 +1,4 @@
+ {
+-  "extends": ["next/core-web-vitals", "next/typescript"]
++  "extends": ["next/core-web-vitals", "next/typescript"],
++  "ignorePatterns": ["_cuarentena/"]
+ }
+diff --git a/app/(legal)/terminos/page.tsx b/app/(legal)/terminos/page.tsx
+index d4ce5cf..4d79a61 100644
+--- a/app/(legal)/terminos/page.tsx
++++ b/app/(legal)/terminos/page.tsx
+@@ -17,7 +17,7 @@ export default function TerminosPage() {
+           Condiciones de uso
+         </h1>
+         <p style={{ marginTop: 16, fontSize: 13, color: "#585858" }}>
+-          Última actualización: junio de 2026
++          Última actualización: diciembre de 2026
+         </p>
+       </div>
+ 
+@@ -35,16 +35,16 @@ export default function TerminosPage() {
+         <Section title="1. Qué es Manzoo">
+           Manzoo es un servicio de distribución y descubrimiento de cine independiente. No producimos
+           contenido, no vendemos licencias y no obtenemos ningún beneficio económico de la plataforma.
+-          Somos un espacio: facilitamos que los creadores suban su obra y que el público la encuentre y
+-          disfrute de forma completamente gratuita.
++          Somos un espacio: acercamos la obra de creadores independientes a un público que puede
++          disfrutarla de forma completamente gratuita.
+         </Section>
+ 
+         <Section title="2. Quién puede usar la plataforma">
+           Cualquier persona puede registrarse como espectador y acceder a todo el contenido sin coste.
+-          Los creadores que deseen publicar su obra deben completar el proceso de registro como creador,
+-          que incluye facilitar información básica sobre su estudio o proyecto y aceptar expresamente estas
+-          condiciones. El registro implica que el creador confirma que tiene los derechos necesarios sobre
+-          lo que va a publicar.
++          Por ahora la publicación de obras nuevas por parte de los creadores está en pausa: no es posible
++          darse de alta como creador ni subir contenido. Las obras ya publicadas siguen disponibles, y lo
++          que dicen los apartados 3 a 7 sobre ellas y sobre sus creadores se sigue aplicando. Al registrarse,
++          cada creador confirmó que tenía los derechos necesarios sobre lo que publicó.
+         </Section>
+ 
+         <Section title="3. Responsabilidad del creador sobre el contenido">
+@@ -67,8 +67,8 @@ export default function TerminosPage() {
+           Si quieres que tu obra llegue a más gente, puedes autorizar que Manzoo use fragmentos o
+           clips de tu contenido en nuestras redes sociales oficiales con fines promocionales —siempre
+           mencionando tu autoría. Esta autorización es completamente voluntaria, no forma parte de las
+-          condiciones de uso generales y puedes revocarla en cualquier momento desde la configuración de
+-          tu perfil de creador o escribiéndonos directamente.
++          condiciones de uso generales y puedes revocarla en cualquier momento escribiéndonos
++          directamente.
+         </Section>
+ 
+         <Section title="6. Contenido prohibido y moderación">
+diff --git a/app/api/comments/route.ts b/app/api/comments/route.ts
+index 183a669..f680650 100644
+--- a/app/api/comments/route.ts
++++ b/app/api/comments/route.ts
+@@ -1,6 +1,6 @@
+ import { NextResponse } from "next/server";
+ import {
+-  attachAuthors, attachReplyTargets, canCreatorAct, checkParent, checkReplyTarget, flagCreator, groupThreads, parseCommentBody, parsePatchBody,
++  attachAuthors, attachReplyTargets, checkParent, checkReplyTarget, flagCreator, groupThreads, parseCommentBody, parsePatchBody,
+   type ParentRow, type ReplyTargetRow,
+ } from "@/lib/comments/validation";
+ import { loadAuthors } from "@/lib/profiles/author-lookup";
+@@ -52,7 +52,8 @@ export async function GET(request: Request) {
+   const authors = await loadAuthors(rows);
+   const creatorUserId = await creatorOf(peliculaId);
+ 
+-  const viewerIsCreator = creatorUserId !== null && creatorUserId === userId;
++  // El rol de creador está en pausa: nadie modera ni fija comentarios (ver _cuarentena/estudio-creadores).
++  const viewerIsCreator = false;
+   // Cada mención muestra el nombre ACTUAL del autor mencionado (no un texto guardado que puede quedar viejo).
+   const flagged = attachReplyTargets(flagCreator(attachAuthors(rows, authors), creatorUserId)).map((row) => ({ ...row, viewer_is_creator: viewerIsCreator }));
+   return NextResponse.json(groupThreads(flagged));
+@@ -211,26 +212,8 @@ export async function PATCH(request: Request) {
+     return NextResponse.json({ ok: true, content: patch.content, edited_at: editedAt });
+   }
+ 
+-  // Acciones del creador del título.
+-  if ((await creatorOf(target.pelicula_id)) !== userId) return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+-  if (!canCreatorAct(target, target.pelicula_id, patch.action)) return NextResponse.json({ ok: false, error: "invalid_action" }, { status: 400 });
+-
+-  let error: { code?: string; message: string } | null = null;
+-  if (patch.action === "pin") {
+-    // Solo hay un comentario fijado por obra: se quita el anterior.
+-    await admin.from("comments").update({ pinned_at: null }).eq("pelicula_id", target.pelicula_id).not("pinned_at", "is", null);
+-    ({ error } = await admin.from("comments").update({ pinned_at: new Date().toISOString() }).eq("id", target.id));
+-  } else if (patch.action === "unpin") {
+-    ({ error } = await admin.from("comments").update({ pinned_at: null }).eq("id", target.id));
+-  } else {
+-    ({ error } = await admin.from("comments").update({ creator_hearted: patch.action === "heart" }).eq("id", target.id));
+-  }
+-  if (isMissingColumn(error?.code)) return NextResponse.json({ ok: false, error: "feature_unavailable" }, { status: 503 });
+-  if (error) {
+-    console.error("[api/comments PATCH action]", error.code, error.message);
+-    return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 });
+-  }
+-  return NextResponse.json({ ok: true });
++  // Acciones del creador del título (fijar, dar corazón): el rol de creador está en pausa (ver _cuarentena/estudio-creadores).
++  return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+ }
+ 
+ /**
+diff --git a/app/api/extras/route.ts b/app/api/extras/route.ts
+index 6f3c2ae..dc481a1 100644
+--- a/app/api/extras/route.ts
++++ b/app/api/extras/route.ts
+@@ -1,20 +1,14 @@
+ import { NextResponse } from "next/server";
+-import { revalidateTag } from "next/cache";
+ import { z } from "zod";
+-import { getUserId } from "@/lib/api/auth";
+ import { rateLimit } from "@/lib/api/rate-limit";
+-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+-import { EXTRA_COLUMNS, fetchPublishedExtras } from "@/lib/extras/queries";
+-import { EXTRAS_MAX_PER_TITLE, ExtraInputSchema, inferMediaType, rowToExtra, type ExtraRow } from "@/lib/extras/extras";
++import { fetchPublishedExtras } from "@/lib/extras/queries";
++
++/*
++ * Solo lectura. Crear, editar y borrar extras era cosa del creador de la obra (Mi Estudio), hoy en cuarentena: la ruta
++ * completa, con POST, PATCH y DELETE, está en _cuarentena/estudio-creadores/app/api/extras/route.ts.
++ */
+ 
+ const PeliculaIdSchema = z.coerce.number().int().positive();
+-const CreateSchema = ExtraInputSchema.extend({ peliculaId: z.number().int().positive() });
+-const UpdateSchema = ExtraInputSchema.partial().extend({
+-  id: z.number().int().positive(),
+-  status: z.enum(["published", "draft", "hidden"]).optional(),
+-  sortOrder: z.number().int().min(0).max(1_000_000).optional(),
+-});
+-const DeleteSchema = z.object({ id: z.number().int().positive() });
+ 
+ function clientIp(request: Request): string {
+   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anon";
+@@ -30,152 +24,3 @@ export async function GET(request: Request) {
+ 
+   return NextResponse.json({ extras: await fetchPublishedExtras(parsed.data) });
+ }
+-
+-/** ¿Es `userId` el creador del título? */
+-async function ownsPelicula(peliculaId: number, userId: string): Promise<boolean> {
+-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-  const { data } = await (getSupabaseAdminClient() as any)
+-    .from("peliculas")
+-    .select("creator_user_id")
+-    .eq("id", peliculaId)
+-    .maybeSingle();
+-  return (data as { creator_user_id: string | null } | null)?.creator_user_id === userId;
+-}
+-
+-async function extraPeliculaId(extraId: number): Promise<number | null> {
+-  const { data } = await getSupabaseAdminClient()
+-    .from("pelicula_extras")
+-    .select("pelicula_id")
+-    .eq("id", extraId)
+-    .maybeSingle();
+-  return data?.pelicula_id ?? null;
+-}
+-
+-type Authorized = { readonly userId: string } | { readonly response: NextResponse };
+-
+-async function authorize(request: Request): Promise<Authorized> {
+-  const userId = await getUserId(request);
+-  if (!userId) return { response: NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 }) };
+-  if (!rateLimit(`${userId}/extras/write`, 30)) {
+-    return { response: NextResponse.json({ ok: false, error: "Too many requests" }, { status: 429 }) };
+-  }
+-  return { userId };
+-}
+-
+-/** Comprueba que el extra existe y es de un título del usuario. */
+-async function authorizeExtra(extraId: number, userId: string): Promise<NextResponse | null> {
+-  const peliculaId = await extraPeliculaId(extraId);
+-  if (peliculaId === null) return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
+-  if (!(await ownsPelicula(peliculaId, userId))) {
+-    return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+-  }
+-  return null;
+-}
+-
+-export async function POST(request: Request) {
+-  const auth = await authorize(request);
+-  if ("response" in auth) return auth.response;
+-
+-  const parsed = CreateSchema.safeParse(await request.json().catch(() => null));
+-  if (!parsed.success) return NextResponse.json({ ok: false, error: "Invalid input" }, { status: 400 });
+-  const input = parsed.data;
+-
+-  if (!(await ownsPelicula(input.peliculaId, auth.userId))) {
+-    return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+-  }
+-
+-  const supabase = getSupabaseAdminClient();
+-  const { count: existing } = await supabase
+-    .from("pelicula_extras")
+-    .select("id", { count: "exact", head: true })
+-    .eq("pelicula_id", input.peliculaId);
+-  if ((existing ?? 0) >= EXTRAS_MAX_PER_TITLE) {
+-    return NextResponse.json({ ok: false, error: "Too many extras" }, { status: 409 });
+-  }
+-  const { data: last } = await supabase
+-    .from("pelicula_extras")
+-    .select("sort_order")
+-    .eq("pelicula_id", input.peliculaId)
+-    .order("sort_order", { ascending: false })
+-    .limit(1)
+-    .maybeSingle();
+-
+-  const { data, error } = await supabase
+-    .from("pelicula_extras")
+-    .insert({
+-      pelicula_id: input.peliculaId,
+-      title: input.title,
+-      description: input.description || null,
+-      kind: input.kind,
+-      provider: input.provider,
+-      video_url: input.videoUrl,
+-      media_type: input.mediaType ?? inferMediaType(input.videoUrl),
+-      media_ref: input.mediaRef || null,
+-      poster_url: input.posterUrl || null,
+-      duration_seconds: input.durationSeconds ?? null,
+-      file_size_bytes: input.fileSizeBytes ?? null,
+-      sort_order: (last?.sort_order ?? -1) + 1,
+-      created_by: auth.userId,
+-    })
+-    .select(EXTRA_COLUMNS)
+-    .single();
+-
+-  if (error || !data) {
+-    console.error("[api/extras POST]", error?.code, error?.message);
+-    return NextResponse.json({ ok: false, error: "Could not save" }, { status: 500 });
+-  }
+-  revalidateTag("extras");
+-  return NextResponse.json({ ok: true, extra: rowToExtra(data as ExtraRow) }, { status: 201 });
+-}
+-
+-export async function PATCH(request: Request) {
+-  const auth = await authorize(request);
+-  if ("response" in auth) return auth.response;
+-
+-  const parsed = UpdateSchema.safeParse(await request.json().catch(() => null));
+-  if (!parsed.success) return NextResponse.json({ ok: false, error: "Invalid input" }, { status: 400 });
+-  const { id, ...changes } = parsed.data;
+-
+-  const denied = await authorizeExtra(id, auth.userId);
+-  if (denied) return denied;
+-
+-  const patch = {
+-    ...(changes.title !== undefined && { title: changes.title }),
+-    ...(changes.description !== undefined && { description: changes.description || null }),
+-    ...(changes.kind !== undefined && { kind: changes.kind }),
+-    ...(changes.videoUrl !== undefined && { video_url: changes.videoUrl, media_type: changes.mediaType ?? inferMediaType(changes.videoUrl) }),
+-    ...(changes.videoUrl === undefined && changes.mediaType !== undefined && { media_type: changes.mediaType }),
+-    ...(changes.posterUrl !== undefined && { poster_url: changes.posterUrl || null }),
+-    ...(changes.durationSeconds !== undefined && { duration_seconds: changes.durationSeconds }),
+-    ...(changes.status !== undefined && { status: changes.status }),
+-    ...(changes.sortOrder !== undefined && { sort_order: changes.sortOrder }),
+-    updated_at: new Date().toISOString(),
+-  };
+-
+-  const { error } = await getSupabaseAdminClient().from("pelicula_extras").update(patch).eq("id", id);
+-  if (error) {
+-    console.error("[api/extras PATCH]", error.code, error.message);
+-    return NextResponse.json({ ok: false, error: "Could not save" }, { status: 500 });
+-  }
+-  revalidateTag("extras");
+-  return NextResponse.json({ ok: true });
+-}
+-
+-export async function DELETE(request: Request) {
+-  const auth = await authorize(request);
+-  if ("response" in auth) return auth.response;
+-
+-  const parsed = DeleteSchema.safeParse(await request.json().catch(() => null));
+-  if (!parsed.success) return NextResponse.json({ ok: false, error: "Invalid input" }, { status: 400 });
+-
+-  const denied = await authorizeExtra(parsed.data.id, auth.userId);
+-  if (denied) return denied;
+-
+-  const { error } = await getSupabaseAdminClient().from("pelicula_extras").delete().eq("id", parsed.data.id);
+-  if (error) {
+-    console.error("[api/extras DELETE]", error.code, error.message);
+-    return NextResponse.json({ ok: false, error: "Could not delete" }, { status: 500 });
+-  }
+-  revalidateTag("extras");
+-  return NextResponse.json({ ok: true });
+-}
+diff --git a/app/api/ratings/route.ts b/app/api/ratings/route.ts
+index fab3d45..f5f22ce 100644
+--- a/app/api/ratings/route.ts
++++ b/app/api/ratings/route.ts
+@@ -4,7 +4,6 @@ import { z } from "zod";
+ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+ import { getUserId } from "@/lib/api/auth";
+ import { rateLimit } from "@/lib/api/rate-limit";
+-import { notifyRating } from "@/lib/notifications/server";
+ 
+ const PostSchema = z.object({
+   peliculaId: z.number().int().positive(),
+@@ -72,7 +71,6 @@ export async function POST(request: Request) {
+     return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+   }
+   revalidateTag("ratings"); // la nota media del catálogo se recalcula al momento, sin esperar a la caché
+-  await notifyRating({ peliculaId, raterUserId: userId, raterProfileId: profileId, stars: score });
+   return NextResponse.json({ ok: true });
+ }
+ 
+diff --git a/app/auth/callback/route.ts b/app/auth/callback/route.ts
+index 4ad845f..a23eb27 100644
+--- a/app/auth/callback/route.ts
++++ b/app/auth/callback/route.ts
+@@ -39,7 +39,6 @@ export async function GET(request: NextRequest) {
+       },
+     );
+ 
+-    const isCreatorOAuth = cookieStore.getAll().some((c) => c.name === "gma_creator_pending");
+ 
+     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+ 
+@@ -70,40 +69,10 @@ export async function GET(request: NextRequest) {
+         ? (resolvedName && !hasRealName(existing.display_name) ? resolvedName : existing.display_name)
+         : resolvedName;
+ 
+-      // ── Check creator status (single source of truth) ───────────────────────
+-      // A user IS a creator if they have a creator_profiles row with studio_name set.
+-      const { data: creatorRow } = await supabase
+-        .from("creator_profiles")
+-        .select("user_id, studio_name")
+-        .eq("user_id", data.user.id)
+-        .maybeSingle();
+-
+-      const isConfirmedCreator = !!(creatorRow?.studio_name);
+-
+-      // ── Routing decision ────────────────────────────────────────────────────
+-      //
+-      // Priority order:
+-      //   1. Creator OAuth + no studio yet → fill out creator form
+-      //   2. Everyone else (viewer or creator who is already registered) → the normal flow: perfiles/inicio, or
+-      //      configurar-perfil if there is no name yet. A returning creator is NOT sent to Mi Estudio: they reach it
+-      //      from the account menu when they want it.
+-
+-      let destination: string;
+-
+-      if (isCreatorOAuth && !isConfirmedCreator) {
+-        // New creator OAuth: go set up creator profile
+-        destination = "/configurar-perfil-creador";
+-        // Mark that this session is mid-creator-onboarding so middleware can
+-        // block navigation away from the form until it's submitted or cancelled.
+-        pendingCookies.push({
+-          name: "gma_creator_setup",
+-          value: "1",
+-          options: { path: "/", maxAge: 600, sameSite: "lax" as const },
+-        });
+-      } else {
+-        const needsSetup = !hasRealName(finalName);
+-        destination = needsSetup ? "/configurar-perfil" : next;
+-      }
++      // Todo el mundo entra por el flujo normal: perfiles/inicio, o configurar-perfil si aún no hay nombre. (El alta de
++      // creadores está en cuarentena: _cuarentena/estudio-creadores.)
++      const needsSetup = !hasRealName(finalName);
++      const destination = needsSetup ? "/configurar-perfil" : next;
+ 
+       const response = NextResponse.redirect(`${origin}${destination}`);
+       pendingCookies.forEach(({ name, value, options }) =>
+diff --git a/app/globals.css b/app/globals.css
+index f5b6aad..35890e3 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -1,4 +1,6 @@
+ @import "tailwindcss";
++/* El código en cuarentena (_cuarentena/) no forma parte de la web: Tailwind no lo lee. */
++@source not "../_cuarentena";
+ @import "tw-animate-css";
+ @import "shadcn/tailwind.css";
+ 
+diff --git a/components/features/comments/comment-moderation-menu.tsx b/components/features/comments/comment-moderation-menu.tsx
+index ec76987..83a5f68 100644
+--- a/components/features/comments/comment-moderation-menu.tsx
++++ b/components/features/comments/comment-moderation-menu.tsx
+@@ -3,55 +3,30 @@
+ import { useState } from "react";
+ import { DropdownMenu } from "radix-ui";
+ import { MoreHoriz } from "@/components/ui/icons";
+-import { moderateComment, reportComment } from "@/lib/comments/client";
++import { reportComment } from "@/lib/comments/client";
+ 
+ type Status = "idle" | "busy" | "reported" | "failed";
+ 
+ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-sm";
+ 
+ /**
+- * «⋯» de un comentario ajeno: cualquier persona con sesión puede denunciarlo; el creador de la obra puede además ocultarlo.
++ * «⋯» de un comentario ajeno: cualquier persona con sesión puede denunciarlo. (Ocultarlo era cosa del creador de la obra,
++ * hoy en cuarentena: ver _cuarentena/estudio-creadores.)
+  * No sale en comentarios propios ni para invitados.
+  */
+-export function CommentModerationMenu({ commentId, canReport, canHide, onHidden }: {
++export function CommentModerationMenu({ commentId, canReport }: {
+   readonly commentId: number;
+   readonly canReport: boolean;
+-  readonly canHide: boolean;
+-  /** El comentario se ha ocultado: la lista lo quita. */
+-  readonly onHidden: () => void;
+ }) {
+   const [status, setStatus] = useState<Status>("idle");
+-  const [isConfirmingHide, setIsConfirmingHide] = useState(false);
+ 
+-  if (!canReport && !canHide) return null;
++  if (!canReport) return null;
+ 
+   async function handleReport() {
+     setStatus("busy");
+     setStatus((await reportComment(commentId)) ? "reported" : "failed");
+   }
+ 
+-  async function handleHide() {
+-    setStatus("busy");
+-    if (await moderateComment({ commentId, action: "hide" })) {
+-      onHidden();
+-      return;
+-    }
+-    setStatus("failed");
+-    setIsConfirmingHide(false);
+-  }
+-
+-  if (isConfirmingHide) {
+-    return (
+-      <span className="flex items-center gap-3 text-[0.8125rem] font-bold">
+-        <span className="text-white">¿Ocultar este comentario?</span>
+-        <button type="button" onClick={() => void handleHide()} disabled={status === "busy"} className={`text-red-300 hover:underline disabled:opacity-50 ${FOCUS}`}>
+-          {status === "busy" ? "Ocultando…" : "Sí, ocultar"}
+-        </button>
+-        <button type="button" onClick={() => setIsConfirmingHide(false)} className={`text-[#BBBBBB] hover:text-white ${FOCUS}`}>Cancelar</button>
+-      </span>
+-    );
+-  }
+-
+   return (
+     <span className="flex items-center gap-2">
+       <DropdownMenu.Root>
+@@ -62,16 +37,9 @@ export function CommentModerationMenu({ commentId, canReport, canHide, onHidden
+         </DropdownMenu.Trigger>
+         <DropdownMenu.Portal>
+           <DropdownMenu.Content align="start" sideOffset={4} className="z-[210] min-w-[12.5rem] rounded-[0.5rem] bg-gma-border p-1.5 shadow-[0_1.125rem_3rem_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/10">
+-            {canReport && (
+-              <DropdownMenu.Item onSelect={() => void handleReport()} className="flex min-h-10 cursor-pointer items-center rounded-[0.375rem] px-3 text-[0.875rem] font-medium text-white outline-none data-[highlighted]:bg-white/10">
+-                Denunciar
+-              </DropdownMenu.Item>
+-            )}
+-            {canHide && (
+-              <DropdownMenu.Item onSelect={() => setIsConfirmingHide(true)} className="flex min-h-10 cursor-pointer items-center rounded-[0.375rem] px-3 text-[0.875rem] font-medium text-red-300 outline-none data-[highlighted]:bg-white/10">
+-                Ocultar comentario
+-              </DropdownMenu.Item>
+-            )}
++            <DropdownMenu.Item onSelect={() => void handleReport()} className="flex min-h-10 cursor-pointer items-center rounded-[0.375rem] px-3 text-[0.875rem] font-medium text-white outline-none data-[highlighted]:bg-white/10">
++              Denunciar
++            </DropdownMenu.Item>
+           </DropdownMenu.Content>
+         </DropdownMenu.Portal>
+       </DropdownMenu.Root>
+diff --git a/components/features/comments/comments-block.tsx b/components/features/comments/comments-block.tsx
+index 7b38e73..6d34238 100644
+--- a/components/features/comments/comments-block.tsx
++++ b/components/features/comments/comments-block.tsx
+@@ -315,8 +315,6 @@ function CommentCard({
+   currentUserId,
+   onReplyAdded,
+   onDeleted,
+-  onPinChange,
+-  viewerIsCreator,
+   durationSeconds,
+   highlightId,
+   threadId,
+@@ -332,8 +330,6 @@ function CommentCard({
+   currentUserId: string | null;
+   onReplyAdded:  (parentId: number, reply: Comment) => void;
+   onDeleted:     (comment: Comment) => void;
+-  onPinChange:   (commentId: number, pinned: boolean) => void;
+-  viewerIsCreator: boolean;
+   durationSeconds: number | null;
+   highlightId:   number | null;
+ }) {
+@@ -354,8 +350,7 @@ function CommentCard({
+   const [draft, setDraft]         = useState(comment.content);
+   const [isSaving, setIsSaving]   = useState(false);
+   const [editError, setEditError] = useState<string | null>(null);
+-  const [hearted, setHearted]     = useState(Boolean(comment.creator_hearted));
+-  const [creatorError, setCreatorError] = useState<string | null>(null);
++  const hearted = Boolean(comment.creator_hearted);
+   const pinned = Boolean(comment.pinned_at);
+ 
+   async function handleSaveEdit() {
+@@ -371,17 +366,6 @@ function CommentCard({
+     setIsEditing(false);
+   }
+ 
+-  async function handleCreatorAction(action: "pin" | "unpin" | "heart" | "unheart") {
+-    setCreatorError(null);
+-    const result = await patchComment({ commentId: comment.id, action });
+-    if (!result.ok) {
+-      setCreatorError(result.error === "feature_unavailable" ? "Esta función aún no está disponible." : "No se pudo completar la acción.");
+-      return;
+-    }
+-    if (action === "heart" || action === "unheart") setHearted(action === "heart");
+-    else onPinChange(comment.id, action === "pin");
+-  }
+-
+   async function handleLike() {
+     if (!currentUserId) return;
+     const newLiked = !liked;
+@@ -565,34 +549,9 @@ function CommentCard({
+             </button>
+           )}
+ 
+-          {viewerIsCreator && (
+-            <>
+-              <button
+-                type="button"
+-                onClick={() => void handleCreatorAction(hearted ? "unheart" : "heart")}
+-                aria-pressed={hearted}
+-                className={`text-[0.8125rem] font-bold transition-colors ${FOCUS} ${hearted ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
+-              >
+-                {hearted ? "Quitar corazón" : "Dar corazón"}
+-              </button>
+-              {!isReply && (
+-                <button
+-                  type="button"
+-                  onClick={() => void handleCreatorAction(pinned ? "unpin" : "pin")}
+-                  aria-pressed={pinned}
+-                  className={`text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
+-                >
+-                  {pinned ? "Quitar fijado" : "Fijar"}
+-                </button>
+-              )}
+-            </>
+-          )}
+-
+           <CommentModerationMenu
+             commentId={comment.id}
+             canReport={Boolean(currentUserId) && !isGuest && !isOwn}
+-            canHide={viewerIsCreator && !isOwn}
+-            onHidden={() => onDeleted(comment)}
+           />
+ 
+           {isOwn && (
+@@ -628,10 +587,6 @@ function CommentCard({
+           )}
+         </div>
+ 
+-        {creatorError && (
+-          <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{creatorError}</p>
+-        )}
+-
+         {deleteError && (
+           <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{deleteError}</p>
+         )}
+@@ -690,8 +645,6 @@ function CommentCard({
+                   setRepliesShown((n) => Math.max(n, replyCount + 1));
+                 }}
+                 onDeleted={onDeleted}
+-                onPinChange={onPinChange}
+-                viewerIsCreator={viewerIsCreator}
+                 durationSeconds={durationSeconds}
+                 highlightId={highlightId}
+                 threadId={comment.id}
+@@ -777,11 +730,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [loading]);
+ 
+-  function handlePinChange(commentId: number, pinned: boolean) {
+-    const now = new Date().toISOString();
+-    setComments((prev) => prev.map((c) => ({ ...c, pinned_at: pinned && c.id === commentId ? now : null })));
+-  }
+-
+   function handleNewComment(comment: Comment) {
+     setComments((prev) => [comment, ...prev]);
+   }
+@@ -810,7 +758,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
+ 
+   const sorted = sortThreads(comments, sort);
+   const visible = sorted.slice(0, visibleCount);
+-  const viewerIsCreator = comments.some((c) => c.viewer_is_creator);
+ 
+   return (
+     <section className="mx-auto w-full max-w-[48rem]">
+@@ -869,8 +816,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
+               currentUserId={currentUserId}
+               onReplyAdded={handleReplyAdded}
+               onDeleted={handleDeleted}
+-              onPinChange={handlePinChange}
+-              viewerIsCreator={viewerIsCreator}
+               durationSeconds={durationSeconds}
+               highlightId={highlightId}
+             />
+diff --git a/components/features/profiles/profile-selector.tsx b/components/features/profiles/profile-selector.tsx
+index 732dfaf..340e820 100644
+--- a/components/features/profiles/profile-selector.tsx
++++ b/components/features/profiles/profile-selector.tsx
+@@ -22,7 +22,7 @@ const displayItalic: React.CSSProperties = {
+ export function ProfileSelector() {
+   const router      = useRouter();
+   const searchParams = useSearchParams();
+-  // Optional redirect after profile selection (e.g. ?next=/mi-estudio)
++  // Optional redirect after profile selection (e.g. ?next=/mi-espacio)
+   const nextUrl = searchParams.get("next") ?? "/inicio";
+ 
+   const profiles         = useProfileStore((s) => s.profiles);
+@@ -104,7 +104,6 @@ export function ProfileSelector() {
+         supabaseImageUrl={supabaseImageUrl}
+         supabaseIconId={supabaseIconId}
+         profiles={profiles}
+-        nextUrl={nextUrl}
+         onSelectSupabase={() => {
+           setActiveProfile({ id: "__supabase__", name: supabaseName ?? "" });
+           router.push(nextUrl);
+@@ -125,7 +124,7 @@ export function ProfileSelector() {
+ 
+ function ScreenA({
+   supabaseName, supabaseColor, supabaseImageUrl, supabaseIconId,
+-  profiles, nextUrl,
++  profiles,
+   onSelectSupabase, onSelectSub, onEditSupabase, onEditSub, onAddProfile,
+ }: {
+   supabaseName:     string | null;
+@@ -133,7 +132,6 @@ function ScreenA({
+   supabaseImageUrl: string;
+   supabaseIconId:   string;
+   profiles:         readonly Profile[];
+-  nextUrl:          string;
+   onSelectSupabase: () => void;
+   onSelectSub:      (profile: Profile) => void;
+   onEditSupabase:   () => void;
+@@ -145,7 +143,6 @@ function ScreenA({
+   const startExpand = useTransitionStore((s) => s.startExpand);
+   // Entrar a Mi Estudio se diferencia con la variante invertida (negro/verde)
+   // de la misma animación — solo aplica al perfil principal, nunca a sub-perfiles.
+-  const isCreatorEntry = nextUrl.startsWith("/mi-estudio");
+ 
+   // El círculo que se expande usa el color de fondo que el usuario eligió para el perfil.
+   const supabaseColorHex = supabaseColor.startsWith("#")
+@@ -196,7 +193,7 @@ function ScreenA({
+           {/* ── Primary Supabase profile ── */}
+           {supabaseName !== null && (
+             <ProfileCard
+-              onClick={(rect) => triggerNav(rect, onSelectSupabase, supabaseName ?? "", "__supabase__", supabaseColorHex, isCreatorEntry ? "creator" : "viewer")}
++              onClick={(rect) => triggerNav(rect, onSelectSupabase, supabaseName ?? "", "__supabase__", supabaseColorHex, "viewer")}
+               onEdit={onEditSupabase}
+               glowColor={supabaseColor}
+               label={supabaseName}
+diff --git a/components/features/settings/settings-screen.tsx b/components/features/settings/settings-screen.tsx
+index 92a08cd..cb470df 100644
+--- a/components/features/settings/settings-screen.tsx
++++ b/components/features/settings/settings-screen.tsx
+@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion
+ import Link from "next/link";
+ import { useRouter } from "next/navigation";
+ import { Lock, User } from "iconoir-react";
+-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
++import { useState, type FormEvent, type ReactNode } from "react";
+ import { LoginRequiredDialog } from "@/components/ui/login-required-dialog";
+ import { ProfileAvatar } from "@/components/ui/profile-avatar";
+ import { Segmented } from "@/components/ui/segmented";
+@@ -13,7 +13,6 @@ import { ProfileEditModal, type SubProfileValues } from "@/components/features/p
+ import { useUserProfile } from "@/hooks/use-user-profile";
+ import { useActiveProfileDisplay } from "@/hooks/use-active-profile-display";
+ import { useSettingsPrefs, type SubtitleBackground, type SubtitleSize } from "@/hooks/use-settings-prefs";
+-import { useIsCreator } from "@/hooks/use-is-creator";
+ import { useProgress } from "@/hooks/use-progress";
+ import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+ import { COLOR_VALUES, type AvatarColor } from "@/lib/data/profile-avatars";
+@@ -346,46 +345,6 @@ function DataExportRow() {
+   );
+ }
+ 
+-/** Solo creadores: avisos cuando valoran sus obras. Se guarda en su ficha, así vale en todos sus dispositivos. */
+-function CreatorNotificationsRow() {
+-  const [isEnabled, setIsEnabled] = useState<boolean | null>(null);
+-  const [feedback, setFeedback] = useState<Feedback>(null);
+-
+-  useEffect(() => {
+-    let cancelled = false;
+-    void (async () => {
+-      const supabase = getSupabaseBrowserClient();
+-      const { data: { user } } = await supabase.auth.getUser();
+-      if (!user) return;
+-      const { data, error } = await supabase.from("creator_profiles").select("notify_ratings").eq("user_id", user.id).maybeSingle();
+-      if (!cancelled && !error && data) setIsEnabled(data.notify_ratings);
+-    })();
+-    return () => { cancelled = true; };
+-  }, []);
+-
+-  async function handleChange(next: boolean) {
+-    setIsEnabled(next);
+-    setFeedback(null);
+-    const supabase = getSupabaseBrowserClient();
+-    const { data: { user } } = await supabase.auth.getUser();
+-    const { error } = user
+-      ? await supabase.from("creator_profiles").update({ notify_ratings: next }).eq("user_id", user.id)
+-      : { error: true };
+-    if (error) { setIsEnabled(!next); setFeedback({ text: "No se pudo guardar. Inténtalo de nuevo.", danger: true }); }
+-  }
+-
+-  if (isEnabled === null) return null; // cargando, o la preferencia aún no existe en la base de datos
+-  return (
+-    <Row title="Notificaciones" description="Te avisamos en el menú de tu cuenta cuando alguien valora una de tus obras.">
+-      <div className="flex items-center justify-between gap-4">
+-        <span className="text-[0.875rem] text-[#D0D0D0]">{isEnabled ? "Avisarme de las valoraciones" : "Sin avisos de valoraciones"}</span>
+-        <Switch label="Avisarme cuando valoren mis obras" checked={isEnabled} onChange={(v) => void handleChange(v)} />
+-      </div>
+-      <FeedbackText feedback={feedback} />
+-    </Row>
+-  );
+-}
+-
+ function SectionTitle({ children }: { readonly children: ReactNode }) {
+   return <h2 className="mt-3 px-1 text-[0.8438rem] font-semibold text-[#8A8A8A]">{children}</h2>;
+ }
+@@ -467,8 +426,7 @@ function GuestProfileCard({ onLocked }: { readonly onLocked: OnLocked }) {
+ }
+ 
+ /**
+- * Configuración: solo lo que de verdad funciona. El perfil activo; la cuenta (correo, contraseña y, para creadores,
+- * avisos de valoraciones); la reproducción (subtítulos y vistas previas); privacidad (historial, descarga de datos y
++ * Configuración: solo lo que de verdad funciona. El perfil activo; la cuenta (correo y contraseña); la reproducción (subtítulos y vistas previas); privacidad (historial, descarga de datos y
+  * sesiones) y, aparte, eliminar la cuenta.
+  */
+ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean }) {
+@@ -477,7 +435,6 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
+   const [lock, setLock] = useState<LockInfo | null>(null);
+   const profile = useUserProfile();
+   const { prefs, set } = useSettingsPrefs();
+-  const { isCreator } = useIsCreator();
+ 
+   const rise: Variants = reduceMotion
+     ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
+@@ -518,7 +475,6 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
+             </Row>
+           </>
+         )}
+-        {!isGuest && isCreator && <CreatorNotificationsRow />}
+       </motion.section>
+ 
+       <motion.div variants={rise}><SectionTitle>Reproducción</SectionTitle></motion.div>
+diff --git a/components/layout/app-shell.tsx b/components/layout/app-shell.tsx
+index 1916c14..eb8d6c6 100644
+--- a/components/layout/app-shell.tsx
++++ b/components/layout/app-shell.tsx
+@@ -1,7 +1,6 @@
+ import { Navbar } from "@/components/layout/navbar";
+ import { SiteAurora } from "@/components/layout/site-aurora";
+ import { SiteFooter } from "@/components/layout/site-footer";
+-import { UploadGuard } from "@/components/layout/upload-guard";
+ 
+ interface AppShellProps {
+   readonly children: React.ReactNode;
+@@ -16,7 +15,6 @@ export function AppShell({ children }: AppShellProps) {
+       {/* Pie de página (fuera de <main>, para que sea el «contentinfo» de la página). En páginas cortas se queda abajo
+           del todo. En el móvil la navegación es un panel lateral (MobileNavDrawer, en la cabecera): no hay barra que tape. */}
+       <SiteFooter insetClassName="pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)]" />
+-      <UploadGuard />
+     </div>
+   );
+ }
+diff --git a/components/layout/mobile-nav-drawer.tsx b/components/layout/mobile-nav-drawer.tsx
+index 42cd468..faf53b7 100644
+--- a/components/layout/mobile-nav-drawer.tsx
++++ b/components/layout/mobile-nav-drawer.tsx
+@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/
+ import { Dialog } from "radix-ui";
+ import { Menu, Xmark } from "@/components/ui/icons";
+ import { NavbarBrand } from "@/components/layout/navbar-parts/brand";
+-import { useIsCreator } from "@/hooks/use-is-creator";
+ import { useIsGuest } from "@/hooks/use-is-guest";
+ 
+ interface DrawerItem {
+@@ -57,7 +56,6 @@ export function MobileNavDrawer() {
+   const pathname = usePathname();
+   const reduceMotion = useReducedMotion();
+   const isGuest = useIsGuest();
+-  const { isCreator } = useIsCreator();
+ 
+   // Al cambiar de página (o al pasar a escritorio) el panel se cierra solo.
+   useEffect(() => { setOpen(false); }, [pathname]);
+@@ -72,7 +70,6 @@ export function MobileNavDrawer() {
+     isGuest
+       ? { id: "login", label: "Entrar", href: "/?login=1", match: [] }
+       : { id: "space", label: "Mi Espacio", href: "/mi-espacio", match: ["/mi-espacio", "/configuracion"] },
+-    ...(isCreator ? [{ id: "studio", label: "Mi Estudio", href: "/mi-estudio", match: ["/mi-estudio"] }] : []),
+     { id: "search", label: "Buscar", href: "/buscador", match: ["/buscador"] },
+   ];
+ 
+diff --git a/components/layout/navbar-parts/account-menu-content.tsx b/components/layout/navbar-parts/account-menu-content.tsx
+index bf76a57..33d70d4 100644
+--- a/components/layout/navbar-parts/account-menu-content.tsx
++++ b/components/layout/navbar-parts/account-menu-content.tsx
+@@ -2,7 +2,7 @@
+ 
+ import Link from "next/link";
+ import { DropdownMenu } from "radix-ui";
+-import { Bookmark, Dashboard, LogOut, NavArrowRight, OpenNewWindow, Settings, User } from "iconoir-react";
++import { Bookmark, LogOut, NavArrowRight, OpenNewWindow, Settings, User } from "iconoir-react";
+ import { UserAvatar } from "@/components/layout/navbar-parts/avatars";
+ import { NotificationsSubmenu } from "@/components/layout/navbar-parts/notifications-submenu";
+ import type { AppNotification } from "@/hooks/use-notifications";
+@@ -23,9 +23,8 @@ interface AccountMenuContentProps {
+   readonly avatarColor: string;
+   readonly avatarImageUrl?: string;
+   readonly avatarIconId?: string;
+-  readonly isCreator: boolean;
+   readonly isSigningOut: boolean;
+-  /** Avisos: respuestas a sus comentarios y, para creadores, valoraciones de sus obras. */
++  /** Avisos: respuestas a sus comentarios. */
+   readonly notifications: { readonly items: readonly AppNotification[]; readonly unread: number; readonly isLoaded: boolean; readonly onMarkAllRead: () => void };
+   readonly onSignOut: () => void;
+ }
+@@ -41,7 +40,6 @@ export function AccountMenuContent({
+   avatarColor,
+   avatarImageUrl,
+   avatarIconId,
+-  isCreator,
+   isSigningOut,
+   notifications,
+   onSignOut,
+@@ -112,17 +110,8 @@ export function AccountMenuContent({
+               <span>Mi lista</span>
+             </Link>
+           </DropdownMenu.Item>
+-          {isCreator && (
+-            // En escritorio Mi Estudio está en la barra superior; en móvil/tableta solo se llega desde aquí.
+-            <DropdownMenu.Item asChild>
+-              <Link href="/mi-estudio" className={`${ITEM_CLASS} lg:hidden`}>
+-                <Dashboard {...ICON_PROPS} />
+-                <span>Mi Estudio</span>
+-              </Link>
+-            </DropdownMenu.Item>
+-          )}
+           <NotificationsSubmenu
+-            items={notifications.items} unread={notifications.unread} isLoaded={notifications.isLoaded} isCreator={isCreator}
++            items={notifications.items} unread={notifications.unread} isLoaded={notifications.isLoaded}
+             itemClassName={ITEM_CLASS} onMarkAllRead={notifications.onMarkAllRead}
+           />
+           <DropdownMenu.Item asChild>
+diff --git a/components/layout/navbar-parts/notifications-submenu.tsx b/components/layout/navbar-parts/notifications-submenu.tsx
+index 816a9b8..4286b99 100644
+--- a/components/layout/navbar-parts/notifications-submenu.tsx
++++ b/components/layout/navbar-parts/notifications-submenu.tsx
+@@ -20,16 +20,15 @@ interface Props {
+   readonly items: readonly AppNotification[];
+   readonly unread: number;
+   readonly isLoaded: boolean;
+-  readonly isCreator: boolean;
+   readonly itemClassName: string;
+   readonly onMarkAllRead: () => void;
+ }
+ 
+ /**
+  * «Notificaciones» dentro del menú de cuenta: al pasar por encima (o pulsar, en móvil) se despliega al lado la lista
+- * de las últimas. Cada una lleva a las valoraciones de su obra; abajo, un acceso al Panel de Mi Estudio.
++ * de las últimas. Cada una lleva al comentario o la valoración de la obra.
+  */
+-export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemClassName, onMarkAllRead }: Props) {
++export function NotificationsSubmenu({ items, unread, isLoaded, itemClassName, onMarkAllRead }: Props) {
+   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+   useEffect(() => () => clearTimeout(timer.current), []);
+ 
+@@ -58,7 +57,7 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
+           {!isLoaded ? (
+             <p className="px-3 py-4 text-[0.8438rem] text-[#BBBBBB]">Cargando…</p>
+           ) : items.length === 0 ? (
+-            <p className="px-3 py-4 text-[0.8438rem] leading-5 text-[#BBBBBB]">{isCreator ? "Aún no tienes notificaciones. Te avisaremos aquí cuando valoren tus obras o respondan a tus comentarios." : "Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios."}</p>
++            <p className="px-3 py-4 text-[0.8438rem] leading-5 text-[#BBBBBB]">Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios.</p>
+           ) : (
+             <div className="max-h-[22.5rem] overflow-y-auto">
+               {items.map((n) => (
+@@ -81,14 +80,6 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
+             </div>
+           )}
+ 
+-          <DropdownMenu.Separator className="my-2 h-px bg-white/10" />
+-          {isCreator && (
+-          <DropdownMenu.Item asChild>
+-            <Link href="/mi-estudio" className="flex h-11 items-center rounded-[0.375rem] px-3 text-[0.875rem] font-semibold text-[#5FD39A] outline-none transition-colors data-[highlighted]:bg-white/10">
+-              Ver tu audiencia en Mi Estudio
+-            </Link>
+-          </DropdownMenu.Item>
+-          )}
+         </DropdownMenu.SubContent>
+       </DropdownMenu.Portal>
+     </DropdownMenu.Sub>
+diff --git a/components/layout/navbar.tsx b/components/layout/navbar.tsx
+index 4c6936f..d458d11 100644
+--- a/components/layout/navbar.tsx
++++ b/components/layout/navbar.tsx
+@@ -3,23 +3,19 @@
+ import Link from "next/link";
+ import { usePathname, useRouter } from "next/navigation";
+ import { useState, useRef, useEffect, useCallback } from "react";
+-import { motion, useAnimation, AnimatePresence, useReducedMotion } from "motion/react";
++import { motion, useAnimation, AnimatePresence } from "motion/react";
+ import { DropdownMenu } from "radix-ui";
+ import { UserAvatar, GuestAvatarIcon } from "@/components/layout/navbar-parts/avatars";
+ import { NavbarBrand } from "@/components/layout/navbar-parts/brand";
+ import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
+ import { AccountMenuContent } from "@/components/layout/navbar-parts/account-menu-content";
+-import { StudioTabsRow } from "@/components/layout/navbar-parts/studio-tabs-row";
+ import { GmaIcon } from "@/components/ui/gma-icon";
+ import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+ import { useUserProfile } from "@/hooks/use-user-profile";
+ import { useActiveProfileDisplay } from "@/hooks/use-active-profile-display";
+ import { useIsGuest } from "@/hooks/use-is-guest";
+ import { useIsKnownDevice } from "@/hooks/use-is-known-device";
+-import { useIsCreator } from "@/hooks/use-is-creator";
+ import { useTransitionStore } from "@/store/use-transition-store";
+-import { useStudioTabStore } from "@/store/use-studio-tab-store";
+-import { STUDIO_TABS } from "@/components/features/studio/studio-sub-nav";
+ import { useNotifications } from "@/hooks/use-notifications";
+ import { useScrollThreshold } from "@/hooks/use-scroll-threshold";
+ import { getNavItems, type NavItem } from "@/lib/layout/nav-items";
+@@ -38,15 +34,13 @@ export function Navbar() {
+ 
+   const isGuest      = useIsGuest();
+   const isKnownDevice = useIsKnownDevice();
+-  const { isCreator } = useIsCreator();
+-  const notifications = useNotifications(!isGuest, isCreator);
++  const notifications = useNotifications(!isGuest);
+   const setChipPos   = useTransitionStore((s) => s.setChipPos);
+   const phase        = useTransitionStore((s) => s.phase);
+   const chipBtnRef   = useRef<HTMLButtonElement>(null);
+   const avatarRef    = useRef<HTMLSpanElement>(null);
+   const prevPhase    = useRef(phase);
+   const avatarCtrl   = useAnimation();
+-  const reduceMotion = useReducedMotion();
+   const isScrolled    = useScrollThreshold();
+   // Sección del menú recién pulsada: se queda en blanco (sin el verde del cursor) hasta que el cursor salga de ella.
+   const [pressedNavId, setPressedNavId] = useState<string | null>(null);
+@@ -89,9 +83,7 @@ export function Navbar() {
+ 
+   // ── Sliding pill ─────────────────────────────────────────────────────────
+ 
+-  const isStudioNav = isCreator && pathname.startsWith("/mi-estudio");
+   const navRef = useRef<HTMLElement>(null);
+-  const { activeTab: studioTab, setActiveTab: setStudioTab } = useStudioTabStore();
+ 
+   const handleSignOut = useCallback(async () => {
+     setSigningOut(true);
+@@ -106,12 +98,7 @@ export function Navbar() {
+     router.refresh();
+   }, [router, isGuest]);
+ 
+-  const navItems = getNavItems(isCreator);
+-
+-  function handleStudioTabSelect(id: (typeof STUDIO_TABS)[number]["id"]) {
+-    setStudioTab(id);
+-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+-  }
++  const navItems = getNavItems();
+ 
+   return (
+     <header
+@@ -241,7 +228,6 @@ export function Navbar() {
+               avatarColor={avatarColor}
+               avatarImageUrl={avatarImageUrl}
+               avatarIconId={avatarIconId}
+-              isCreator={isCreator}
+               isSigningOut={signingOut}
+               notifications={{ items: notifications.items, unread: notifications.unread, isLoaded: notifications.isLoaded, onMarkAllRead: () => void notifications.markAllRead() }}
+               onSignOut={() => void handleSignOut()}
+@@ -250,10 +236,6 @@ export function Navbar() {
+           </DropdownMenu.Root>
+         </div>
+       </div>
+-
+-      {isStudioNav && (
+-        <StudioTabsRow tabs={STUDIO_TABS} activeId={studioTab} onSelect={handleStudioTabSelect} />
+-      )}
+     </header>
+   );
+ }
+diff --git a/components/ui/auth-shared.tsx b/components/ui/auth-shared.tsx
+index 1b2e0ec..ef38691 100644
+--- a/components/ui/auth-shared.tsx
++++ b/components/ui/auth-shared.tsx
+@@ -1,4 +1,4 @@
+-/** Piezas comunes de las tarjetas de acceso (iniciar sesión, registrarse, registrarse como creador). */
++/** Piezas comunes de las tarjetas de acceso (iniciar sesión y registrarse). */
+ 
+ export function GoogleIcon() {
+   return (
+diff --git a/components/ui/landing-faq.tsx b/components/ui/landing-faq.tsx
+index 61e2cad..507fd9d 100644
+--- a/components/ui/landing-faq.tsx
++++ b/components/ui/landing-faq.tsx
+@@ -12,10 +12,6 @@ const FAQ_ITEMS: readonly { readonly q: string; readonly a: string }[] = [
+     q: "¿Es gratis?",
+     a: "Sí, del todo. Puedes ver el catálogo entero sin pagar nada, con cuenta o como invitado.",
+   },
+-  {
+-    q: "¿Puedo subir mis propios cortos o películas?",
+-    a: "Sí. Regístrate como creador y sube tu obra desde Mi Estudio: ficha, cartel, tráiler y la película, todo gestionado por ti.",
+-  },
+   {
+     q: "¿Qué datos pedís al registrarme?",
+     a: "Lo mínimo: un correo (o tu cuenta de Google) y una contraseña. Puedes entrar como invitado sin dar ningún dato.",
+diff --git a/components/ui/landing-hero.tsx b/components/ui/landing-hero.tsx
+index d23d7a8..f1d5876 100644
+--- a/components/ui/landing-hero.tsx
++++ b/components/ui/landing-hero.tsx
+@@ -8,7 +8,6 @@ import { TextRotate } from "@/components/ui/text-rotate";
+ import CylinderTunnelGallery from "@/components/ui/cylinder-tunnel-gallery";
+ import { LoginCard } from "@/components/ui/login-card";
+ import { RegisterCard } from "@/components/ui/register-card";
+-import { CreatorRegisterCard } from "@/components/ui/creator-register-card";
+ import { LandingPreviewRow } from "@/components/ui/landing-preview-row";
+ import { LandingMessageBand } from "@/components/ui/landing-message-band";
+ import { LandingStory } from "@/components/ui/landing-story";
+@@ -19,14 +18,13 @@ import { SiteAurora } from "@/components/layout/site-aurora";
+ import { enterAsGuest } from "@/lib/auth/guest-access";
+ import type { MovieMedia } from "@/types/catalog";
+ 
+-type WelcomeView = "hero" | "login" | "register" | "creator-register";
++type WelcomeView = "hero" | "login" | "register";
+ type AuthView = Exclude<WelcomeView, "hero">;
+ 
+ /** Cada pantalla de acceso se anuncia con su propio título (ocupa el lugar del titular de la bienvenida). */
+ const AUTH_COPY: Record<AuthView, { readonly title: string; readonly subtitle: string }> = {
+   login: { title: "Bienvenido de nuevo", subtitle: "Inicia sesión para seguir donde lo dejaste." },
+   register: { title: "Bienvenido", subtitle: "Crea tu cuenta gratis y guarda tu lista." },
+-  "creator-register": { title: "Únete como creador", subtitle: "Comparte tu obra con la comunidad." },
+ };
+ 
+ /**
+@@ -50,7 +48,6 @@ function EnterLabel({ loading }: { readonly loading: boolean }) {
+ /** El «Ver gratis» del banner de largometrajes: más grande que el de las franjas, a juego con su titular. */
+ const bannerCtaClass = "inline-flex h-14 w-fit min-w-[12rem] items-center justify-center gap-3 rounded-[0.25rem] bg-white px-9 text-[1.0625rem] font-bold leading-none text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:text-[1.125rem]";
+ 
+-const bandCtaClass ="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[0.25rem] bg-white px-6 text-[0.9375rem] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
+ 
+ interface LandingHeroProps {
+   readonly peliculas: readonly MovieMedia[];
+@@ -116,7 +113,6 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
+     () => peliculas.slice(0, 3).flatMap(item => item.imageUrl ? [item.imageUrl] : []),
+     [peliculas],
+   );
+-  const creatorsBandImage = cortos[0]?.imageUrl ?? peliculas[1]?.imageUrl ?? peliculas[0]?.imageUrl;
+ 
+   return (
+     <MotionConfig reducedMotion="user">
+@@ -178,9 +174,8 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
+                     <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-.04em]">{AUTH_COPY[view].title}</h1>
+                     <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#DEE3E0] sm:text-lg">{AUTH_COPY[view].subtitle}</p>
+                     <div className="mx-auto mt-9 w-full max-w-md">
+-                      {view === "login" && <LoginCard onRegister={() => changeView("register")} onCreatorRegister={() => changeView("creator-register")} />}
+-                      {view === "register" && <RegisterCard onLogin={() => changeView("login")} onCreatorRegister={() => changeView("creator-register")} />}
+-                      {view === "creator-register" && <CreatorRegisterCard onLogin={() => changeView("login")} />}
++                      {view === "login" && <LoginCard onRegister={() => changeView("register")} />}
++                      {view === "register" && <RegisterCard onLogin={() => changeView("login")} />}
+                     </div>
+                   </div>}
+ 
+@@ -246,13 +241,6 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
+           />
+         </LandingStory>
+ 
+-        <LandingMessageBand
+-          title="Apoya a quien lo hace"
+-          description="Cada título es de un creador real que cuenta su visión a su manera. Si tienes cortos o películas propias, súbelos y deja que el público se tope con ellos."
+-          imageUrl={creatorsBandImage}
+-          cta={<button type="button" onClick={() => { changeView("creator-register"); }} className={bandCtaClass}>Regístrate como creador</button>}
+-        />
+-
+         <LandingFaq />
+ 
+         <section className="px-6 py-16 text-center sm:px-10 sm:py-20 lg:px-16">
+diff --git a/components/ui/login-card.tsx b/components/ui/login-card.tsx
+index e894014..6a7f4e3 100644
+--- a/components/ui/login-card.tsx
++++ b/components/ui/login-card.tsx
+@@ -9,7 +9,6 @@ import { AUTH_GOOGLE, AUTH_INPUT, AUTH_NOTICE_ERROR, AUTH_NOTICE_OK, AUTH_SECOND
+ 
+ interface LoginCardProps {
+   onRegister?: () => void;
+-  onCreatorRegister?: () => void;
+ }
+ 
+ function LoginCardInner({ onRegister }: LoginCardProps) {
+@@ -169,10 +168,10 @@ function LoginCardInner({ onRegister }: LoginCardProps) {
+   );
+ }
+ 
+-export function LoginCard({ onRegister, onCreatorRegister }: LoginCardProps) {
++export function LoginCard({ onRegister }: LoginCardProps) {
+   return (
+     <Suspense fallback={<div />}>
+-      <LoginCardInner onRegister={onRegister} onCreatorRegister={onCreatorRegister} />
++      <LoginCardInner onRegister={onRegister} />
+     </Suspense>
+   );
+ }
+diff --git a/components/ui/register-card.tsx b/components/ui/register-card.tsx
+index 84ece62..6ce3a8a 100644
+--- a/components/ui/register-card.tsx
++++ b/components/ui/register-card.tsx
+@@ -8,7 +8,6 @@ import { AUTH_GOOGLE, AUTH_INPUT, AUTH_NOTICE_ERROR, AUTH_NOTICE_OK, AUTH_SECOND
+ 
+ interface RegisterCardProps {
+   onLogin?: () => void;
+-  onCreatorRegister?: () => void;
+ }
+ 
+ export function RegisterCard({ onLogin }: RegisterCardProps) {
+diff --git a/e2e/unit/nav-items.spec.ts b/e2e/unit/nav-items.spec.ts
+index 7aa9183..08974f9 100644
+--- a/e2e/unit/nav-items.spec.ts
++++ b/e2e/unit/nav-items.spec.ts
+@@ -3,25 +3,21 @@ import { getNavItems } from "../../lib/layout/nav-items";
+ 
+ /** Menú de secciones de la cabecera: Mi Espacio ya no está (se abre desde el icono de guardados). */
+ test.describe("getNavItems", () => {
+-  test("para cualquier visitante o usuario: Home, Películas y Cortos", () => {
+-    expect(getNavItems(false).map((i) => i.id)).toEqual(["home", "movies", "cortos"]);
++  test("para todo el mundo: Home, Películas y Cortos", () => {
++    expect(getNavItems().map((i) => i.id)).toEqual(["home", "movies", "cortos"]);
+   });
+ 
+-  test("solo los creadores ven además «Mi Estudio», al final y como enlace normal", () => {
+-    const items = getNavItems(true);
+-    expect(items.map((i) => i.id)).toEqual(["home", "movies", "cortos", "studio"]);
+-    const studio = items.at(-1)!;
+-    expect(studio.label).toBe("Mi Estudio");
+-    expect(studio.href).toBe("/mi-estudio");
+-    expect(studio.match).toBe("/mi-estudio");
++  test("«Mi Estudio» no aparece: está en cuarentena", () => {
++    for (const item of getNavItems()) {
++      expect(item.href).not.toBe("/mi-estudio");
++      expect(item.label).not.toBe("Mi Estudio");
++    }
+   });
+ 
+   test("ninguna entrada del menú lleva a Mi Espacio", () => {
+-    for (const isCreator of [false, true]) {
+-      for (const item of getNavItems(isCreator)) {
+-        expect(item.href).not.toBe("/mi-espacio");
+-        expect(item.label).not.toBe("Mi Espacio");
+-      }
++    for (const item of getNavItems()) {
++      expect(item.href).not.toBe("/mi-espacio");
++      expect(item.label).not.toBe("Mi Espacio");
+     }
+   });
+ });
+diff --git a/hooks/use-notifications.ts b/hooks/use-notifications.ts
+index a9db581..cad0b72 100644
+--- a/hooks/use-notifications.ts
++++ b/hooks/use-notifications.ts
+@@ -17,9 +17,7 @@ export interface AppNotification {
+   readonly film: { readonly slug: string; readonly title: string };
+ }
+ 
+-/** Cada cuánto se miran las notificaciones nuevas mientras la pestaña está visible. */
+-const POLL_MS = 60_000;
+-/** Quien no es creador solo recibe respuestas a sus comentarios: se mira con menos frecuencia (menos carga en la base). */
++/** Cada cuánto se miran las notificaciones nuevas mientras la pestaña está visible (solo hay respuestas a comentarios). */
+ const POLL_MS_VIEWER = 180_000;
+ 
+ async function authHeader(): Promise<Record<string, string>> {
+@@ -28,10 +26,10 @@ async function authHeader(): Promise<Record<string, string>> {
+ }
+ 
+ /**
+- * Notificaciones del usuario (valoraciones de sus obras, si es creador, y respuestas a sus comentarios). Se cargan al
++ * Notificaciones del usuario (respuestas a sus comentarios). Se cargan al
+  * entrar, cada minuto con la pestaña visible y al volver a ella. `enabled`: los invitados no las tienen, así que no se pide nada.
+  */
+-export function useNotifications(enabled: boolean, isCreator = false) {
++export function useNotifications(enabled: boolean) {
+   const userId = useSupabaseUserId();
+   const [items, setItems] = useState<readonly AppNotification[]>([]);
+   const [unread, setUnread] = useState(0);
+@@ -54,11 +52,11 @@ export function useNotifications(enabled: boolean, isCreator = false) {
+   useEffect(() => {
+     if (!isActive) { setItems([]); setUnread(0); setIsLoaded(false); return; }
+     void refresh();
+-    const timer = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, isCreator ? POLL_MS : POLL_MS_VIEWER);
++    const timer = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, POLL_MS_VIEWER);
+     const onVisible = () => { if (document.visibilityState === "visible") void refresh(); };
+     document.addEventListener("visibilitychange", onVisible);
+     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+-  }, [isActive, isCreator, refresh]);
++  }, [isActive, refresh]);
+ 
+   /** Marca todas como leídas (al abrir la lista). El cambio se ve al momento. */
+   const markAllRead = useCallback(async () => {
+diff --git a/lib/comments/client.ts b/lib/comments/client.ts
+index e2cfbda..a0f49fc 100644
+--- a/lib/comments/client.ts
++++ b/lib/comments/client.ts
+@@ -33,33 +33,3 @@ export async function reportComment(commentId: number): Promise<boolean> {
+   }
+ }
+ 
+-/** `POST /api/creator/moderation`: el creador descarta las denuncias de un comentario suyo o lo oculta. */
+-export async function moderateComment(body: { commentId: number; action: "dismiss" | "hide" }): Promise<boolean> {
+-  try {
+-    const res = await fetch("/api/creator/moderation", { method: "POST", headers: await authHeaders(), body: JSON.stringify(body) });
+-    return res.ok;
+-  } catch {
+-    return false;
+-  }
+-}
+-
+-export interface ModerationQueueItem {
+-  readonly commentId: number;
+-  readonly content: string;
+-  readonly authorName: string;
+-  readonly reportCount: number;
+-  readonly lastReportAt: string;
+-  readonly film: { readonly slug: string; readonly title: string };
+-}
+-
+-/** `GET /api/creator/moderation`: comentarios con denuncias pendientes en las obras del creador; `null` si falla. */
+-export async function fetchModerationQueue(): Promise<ModerationQueueItem[] | null> {
+-  try {
+-    const res = await fetch("/api/creator/moderation", { headers: await authHeaders() });
+-    if (!res.ok) return null;
+-    const body = (await res.json()) as { items?: ModerationQueueItem[] };
+-    return body.items ?? [];
+-  } catch {
+-    return null;
+-  }
+-}
+diff --git a/lib/layout/nav-items.ts b/lib/layout/nav-items.ts
+index c2c3a60..6984cb9 100644
+--- a/lib/layout/nav-items.ts
++++ b/lib/layout/nav-items.ts
+@@ -1,6 +1,6 @@
+ /**
+  * Secciones de texto de la cabecera de escritorio. «Mi Espacio» no está aquí: se abre desde el icono de guardados, junto
+- * a la foto de perfil. «Mi Estudio» solo lo ven los creadores y es un enlace normal (sin doble clic ni ruleta).
++ * a la foto de perfil. («Mi Estudio», de los creadores, está en cuarentena: ver _cuarentena/estudio-creadores.)
+  */
+ export interface NavItem {
+   readonly id: string;
+@@ -15,8 +15,6 @@ const BASE_ITEMS: readonly NavItem[] = [
+   { id: "cortos", label: "Cortos", href: "/cortos", match: "/cortos" },
+ ];
+ 
+-const STUDIO_ITEM: NavItem = { id: "studio", label: "Mi Estudio", href: "/mi-estudio", match: "/mi-estudio" };
+-
+-export function getNavItems(isCreator: boolean): readonly NavItem[] {
+-  return isCreator ? [...BASE_ITEMS, STUDIO_ITEM] : BASE_ITEMS;
++export function getNavItems(): readonly NavItem[] {
++  return BASE_ITEMS;
+ }
+diff --git a/lib/notifications/server.ts b/lib/notifications/server.ts
+index 2ca33af..b26e0bb 100644
+--- a/lib/notifications/server.ts
++++ b/lib/notifications/server.ts
+@@ -1,45 +1,10 @@
+ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+-import { commentNotificationTargets, shouldNotifyRating, starsToTen } from "@/lib/notifications/rules";
++import { commentNotificationTargets } from "@/lib/notifications/rules";
+ 
+ // La tabla notifications aún no está en types/database.ts (migración 20261023_notifications).
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ export const notificationsDb = () => getSupabaseAdminClient() as any;
+ 
+-/**
+- * Avisa al creador de que han valorado su obra. Nunca hace fallar la valoración: si algo sale mal (o la tabla
+- * todavía no existe) solo se registra en el log.
+- */
+-export async function notifyRating({ peliculaId, raterUserId, raterProfileId, stars }: {
+-  peliculaId: number; raterUserId: string; raterProfileId: string; stars: number;
+-}): Promise<void> {
+-  try {
+-    const db = notificationsDb();
+-    const { data: film } = await db.from("peliculas").select("creator_user_id").eq("id", peliculaId).maybeSingle();
+-    const creatorUserId = (film?.creator_user_id as string | null | undefined) ?? null;
+-    if (!shouldNotifyRating({ creatorUserId, raterUserId })) return;
+-    // El creador puede haberlos desactivado en Configuración. Si la columna aún no existe, se avisa (valor por defecto).
+-    const { data: prefs, error: prefsError } = await db.from("creator_profiles").select("notify_ratings").eq("user_id", creatorUserId).maybeSingle();
+-    if (!prefsError && prefs?.notify_ratings === false) return;
+-
+-    const { error } = await db.from("notifications").upsert(
+-      {
+-        user_id: creatorUserId,
+-        kind: "rating",
+-        pelicula_id: peliculaId,
+-        actor_user_id: raterUserId,
+-        actor_profile_id: raterProfileId,
+-        score: starsToTen(stars),
+-        created_at: new Date().toISOString(),
+-        read_at: null,
+-      },
+-      { onConflict: "user_id,kind,pelicula_id,actor_user_id,actor_profile_id,comment_id" },
+-    );
+-    if (error) console.error("[notifications] notifyRating", error.code, error.message);
+-  } catch (error) {
+-    console.error("[notifications] notifyRating", error);
+-  }
+-}
+-
+ /**
+  * Avisa de que han respondido a un comentario: a quien recibe la respuesta y, si es otra persona, a quien abrió el hilo.
+  * Nunca hace fallar la publicación del comentario: si algo sale mal (o la migración aún no está aplicada) solo se registra.
+diff --git a/middleware.ts b/middleware.ts
+index dbc115d..7a23d7f 100644
+--- a/middleware.ts
++++ b/middleware.ts
+@@ -78,23 +78,10 @@ export async function middleware(request: NextRequest) {
+     return NextResponse.redirect(new URL("/inicio", request.url));
+   }
+ 
+-  // Creator onboarding gate: if the user is mid-creator-setup they must
+-  // finish (or cancel) the form before accessing any other part of the app.
+-  const creatorSetupVal = request.cookies.get("gma_creator_setup")?.value;
+-  const isCreatorSetup = creatorSetupVal === "1" || creatorSetupVal === "confirmed";
+-  const CREATOR_SETUP_ALLOWED = [
+-    "/configurar-perfil-creador",
+-    "/terminos",
+-    "/privacidad",
+-    "/auth/callback",
+-  ];
+-  if (
+-    isCreatorSetup &&
+-    user &&
+-    !isPublic &&
+-    !CREATOR_SETUP_ALLOWED.some((p) => pathname.startsWith(p))
+-  ) {
+-    return NextResponse.redirect(new URL("/configurar-perfil-creador", request.url));
++  // El alta de creadores está en cuarentena: si alguien se quedó a medias con la cookie que le obligaba a terminarla,
++  // se le borra para que pueda usar la web con normalidad.
++  if (request.cookies.get("gma_creator_setup")) {
++    supabaseResponse.cookies.set("gma_creator_setup", "", { path: "/", maxAge: 0, sameSite: "lax" });
+   }
+ 
+   return supabaseResponse;
+diff --git a/package.json b/package.json
+index b605d48..1c815f2 100644
+--- a/package.json
++++ b/package.json
+@@ -12,28 +12,10 @@
+     "test:secondary": "playwright test --config playwright.secondary.config.ts",
+     "test:support": "playwright test --config playwright.support.config.ts",
+     "test:responsive": "playwright test --config playwright.responsive.config.ts",
+-    "test:uploads": "tsx --test --test-concurrency=1 tests/uploads/engine.test.ts tests/uploads/providers.test.ts tests/uploads/repository.test.ts",
+-    "test:uploads:concurrency": "node scripts/uploads/local-postgres.mjs",
+-    "test:uploads:browser": "playwright test --config playwright.uploads.config.ts",
+-    "uploads:preflight": "tsx scripts/uploads/preflight.ts",
+-    "test:uploads:r2": "tsx --test --test-concurrency=1 tests/uploads/r2-first.test.ts",
+-    "test:uploads:ffmpeg": "tsx --test tests/uploads/ffmpeg.test.ts",
+-    "uploads:video-worker": "tsx scripts/uploads/video-worker.ts",
+     "media:executor": "tsx scripts/media/executor.ts",
+     "media:local-keys": "tsx scripts/media/generate-local-keys.ts",
+     "media:fixtures": "tsx scripts/media/generate-fixtures.ts",
+-    "uploads:r2-smoke": "tsx scripts/uploads/r2-smoke.ts",
+-    "uploads:hls-test-fixture": "tsx scripts/uploads/hls-test-fixture.ts",
+-    "uploads:storage-audit": "tsx scripts/uploads/storage-audit.ts",
+-    "test:media:unit": "tsx --test --test-concurrency=1 tests/media/provider-contract.test.ts tests/media/states.test.ts tests/media/ownership.test.ts tests/media/quota.test.ts tests/media/idempotency.test.ts tests/media/mapping.test.ts tests/media/uploadx.test.ts tests/media/capabilities.test.ts",
+-    "test:media:integration": "tsx --test --test-concurrency=1 tests/media/lifecycle.test.ts tests/media/recovery.test.ts tests/media/retry.test.ts tests/media/publication.test.ts",
+     "test:media:concurrency": "tsx scripts/media/test-postgres.ts",
+-    "test:media:peertube-contract": "tsx --test tests/media/peertube-contract.test.ts",
+-    "test:media:local-live": "MEDIA_LOCAL_LIVE_ACCEPTANCE=true tsx --test --test-concurrency=1 tests/media/local-stack-live.test.ts",
+-    "test:media:local-runner-live": "MEDIA_LOCAL_RUNNER_ACCEPTANCE=true tsx --test --test-concurrency=1 tests/media/local-runner-live.test.ts",
+-    "test:media:e2e": "playwright test --config playwright.media-e2e.config.ts",
+-    "test:media:studio": "tsx --test --test-concurrency=1 tests/media/studio/*.test.ts",
+-    "test:media:studio:browser": "playwright test --config playwright.studio.config.ts",
+     "media:local:prepare": "tsx scripts/media/local-stack.ts prepare",
+     "media:local:start": "tsx scripts/media/local-stack.ts start",
+     "media:local:stop": "tsx scripts/media/local-stack.ts stop",
+@@ -42,10 +24,7 @@
+     "media:preflight": "tsx scripts/media/preflight.ts",
+     "media:legacy:inventory": "tsx scripts/media/legacy-inventory.ts --read-only",
+     "media:legacy:dry-run": "tsx scripts/media/legacy-migrate.ts --dry-run",
+-    "media:load:local": "tsx scripts/media/load-hls.ts",
+-    "media:rollback:local": "tsx scripts/media/rollback-local.ts",
+     "media:peertube:validate": "node scripts/media/validate-peertube.cjs",
+-    "test:media:operations": "tsx --test tests/media/operations.test.ts",
+     "media:build:local": "tsx scripts/media/build-local.ts"
+   },
+   "dependencies": {
+diff --git a/tests/responsive/fixture.tsx b/tests/responsive/fixture.tsx
+index 5e71010..3dba55c 100644
+--- a/tests/responsive/fixture.tsx
++++ b/tests/responsive/fixture.tsx
+@@ -18,16 +18,7 @@ import { SeriesDetail } from "@/components/features/detail/series-detail";
+ import { CreatorProfilePage } from "@/components/features/creator/creator-profile";
+ import { CreatorSupportPage } from "@/components/features/creator/creator-support-page";
+ import { PlayerScreen } from "@/components/features/player/player-screen";
+-import { DashboardView } from "@/components/features/studio/studio-dashboard-view";
+-import { TitlesView } from "@/components/features/studio/studio-titles-view";
+-import { ProfileView } from "@/components/features/studio/studio-profile-view";
+-import { StatsView } from "@/components/features/studio/studio-stats-view";
+-import { UploadWizard } from "@/components/features/studio/upload/upload-wizard";
+-import { EditModal } from "@/components/features/studio/studio-edit-modal";
+-import { STUDIO_DATA } from "@/components/features/studio/studio-data";
+-import type { StudioData, StudioTitle } from "@/components/features/studio/studio-types";
+ import ViewerSetup from "@/app/configurar-perfil/page";
+-import CreatorSetup from "@/app/configurar-perfil-creador/page";
+ import type { MovieMedia, SeriesMedia } from "@/types/catalog";
+ import type { CreatorProfile } from "@/types/creator";
+ 
+@@ -37,14 +28,11 @@ const creator: CreatorProfile = { slug: "test-director", nombre: name, foto_perf
+ const item: MovieMedia = { kind: "movie", genre: "Cortometraje", id: "test-short", numericId: 1, title: "Un cortometraje con un título largo para probar todos los tamaños", year: 2026, rating: "TP", categories: ["Drama", "Experimental"], synopsis: bio, runtime: "30 s", r2VideoUrl: "http://127.0.0.1:3219/__responsive-video.mp4", style: { tone: ["#11221a", "#111"], accent: "#22B16B", motif: "ring" }, artistas: [{ name, role: "Director", photoUrl: null, slug: creator.slug }] };
+ const items = Array.from({ length: 12 }, (_, i) => ({ ...item, id: i ? `short-${i}` : item.id, numericId: i + 1, year: 2026 - i }));
+ const series: SeriesMedia = { ...item, kind: "series", seasons: 6 };
+-const title: StudioTitle = { id: "test-title", title: item.title, type: "Cortometraje", genre: "Drama", year: 2026, duration: "10 min", status: "publicado", description: bio, language: "Español", subtitles: [], poster: { from: "#123", to: "#234", accent: "#22B16B" }, views: 0, publishDate: "4/10/2026" };
+-const data: StudioData = { ...STUDIO_DATA, creator: { ...STUDIO_DATA.creator, studioName: name, artistName: name, bio, location: "Una localización con varias palabras", socials: { instagram: "cine.prueba" }, stats: { ...STUDIO_DATA.creator.stats, titles: 4, published: 1 } }, titles: [title, { ...title, id: "draft", status: "borrador", completeness: 40 }, { ...title, id: "review", status: "revision" }, { ...title, id: "rejected", status: "rechazado", rejectReason: bio }] };
+ const noop = () => {};
+ 
+ export default function Fixture() {
+   const view = useSearchParams().get("view") ?? "home";
+   const [ready, setReady] = useState(false);
+-  const [openTitle, setOpenTitle] = useState<StudioTitle | null>(null);
+   useEffect(() => {
+     const encode = (value: unknown) => btoa(JSON.stringify(value)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+     const token = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ exp: Math.floor(Date.now() / 1000) + 3600, sub: "11111111-1111-4111-8111-111111111111", aud: "authenticated", role: "authenticated" })}.test`;
+@@ -65,17 +53,10 @@ export default function Fixture() {
+     case "series": content = <SeriesDetail series={series} related={items.map(movie => ({ ...movie, kind: "series" as const, seasons: 6 }))} episodes={Array.from({ length: 4 }, (_, i) => ({ n: i + 1, title: item.title, synopsis: bio, runtime: "20 min" }))} />; break;
+     case "creator": content = <CreatorProfilePage creator={creator} films={items} />; break;
+     case "support": content = <CreatorSupportPage creator={creator} />; break;
+-    case "studio-home": content = <DashboardView data={data} onNav={noop} onOpenTitle={noop} />; break;
+-    case "studio-titles": content = <TitlesView data={data} onNav={noop} onEditTitle={noop} onToast={noop} onDelete={noop} onPublication={noop} openTitle={openTitle} setOpenTitle={setOpenTitle} />; break;
+-    case "studio-profile": content = <ProfileView data={data} onToast={noop} />; break;
+-    case "studio-stats": content = <StatsView data={data} onToast={noop} />; break;
+-    case "studio-upload": content = <UploadWizard />; break;
+-    case "studio-edit": content = <EditModal title={title} onClose={noop} onToast={noop} onSave={async () => false} />; break;
+     case "viewer-setup": content = <ViewerSetup />; break;
+-    case "creator-setup": content = <CreatorSetup />; break;
+     case "player-hls": return <div data-ready="player-hls"><PlayerScreen item={{...item,playbackKind:"r2_hls"}} creator={creator} /></div>;
+     case "player": return <div data-ready="player"><PlayerScreen item={item} creator={creator} nextItem={items[1]!} nextUrl="/creadores/responsive-fixture?view=movie" /></div>;
+     default: content = <HomeScreen items={items} />;
+   }
+-  return <div data-ready={view}><AppShell>{view.startsWith("studio-") ? <div style={{ padding: "24px 16px", minWidth: 0 }}>{content}</div> : content}</AppShell></div>;
++  return <div data-ready={view}><AppShell>{content}</AppShell></div>;
+ }
+diff --git a/tests/responsive/responsive.spec.ts b/tests/responsive/responsive.spec.ts
+index 244d0e1..2ce95d1 100644
+--- a/tests/responsive/responsive.spec.ts
++++ b/tests/responsive/responsive.spec.ts
+@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
+     let json: unknown = [];
+     if (url.pathname.includes("/auth/")) json = user;
+     else if (url.pathname.endsWith("/profiles")) json = { display_name: view === "viewer-setup" ? "" : longName, avatar_color: "#22B16B" };
+-    else if (url.pathname.endsWith("/creator_profiles")) json = view === "creator-setup" ? null : { avatar_url: "", studio_name: longName };
++    else if (url.pathname.endsWith("/creator_profiles")) json = { avatar_url: "", studio_name: longName };
+     else if (url.pathname.endsWith("/sub_profiles")) json = [{ id: "profile-test", name: "Perfil de prueba con PIN", avatar_id: "", color: "#22B16B", is_kids: false, require_pin: true, pin: "1234", autoplay: true }];
+     else if (url.pathname.endsWith("/view_history")) json = [{ pelicula_id: 1, last_position: 15, completed: false, last_watched_at: "2026-10-04T10:00:00Z" }];
+     else if (url.pathname.endsWith("/watchlist")) json = [{ pelicula_id: 1 }];
+@@ -70,7 +70,7 @@ async function expectFits(page: Page, label: string) {
+   }), { message: label, timeout: 3000 }).toEqual([]);
+ }
+ 
+-const views = ["home", "catalog", "search", "settings", "space", "movie", "series", "profile", "creator", "support", "profiles", "profile-edit", "studio-home", "studio-titles", "studio-profile", "studio-stats", "studio-upload", "studio-edit", "viewer-setup", "creator-setup"];
++const views = ["home", "catalog", "search", "settings", "space", "movie", "series", "profile", "creator", "support", "profiles", "profile-edit", "viewer-setup"];
+ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [430, 932], [667, 375], [844, 390], [768, 1024], [820, 1180], [1024, 768], [1280, 800], [1440, 900]]) {
+   test.describe(`${width}×${height}`, () => {
+   test.use({ hasTouch: width! < 1280, isMobile: width! < 1280 });
+@@ -134,30 +134,7 @@ test("ajustes y diario: controles accesibles con datos largos", async ({ page })
+   await expect(page.getByRole("dialog")).not.toBeVisible();
+ });
+ 
+-test("navegación: cuenta y pestañas del estudio al girar", async ({ page }) => {
+-  await page.setViewportSize({ width: 320, height: 568 });
+-  await open(page, "studio-home");
+-  // Next synchronizes native history with usePathname without a server navigation.
+-  await page.evaluate(() => history.pushState(null, "", "/mi-estudio?view=studio-home"));
+-  const nav = page.getByRole("group", { name: "Secciones de Mi Estudio" });
+-  await expect(nav.getByRole("button", { name: "Panel", exact: true })).toBeVisible();
+-  for (const label of ["Panel", "Mis títulos", "Subir", "Perfil"]) {
+-    const tab = nav.getByRole("button", { name: label, exact: true });
+-    await tab.click();
+-    const box = await tab.boundingBox();
+-    expect(box!.height).toBeGreaterThanOrEqual(44);
+-    expect(box!.x).toBeGreaterThanOrEqual(0);
+-    expect(box!.x + box!.width).toBeLessThanOrEqual(322);
+-  }
+-  await page.getByRole("button", { name: "Cuenta", exact: true }).click();
+-  await expectFits(page, "Navegación y menú de cuenta");
+-  await page.keyboard.press("Escape");
+-  await page.setViewportSize({ width: 844, height: 390 });
+-  await expectFits(page, "Navegación tras rotación");
+-  await page.screenshot({ path: test.info().outputPath("navegacion-estudio-horizontal.png") });
+-});
+-
+-test("selector de perfiles, editor y estudio en horizontal", async ({ page }) => {
++test("selector de perfiles y editor en horizontal", async ({ page }) => {
+   await page.setViewportSize({ width: 640, height: 360 });
+   await open(page, "profiles");
+   await expectFits(page, "Selector de perfiles horizontal");
+@@ -178,16 +155,6 @@ test("selector de perfiles, editor y estudio en horizontal", async ({ page }) =>
+   await page.keyboard.press("Escape");
+   await expect(page.getByRole("dialog", { name: /perfil/i })).toBeVisible();
+   await page.screenshot({ path: test.info().outputPath("perfil-horizontal.png") });
+-  await open(page, "studio-titles");
+-  await page.getByRole("button", { name: /Opciones de/ }).first().click();
+-  await expectFits(page, "Menú del título en horizontal");
+-  await page.keyboard.press("Escape");
+-  await page.getByRole("button", { name: "Abrir Un cortometraje con un título largo para probar todos los tamaños", exact: true }).first().click();
+-  await expect(page.getByRole("dialog")).toBeVisible();
+-  await expectFits(page, "Ficha del título del estudio");
+-  await page.keyboard.press("Escape");
+-  await expect(page.getByRole("dialog")).not.toBeVisible();
+-  await expect(page.getByRole("button", { name: "Abrir Un cortometraje con un título largo para probar todos los tamaños", exact: true }).first()).toBeFocused();
+ });
+ 
+ test("reproductor: controles, pausa y paneles en móvil y horizontal", async ({ page }) => {
+@@ -245,40 +212,10 @@ test("ficha: reseñas largas, comentarios anidados y valoración", async ({ page
+   await page.screenshot({ path: test.info().outputPath("valoracion-320.png") });
+ });
+ 
+-for (const width of [320, 768, 1440]) {
+-  test(`subida: detalles y vista previa a ${width}px`, async ({ page }) => {
+-    await page.setViewportSize({ width, height: 800 });
+-    await page.addInitScript(() => {
+-      localStorage.setItem("gma_studio_upload_draft:11111111-1111-4111-8111-111111111111", JSON.stringify({
+-        step: 1, mainFile: { name: "Unarchivoextremadamentelargoparacomprobarlaenvolturadeltexto.mp4", size: "10 MB", sizeBytes: 10485760, r2Url: "https://example.invalid/test.mp4" },
+-        assetUrls: {}, form: { title: "Una película con un nombre largo que se revisa en móvil y tablet", description: "Un argumento de ejemplo para comprobar el ajuste de las columnas.", genre: "Drama", year: "2026", duration: "10 min", language: "Español", subtitles: [], poster: { from: "#123", to: "#234", accent: "#22B16B" }, trailer: false },
+-      }));
+-    });
+-    await open(page, "studio-upload");
+-    await expect(page.getByPlaceholder("14 min")).toBeVisible();
+-    await expectFits(page, "Detalles subida");
+-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+-    await expectFits(page, "Vista previa subida");
+-    await page.screenshot({ path: test.info().outputPath(`subida-preview-${width}.png`), fullPage: true });
+-  });
+-}
+-
+-test("subida: archivos en cola y menú de tipo sin transferencia real", async ({ page }) => {
+-  await page.setViewportSize({ width: 320, height: 740 });
+-  await open(page, "studio-upload");
+-  await page.locator('input[type="file"]').first().setInputFiles({ name: "subtitulos-con-un-nombre-largo-de-prueba.srt", mimeType: "text/plain", buffer: Buffer.from("1\n00:00:00,000 --> 00:00:01,000\nPrueba local\n") });
+-  await expect(page.getByRole("heading", { name: "Archivos añadidos" })).toBeVisible();
+-  await expectFits(page, "Cola de archivos en móvil");
+-  await page.getByRole("button", { name: "Subtítulos", exact: true }).click();
+-  await expect(page.getByRole("button", { name: "Película / Corto", exact: true })).toBeVisible();
+-  await expectFits(page, "Menú de tipo de archivo");
+-  await page.screenshot({ path: test.info().outputPath("subida-cola-320.png"), fullPage: true });
+-});
+-
+-test("composición de inicio y estudio en móvil y escritorio", async ({ page }) => {
++test("composición de inicio en móvil y escritorio", async ({ page }) => {
+   for (const width of [320, 1440]) {
+     await page.setViewportSize({ width, height: 900 });
+-    for (const view of ["home", "studio-home"]) {
++    for (const view of ["home"]) {
+       await open(page, view);
+       await expectFits(page, `${view} ${width}px`);
+       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+@@ -290,19 +227,6 @@ test("composición de inicio y estudio en móvil y escritorio", async ({ page })
+   }
+ });
+ 
+-test("configuración del creador: cuatro pasos en móvil", async ({ page }) => {
+-  await page.setViewportSize({ width: 320, height: 740 });
+-  await open(page, "creator-setup");
+-  await page.getByRole("button", { name: "Sí, añadir acceso de creador", exact: true }).click();
+-  await page.getByPlaceholder("Escribe tu nombre").fill(longName);
+-  await page.getByPlaceholder("El nombre de tu estudio").fill("Estudio de cine con un nombre amplio para probar el formulario");
+-  for (let step = 0; step < 4; step++) {
+-    await expectFits(page, `Configuración creador paso ${step + 1}`);
+-    if (step < 3) await page.getByRole("button", { name: "Guardar y continuar →", exact: true }).click();
+-  }
+-  await expect(page.getByRole("button", { name: "Empezar a crear →", exact: true })).toBeVisible();
+-});
+-
+ test("listas, búsqueda y próximamente en móvil, tablet y escritorio", async ({ page }) => {
+   for (const width of [320, 768, 1440]) {
+     await page.setViewportSize({ width, height: 800 });
+@@ -316,18 +240,6 @@ test("listas, búsqueda y próximamente en móvil, tablet y escritorio", async (
+     await page.waitForTimeout(500);
+     await expect(page.getByText(/Sin resultados para/)).toBeVisible();
+     await expectFits(page, `Búsqueda vacía ${width}px`);
+-    await open(page, "studio-titles");
+-    await page.getByRole("button", { name: "Vista en lista", exact: true }).click();
+-    await expectFits(page, `Lista de títulos ${width}px`);
+-    await page.screenshot({ path: test.info().outputPath(`titulos-lista-${width}.png`), fullPage: true });
+-    const title = page.getByRole("button", { name: /^Abrir Un cortometraje/ }).first();
+-    await title.click();
+-    await expect(page.getByRole("dialog")).toBeVisible();
+-    await expectFits(page, `Detalles desde lista ${width}px`);
+-    await page.keyboard.press("Escape");
+-    await expect(title).toBeFocused();
+-    await page.getByRole("button", { name: "Vista en cuadrícula", exact: true }).click();
+-    await expectFits(page, `Cuadrícula de títulos ${width}px`);
+   }
+ });
+ 
+diff --git a/tsconfig.json b/tsconfig.json
+index e924bd2..d96e670 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -38,10 +38,12 @@
+     "**/*.mts",
+     ".next-responsive/types/**/*.ts",
+     ".next-support/types/**/*.ts",
+-    ".next-player/types/**/*.ts"
++    ".next-player/types/**/*.ts",
++    ".next-cuarentena/types/**/*.ts"
+   ],
+   "exclude": [
+     "node_modules",
+-    "work"
++    "work",
++    "_cuarentena"
+   ]
+ }

@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/
 import { Dialog } from "radix-ui";
 import { Menu, Xmark } from "@/components/ui/icons";
 import { NavbarBrand } from "@/components/layout/navbar-parts/brand";
-import { useIsCreator } from "@/hooks/use-is-creator";
 import { useIsGuest } from "@/hooks/use-is-guest";
 
 interface DrawerItem {
@@ -57,7 +56,6 @@ export function MobileNavDrawer() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const isGuest = useIsGuest();
-  const { isCreator } = useIsCreator();
 
   // Al cambiar de página (o al pasar a escritorio) el panel se cierra solo.
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -72,7 +70,6 @@ export function MobileNavDrawer() {
     isGuest
       ? { id: "login", label: "Entrar", href: "/?login=1", match: [] }
       : { id: "space", label: "Mi Espacio", href: "/mi-espacio", match: ["/mi-espacio", "/configuracion"] },
-    ...(isCreator ? [{ id: "studio", label: "Mi Estudio", href: "/mi-estudio", match: ["/mi-estudio"] }] : []),
     { id: "search", label: "Buscar", href: "/buscador", match: ["/buscador"] },
   ];
 

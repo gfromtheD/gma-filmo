@@ -13,10 +13,6 @@ const FAQ_ITEMS: readonly { readonly q: string; readonly a: string }[] = [
     a: "Sí, del todo. Puedes ver el catálogo entero sin pagar nada, con cuenta o como invitado.",
   },
   {
-    q: "¿Puedo subir mis propios cortos o películas?",
-    a: "Sí. Regístrate como creador y sube tu obra desde Mi Estudio: ficha, cartel, tráiler y la película, todo gestionado por ti.",
-  },
-  {
     q: "¿Qué datos pedís al registrarme?",
     a: "Lo mínimo: un correo (o tu cuenta de Google) y una contraseña. Puedes entrar como invitado sin dar ningún dato.",
   },

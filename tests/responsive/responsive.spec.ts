@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
     let json: unknown = [];
     if (url.pathname.includes("/auth/")) json = user;
     else if (url.pathname.endsWith("/profiles")) json = { display_name: view === "viewer-setup" ? "" : longName, avatar_color: "#22B16B" };
-    else if (url.pathname.endsWith("/creator_profiles")) json = view === "creator-setup" ? null : { avatar_url: "", studio_name: longName };
+    else if (url.pathname.endsWith("/creator_profiles")) json = { avatar_url: "", studio_name: longName };
     else if (url.pathname.endsWith("/sub_profiles")) json = [{ id: "profile-test", name: "Perfil de prueba con PIN", avatar_id: "", color: "#22B16B", is_kids: false, require_pin: true, pin: "1234", autoplay: true }];
     else if (url.pathname.endsWith("/view_history")) json = [{ pelicula_id: 1, last_position: 15, completed: false, last_watched_at: "2026-10-04T10:00:00Z" }];
     else if (url.pathname.endsWith("/watchlist")) json = [{ pelicula_id: 1 }];
@@ -70,7 +70,7 @@ async function expectFits(page: Page, label: string) {
   }), { message: label, timeout: 3000 }).toEqual([]);
 }
 
-const views = ["home", "catalog", "search", "settings", "space", "movie", "series", "profile", "creator", "support", "profiles", "profile-edit", "studio-home", "studio-titles", "studio-profile", "studio-stats", "studio-upload", "studio-edit", "viewer-setup", "creator-setup"];
+const views = ["home", "catalog", "search", "settings", "space", "movie", "series", "profile", "creator", "support", "profiles", "profile-edit", "viewer-setup"];
 for (const [width, height] of [[320, 568], [360, 640], [390, 844], [430, 932], [667, 375], [844, 390], [768, 1024], [820, 1180], [1024, 768], [1280, 800], [1440, 900]]) {
   test.describe(`${width}×${height}`, () => {
   test.use({ hasTouch: width! < 1280, isMobile: width! < 1280 });
@@ -134,30 +134,7 @@ test("ajustes y diario: controles accesibles con datos largos", async ({ page })
   await expect(page.getByRole("dialog")).not.toBeVisible();
 });
 
-test("navegación: cuenta y pestañas del estudio al girar", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  await open(page, "studio-home");
-  // Next synchronizes native history with usePathname without a server navigation.
-  await page.evaluate(() => history.pushState(null, "", "/mi-estudio?view=studio-home"));
-  const nav = page.getByRole("group", { name: "Secciones de Mi Estudio" });
-  await expect(nav.getByRole("button", { name: "Panel", exact: true })).toBeVisible();
-  for (const label of ["Panel", "Mis títulos", "Subir", "Perfil"]) {
-    const tab = nav.getByRole("button", { name: label, exact: true });
-    await tab.click();
-    const box = await tab.boundingBox();
-    expect(box!.height).toBeGreaterThanOrEqual(44);
-    expect(box!.x).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(322);
-  }
-  await page.getByRole("button", { name: "Cuenta", exact: true }).click();
-  await expectFits(page, "Navegación y menú de cuenta");
-  await page.keyboard.press("Escape");
-  await page.setViewportSize({ width: 844, height: 390 });
-  await expectFits(page, "Navegación tras rotación");
-  await page.screenshot({ path: test.info().outputPath("navegacion-estudio-horizontal.png") });
-});
-
-test("selector de perfiles, editor y estudio en horizontal", async ({ page }) => {
+test("selector de perfiles y editor en horizontal", async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 360 });
   await open(page, "profiles");
   await expectFits(page, "Selector de perfiles horizontal");
@@ -178,16 +155,6 @@ test("selector de perfiles, editor y estudio en horizontal", async ({ page }) =>
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: /perfil/i })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("perfil-horizontal.png") });
-  await open(page, "studio-titles");
-  await page.getByRole("button", { name: /Opciones de/ }).first().click();
-  await expectFits(page, "Menú del título en horizontal");
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Abrir Un cortometraje con un título largo para probar todos los tamaños", exact: true }).first().click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expectFits(page, "Ficha del título del estudio");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(page.getByRole("button", { name: "Abrir Un cortometraje con un título largo para probar todos los tamaños", exact: true }).first()).toBeFocused();
 });
 
 test("reproductor: controles, pausa y paneles en móvil y horizontal", async ({ page }) => {
@@ -245,40 +212,10 @@ test("ficha: reseñas largas, comentarios anidados y valoración", async ({ page
   await page.screenshot({ path: test.info().outputPath("valoracion-320.png") });
 });
 
-for (const width of [320, 768, 1440]) {
-  test(`subida: detalles y vista previa a ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    await page.addInitScript(() => {
-      localStorage.setItem("gma_studio_upload_draft:11111111-1111-4111-8111-111111111111", JSON.stringify({
-        step: 1, mainFile: { name: "Unarchivoextremadamentelargoparacomprobarlaenvolturadeltexto.mp4", size: "10 MB", sizeBytes: 10485760, r2Url: "https://example.invalid/test.mp4" },
-        assetUrls: {}, form: { title: "Una película con un nombre largo que se revisa en móvil y tablet", description: "Un argumento de ejemplo para comprobar el ajuste de las columnas.", genre: "Drama", year: "2026", duration: "10 min", language: "Español", subtitles: [], poster: { from: "#123", to: "#234", accent: "#22B16B" }, trailer: false },
-      }));
-    });
-    await open(page, "studio-upload");
-    await expect(page.getByPlaceholder("14 min")).toBeVisible();
-    await expectFits(page, "Detalles subida");
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
-    await expectFits(page, "Vista previa subida");
-    await page.screenshot({ path: test.info().outputPath(`subida-preview-${width}.png`), fullPage: true });
-  });
-}
-
-test("subida: archivos en cola y menú de tipo sin transferencia real", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await open(page, "studio-upload");
-  await page.locator('input[type="file"]').first().setInputFiles({ name: "subtitulos-con-un-nombre-largo-de-prueba.srt", mimeType: "text/plain", buffer: Buffer.from("1\n00:00:00,000 --> 00:00:01,000\nPrueba local\n") });
-  await expect(page.getByRole("heading", { name: "Archivos añadidos" })).toBeVisible();
-  await expectFits(page, "Cola de archivos en móvil");
-  await page.getByRole("button", { name: "Subtítulos", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Película / Corto", exact: true })).toBeVisible();
-  await expectFits(page, "Menú de tipo de archivo");
-  await page.screenshot({ path: test.info().outputPath("subida-cola-320.png"), fullPage: true });
-});
-
-test("composición de inicio y estudio en móvil y escritorio", async ({ page }) => {
+test("composición de inicio en móvil y escritorio", async ({ page }) => {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const view of ["home", "studio-home"]) {
+    for (const view of ["home"]) {
       await open(page, view);
       await expectFits(page, `${view} ${width}px`);
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -288,19 +225,6 @@ test("composición de inicio y estudio en móvil y escritorio", async ({ page })
       await page.screenshot({ path: test.info().outputPath(`${view}-${width}.png`), fullPage: true });
     }
   }
-});
-
-test("configuración del creador: cuatro pasos en móvil", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await open(page, "creator-setup");
-  await page.getByRole("button", { name: "Sí, añadir acceso de creador", exact: true }).click();
-  await page.getByPlaceholder("Escribe tu nombre").fill(longName);
-  await page.getByPlaceholder("El nombre de tu estudio").fill("Estudio de cine con un nombre amplio para probar el formulario");
-  for (let step = 0; step < 4; step++) {
-    await expectFits(page, `Configuración creador paso ${step + 1}`);
-    if (step < 3) await page.getByRole("button", { name: "Guardar y continuar →", exact: true }).click();
-  }
-  await expect(page.getByRole("button", { name: "Empezar a crear →", exact: true })).toBeVisible();
 });
 
 test("listas, búsqueda y próximamente en móvil, tablet y escritorio", async ({ page }) => {
@@ -316,18 +240,6 @@ test("listas, búsqueda y próximamente en móvil, tablet y escritorio", async (
     await page.waitForTimeout(500);
     await expect(page.getByText(/Sin resultados para/)).toBeVisible();
     await expectFits(page, `Búsqueda vacía ${width}px`);
-    await open(page, "studio-titles");
-    await page.getByRole("button", { name: "Vista en lista", exact: true }).click();
-    await expectFits(page, `Lista de títulos ${width}px`);
-    await page.screenshot({ path: test.info().outputPath(`titulos-lista-${width}.png`), fullPage: true });
-    const title = page.getByRole("button", { name: /^Abrir Un cortometraje/ }).first();
-    await title.click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expectFits(page, `Detalles desde lista ${width}px`);
-    await page.keyboard.press("Escape");
-    await expect(title).toBeFocused();
-    await page.getByRole("button", { name: "Vista en cuadrícula", exact: true }).click();
-    await expectFits(page, `Cuadrícula de títulos ${width}px`);
   }
 });
 

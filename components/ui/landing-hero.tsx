@@ -8,7 +8,6 @@ import { TextRotate } from "@/components/ui/text-rotate";
 import CylinderTunnelGallery from "@/components/ui/cylinder-tunnel-gallery";
 import { LoginCard } from "@/components/ui/login-card";
 import { RegisterCard } from "@/components/ui/register-card";
-import { CreatorRegisterCard } from "@/components/ui/creator-register-card";
 import { LandingPreviewRow } from "@/components/ui/landing-preview-row";
 import { LandingMessageBand } from "@/components/ui/landing-message-band";
 import { LandingStory } from "@/components/ui/landing-story";
@@ -19,14 +18,13 @@ import { SiteAurora } from "@/components/layout/site-aurora";
 import { enterAsGuest } from "@/lib/auth/guest-access";
 import type { MovieMedia } from "@/types/catalog";
 
-type WelcomeView = "hero" | "login" | "register" | "creator-register";
+type WelcomeView = "hero" | "login" | "register";
 type AuthView = Exclude<WelcomeView, "hero">;
 
 /** Cada pantalla de acceso se anuncia con su propio título (ocupa el lugar del titular de la bienvenida). */
 const AUTH_COPY: Record<AuthView, { readonly title: string; readonly subtitle: string }> = {
   login: { title: "Bienvenido de nuevo", subtitle: "Inicia sesión para seguir donde lo dejaste." },
   register: { title: "Bienvenido", subtitle: "Crea tu cuenta gratis y guarda tu lista." },
-  "creator-register": { title: "Únete como creador", subtitle: "Comparte tu obra con la comunidad." },
 };
 
 /**
@@ -50,7 +48,6 @@ function EnterLabel({ loading }: { readonly loading: boolean }) {
 /** El «Ver gratis» del banner de largometrajes: más grande que el de las franjas, a juego con su titular. */
 const bannerCtaClass = "inline-flex h-14 w-fit min-w-[12rem] items-center justify-center gap-3 rounded-[0.25rem] bg-white px-9 text-[1.0625rem] font-bold leading-none text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60 sm:h-16 sm:text-[1.125rem]";
 
-const bandCtaClass ="inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-[0.25rem] bg-white px-6 text-[0.9375rem] font-semibold text-gma-surface-2 transition-colors hover:bg-[#DBF7E9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#58D99B] disabled:opacity-60";
 
 interface LandingHeroProps {
   readonly peliculas: readonly MovieMedia[];
@@ -116,7 +113,6 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
     () => peliculas.slice(0, 3).flatMap(item => item.imageUrl ? [item.imageUrl] : []),
     [peliculas],
   );
-  const creatorsBandImage = cortos[0]?.imageUrl ?? peliculas[1]?.imageUrl ?? peliculas[0]?.imageUrl;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -178,9 +174,8 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
                     <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-.04em]">{AUTH_COPY[view].title}</h1>
                     <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#DEE3E0] sm:text-lg">{AUTH_COPY[view].subtitle}</p>
                     <div className="mx-auto mt-9 w-full max-w-md">
-                      {view === "login" && <LoginCard onRegister={() => changeView("register")} onCreatorRegister={() => changeView("creator-register")} />}
-                      {view === "register" && <RegisterCard onLogin={() => changeView("login")} onCreatorRegister={() => changeView("creator-register")} />}
-                      {view === "creator-register" && <CreatorRegisterCard onLogin={() => changeView("login")} />}
+                      {view === "login" && <LoginCard onRegister={() => changeView("register")} />}
+                      {view === "register" && <RegisterCard onLogin={() => changeView("login")} />}
                     </div>
                   </div>}
 
@@ -245,13 +240,6 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
             onRequestLogin={openLogin}
           />
         </LandingStory>
-
-        <LandingMessageBand
-          title="Apoya a quien lo hace"
-          description="Cada título es de un creador real que cuenta su visión a su manera. Si tienes cortos o películas propias, súbelos y deja que el público se tope con ellos."
-          imageUrl={creatorsBandImage}
-          cta={<button type="button" onClick={() => { changeView("creator-register"); }} className={bandCtaClass}>Regístrate como creador</button>}
-        />
 
         <LandingFaq />
 

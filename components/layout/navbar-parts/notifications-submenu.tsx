@@ -20,16 +20,15 @@ interface Props {
   readonly items: readonly AppNotification[];
   readonly unread: number;
   readonly isLoaded: boolean;
-  readonly isCreator: boolean;
   readonly itemClassName: string;
   readonly onMarkAllRead: () => void;
 }
 
 /**
  * «Notificaciones» dentro del menú de cuenta: al pasar por encima (o pulsar, en móvil) se despliega al lado la lista
- * de las últimas. Cada una lleva a las valoraciones de su obra; abajo, un acceso al Panel de Mi Estudio.
+ * de las últimas. Cada una lleva al comentario o la valoración de la obra.
  */
-export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemClassName, onMarkAllRead }: Props) {
+export function NotificationsSubmenu({ items, unread, isLoaded, itemClassName, onMarkAllRead }: Props) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -58,7 +57,7 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
           {!isLoaded ? (
             <p className="px-3 py-4 text-[0.8438rem] text-[#BBBBBB]">Cargando…</p>
           ) : items.length === 0 ? (
-            <p className="px-3 py-4 text-[0.8438rem] leading-5 text-[#BBBBBB]">{isCreator ? "Aún no tienes notificaciones. Te avisaremos aquí cuando valoren tus obras o respondan a tus comentarios." : "Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios."}</p>
+            <p className="px-3 py-4 text-[0.8438rem] leading-5 text-[#BBBBBB]">Aún no tienes notificaciones. Te avisaremos aquí cuando respondan a tus comentarios.</p>
           ) : (
             <div className="max-h-[22.5rem] overflow-y-auto">
               {items.map((n) => (
@@ -81,14 +80,6 @@ export function NotificationsSubmenu({ items, unread, isLoaded, isCreator, itemC
             </div>
           )}
 
-          <DropdownMenu.Separator className="my-2 h-px bg-white/10" />
-          {isCreator && (
-          <DropdownMenu.Item asChild>
-            <Link href="/mi-estudio" className="flex h-11 items-center rounded-[0.375rem] px-3 text-[0.875rem] font-semibold text-[#5FD39A] outline-none transition-colors data-[highlighted]:bg-white/10">
-              Ver tu audiencia en Mi Estudio
-            </Link>
-          </DropdownMenu.Item>
-          )}
         </DropdownMenu.SubContent>
       </DropdownMenu.Portal>
     </DropdownMenu.Sub>

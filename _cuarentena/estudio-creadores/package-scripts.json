@@ -1,0 +1,26 @@
+{
+  "retirados": {
+    "test:uploads": "tsx --test --test-concurrency=1 tests/uploads/engine.test.ts tests/uploads/providers.test.ts tests/uploads/repository.test.ts",
+    "test:uploads:concurrency": "node scripts/uploads/local-postgres.mjs",
+    "test:uploads:browser": "playwright test --config playwright.uploads.config.ts",
+    "uploads:preflight": "tsx scripts/uploads/preflight.ts",
+    "test:uploads:r2": "tsx --test --test-concurrency=1 tests/uploads/r2-first.test.ts",
+    "test:uploads:ffmpeg": "tsx --test tests/uploads/ffmpeg.test.ts",
+    "uploads:video-worker": "tsx scripts/uploads/video-worker.ts",
+    "uploads:r2-smoke": "tsx scripts/uploads/r2-smoke.ts",
+    "uploads:hls-test-fixture": "tsx scripts/uploads/hls-test-fixture.ts",
+    "uploads:storage-audit": "tsx scripts/uploads/storage-audit.ts",
+    "test:media:studio:browser": "playwright test --config playwright.studio.config.ts",
+    "media:load:local": "tsx scripts/media/load-hls.ts",
+    "media:rollback:local": "tsx scripts/media/rollback-local.ts",
+    "test:media:studio": "tsx --test --test-concurrency=1 tests/media/studio/*.test.ts",
+    "test:media:unit": "tsx --test --test-concurrency=1 tests/media/provider-contract.test.ts tests/media/states.test.ts tests/media/ownership.test.ts tests/media/quota.test.ts tests/media/idempotency.test.ts tests/media/mapping.test.ts tests/media/uploadx.test.ts tests/media/capabilities.test.ts",
+    "test:media:integration": "tsx --test --test-concurrency=1 tests/media/lifecycle.test.ts tests/media/recovery.test.ts tests/media/retry.test.ts tests/media/publication.test.ts",
+    "test:media:peertube-contract": "tsx --test tests/media/peertube-contract.test.ts",
+    "test:media:local-live": "MEDIA_LOCAL_LIVE_ACCEPTANCE=true tsx --test --test-concurrency=1 tests/media/local-stack-live.test.ts",
+    "test:media:local-runner-live": "MEDIA_LOCAL_RUNNER_ACCEPTANCE=true tsx --test --test-concurrency=1 tests/media/local-runner-live.test.ts",
+    "test:media:e2e": "playwright test --config playwright.media-e2e.config.ts",
+    "test:media:operations": "tsx --test tests/media/operations.test.ts"
+  },
+  "recortados": {}
+}

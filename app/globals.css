@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* El código en cuarentena (_cuarentena/) no forma parte de la web: Tailwind no lo lee. */
+@source not "../_cuarentena";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 

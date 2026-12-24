@@ -39,7 +39,6 @@ export async function GET(request: NextRequest) {
       },
     );
 
-    const isCreatorOAuth = cookieStore.getAll().some((c) => c.name === "gma_creator_pending");
 
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
@@ -70,40 +69,10 @@ export async function GET(request: NextRequest) {
         ? (resolvedName && !hasRealName(existing.display_name) ? resolvedName : existing.display_name)
         : resolvedName;
 
-      // ── Check creator status (single source of truth) ───────────────────────
-      // A user IS a creator if they have a creator_profiles row with studio_name set.
-      const { data: creatorRow } = await supabase
-        .from("creator_profiles")
-        .select("user_id, studio_name")
-        .eq("user_id", data.user.id)
-        .maybeSingle();
-
-      const isConfirmedCreator = !!(creatorRow?.studio_name);
-
-      // ── Routing decision ────────────────────────────────────────────────────
-      //
-      // Priority order:
-      //   1. Creator OAuth + no studio yet → fill out creator form
-      //   2. Everyone else (viewer or creator who is already registered) → the normal flow: perfiles/inicio, or
-      //      configurar-perfil if there is no name yet. A returning creator is NOT sent to Mi Estudio: they reach it
-      //      from the account menu when they want it.
-
-      let destination: string;
-
-      if (isCreatorOAuth && !isConfirmedCreator) {
-        // New creator OAuth: go set up creator profile
-        destination = "/configurar-perfil-creador";
-        // Mark that this session is mid-creator-onboarding so middleware can
-        // block navigation away from the form until it's submitted or cancelled.
-        pendingCookies.push({
-          name: "gma_creator_setup",
-          value: "1",
-          options: { path: "/", maxAge: 600, sameSite: "lax" as const },
-        });
-      } else {
-        const needsSetup = !hasRealName(finalName);
-        destination = needsSetup ? "/configurar-perfil" : next;
-      }
+      // Todo el mundo entra por el flujo normal: perfiles/inicio, o configurar-perfil si aún no hay nombre. (El alta de
+      // creadores está en cuarentena: _cuarentena/estudio-creadores.)
+      const needsSetup = !hasRealName(finalName);
+      const destination = needsSetup ? "/configurar-perfil" : next;
 
       const response = NextResponse.redirect(`${origin}${destination}`);
       pendingCookies.forEach(({ name, value, options }) =>
