@@ -1,6 +1,8 @@
 "use client";
+/// <reference types="react-dom/canary" />
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
 import { ArrowRight } from "@/components/ui/icons";
 
@@ -16,6 +18,7 @@ import { LoadingLabel } from "@/components/ui/loading-label";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteAurora } from "@/components/layout/site-aurora";
 import { enterAsGuest } from "@/lib/auth/guest-access";
+import { thumbUrl } from "@/lib/images/thumb";
 import type { MovieMedia } from "@/types/catalog";
 
 type WelcomeView = "hero" | "login" | "register";
@@ -100,11 +103,14 @@ export function LandingHero({ peliculas, cortos }: LandingHeroProps) {
     }
   }
 
-  // Portadas del túnel del giro (cortos y películas). Memorizadas: una lista nueva reconstruiría toda la escena.
+  // Portadas del túnel del giro (cortos y películas), en miniatura 640×360 (ver lib/images/thumb.ts): ~35 KB cada una en
+  // vez de ~285 KB. Memorizadas: una lista nueva reconstruiría toda la escena.
   const tunnelImages = useMemo(
-    () => [...cortos, ...peliculas].flatMap(item => item.imageUrl ? [{ src: item.imageUrl, alt: item.title }] : []),
+    () => [...cortos, ...peliculas].flatMap(item => item.imageUrl ? [{ src: thumbUrl(item.imageUrl), alt: item.title }] : []),
     [cortos, peliculas],
   );
+  // Se piden desde el HTML (en el <head>), sin esperar a que cargue el motor 3D: cuando el túnel arranca ya están.
+  for (const image of tunnelImages) preload(image.src, { as: "image" });
 
   // Cada franja con mensaje usa de fondo una imagen real del catálogo que ya se está enseñando en las filas.
   const filmBandImage = peliculas[0]?.imageUrl ?? cortos[0]?.imageUrl;
