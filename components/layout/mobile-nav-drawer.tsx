@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/
 import { Dialog } from "radix-ui";
 import { Menu, Xmark } from "@/components/ui/icons";
 import { NavbarBrand } from "@/components/layout/navbar-parts/brand";
-import { useIsCreator } from "@/hooks/use-is-creator";
 import { useIsGuest } from "@/hooks/use-is-guest";
 
 interface DrawerItem {
@@ -57,7 +56,6 @@ export function MobileNavDrawer() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const isGuest = useIsGuest();
-  const { isCreator } = useIsCreator();
 
   // Al cambiar de página (o al pasar a escritorio) el panel se cierra solo.
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -72,7 +70,6 @@ export function MobileNavDrawer() {
     isGuest
       ? { id: "login", label: "Entrar", href: "/?login=1", match: [] }
       : { id: "space", label: "Mi Espacio", href: "/mi-espacio", match: ["/mi-espacio", "/configuracion"] },
-    ...(isCreator ? [{ id: "studio", label: "Mi Estudio", href: "/mi-estudio", match: ["/mi-estudio"] }] : []),
     { id: "search", label: "Buscar", href: "/buscador", match: ["/buscador"] },
   ];
 
@@ -135,7 +132,7 @@ export function MobileNavDrawer() {
                 ref={panelRef}
                 tabIndex={-1}
                 className="fixed inset-y-0 left-0 z-[61] flex w-[min(86vw,23.75rem)] flex-col overflow-y-auto rounded-r-[0.75rem] bg-[var(--gma-preview)] pb-[calc(1.25rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)] shadow-[1.5rem_0_3.75rem_-1.25rem_rgba(0,0,0,0.8)] ring-1 ring-white/10 outline-none lg:hidden"
-                style={{ backgroundImage: "radial-gradient(140% 60% at 0% 100%, rgba(91,63,209,0.28) 0%, rgba(91,63,209,0) 70%), radial-gradient(120% 50% at 0% 0%, rgba(34,177,107,0.16) 0%, rgba(34,177,107,0) 70%)" }}
+                style={{ backgroundImage: "radial-gradient(140% 60% at 0% 100%, rgba(34,177,107,0.28) 0%, rgba(34,177,107,0) 70%), radial-gradient(120% 50% at 0% 0%, rgba(34,177,107,0.16) 0%, rgba(34,177,107,0) 70%)" }}
                 initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
                 animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}

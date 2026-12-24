@@ -22,7 +22,7 @@ const displayItalic: React.CSSProperties = {
 export function ProfileSelector() {
   const router      = useRouter();
   const searchParams = useSearchParams();
-  // Optional redirect after profile selection (e.g. ?next=/mi-estudio)
+  // Optional redirect after profile selection (e.g. ?next=/mi-espacio)
   const nextUrl = searchParams.get("next") ?? "/inicio";
 
   const profiles         = useProfileStore((s) => s.profiles);
@@ -104,7 +104,6 @@ export function ProfileSelector() {
         supabaseImageUrl={supabaseImageUrl}
         supabaseIconId={supabaseIconId}
         profiles={profiles}
-        nextUrl={nextUrl}
         onSelectSupabase={() => {
           setActiveProfile({ id: "__supabase__", name: supabaseName ?? "" });
           router.push(nextUrl);
@@ -125,7 +124,7 @@ export function ProfileSelector() {
 
 function ScreenA({
   supabaseName, supabaseColor, supabaseImageUrl, supabaseIconId,
-  profiles, nextUrl,
+  profiles,
   onSelectSupabase, onSelectSub, onEditSupabase, onEditSub, onAddProfile,
 }: {
   supabaseName:     string | null;
@@ -133,7 +132,6 @@ function ScreenA({
   supabaseImageUrl: string;
   supabaseIconId:   string;
   profiles:         readonly Profile[];
-  nextUrl:          string;
   onSelectSupabase: () => void;
   onSelectSub:      (profile: Profile) => void;
   onEditSupabase:   () => void;
@@ -145,7 +143,6 @@ function ScreenA({
   const startExpand = useTransitionStore((s) => s.startExpand);
   // Entrar a Mi Estudio se diferencia con la variante invertida (negro/verde)
   // de la misma animación — solo aplica al perfil principal, nunca a sub-perfiles.
-  const isCreatorEntry = nextUrl.startsWith("/mi-estudio");
 
   // El círculo que se expande usa el color de fondo que el usuario eligió para el perfil.
   const supabaseColorHex = supabaseColor.startsWith("#")
@@ -196,7 +193,7 @@ function ScreenA({
           {/* ── Primary Supabase profile ── */}
           {supabaseName !== null && (
             <ProfileCard
-              onClick={(rect) => triggerNav(rect, onSelectSupabase, supabaseName ?? "", "__supabase__", supabaseColorHex, isCreatorEntry ? "creator" : "viewer")}
+              onClick={(rect) => triggerNav(rect, onSelectSupabase, supabaseName ?? "", "__supabase__", supabaseColorHex, "viewer")}
               onEdit={onEditSupabase}
               glowColor={supabaseColor}
               label={supabaseName}

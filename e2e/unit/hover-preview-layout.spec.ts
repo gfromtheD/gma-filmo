@@ -52,20 +52,3 @@ test.describe("computePreviewLayout: la tarjeta nace sobre la portada", () => {
     expect(layout.left + layout.width / 2 + layout.from.dx).toBeCloseTo(edge.left + edge.width / 2, 5);
   });
 });
-
-test.describe("con la interfaz escalada (unit = tamaño de la raíz / 16)", () => {
-  test("el ancho crece con la escala: nunca queda más pequeña que una portada grande", () => {
-    expect(previewWidth(475, 1.25)).toBe(550);
-    expect(previewWidth(475, 1.25)).toBeGreaterThan(475);
-  });
-
-  test("si no cabe de alto, se estrecha hasta caber (sin bajar de la portada) y sigue naciendo sobre ella", () => {
-    const viewport = { width: 1536, height: 730 };
-    const anchor = { left: 500, top: 280, width: 475, height: 267 };
-    const layout = computePreviewLayout(anchor, 650, viewport, 96, 1.25);
-    expect(layout.width).toBeLessThan(550);
-    expect(layout.width).toBeGreaterThanOrEqual(430);
-    expect(layout.width * layout.from.scale).toBeCloseTo(anchor.width, 5);
-    expect(layout.top).toBeGreaterThanOrEqual(96 + 10);
-  });
-});

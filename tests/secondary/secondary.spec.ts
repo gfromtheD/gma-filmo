@@ -110,7 +110,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     });
     await page.route("**/inicio", route => route.fulfill({ contentType: "text/html", body: "<h1>Destino invitado de prueba</h1>" }));
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "El lugar para descubrir, compartir, sentir y disfrutar cine." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Un lugar para descubrir, compartir, explorar y apoyar cine independiente." })).toBeVisible();
     // LandingHero is server-rendered. Wait for its client hydration before the first interaction.
     await page.waitForTimeout(800);
     await expect(page.getByPlaceholder("Tu email")).toHaveCount(0);

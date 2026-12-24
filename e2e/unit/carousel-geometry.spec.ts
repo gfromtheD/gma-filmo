@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import {
-  CAROUSEL_SLOT_INSET,
   REFERENCE_IMAGE_WIDTH,
   carouselColumns,
   carouselPadLeft,
@@ -9,29 +8,30 @@ import {
 } from "../../lib/home/carousel-geometry";
 
 test.describe("carouselColumns (N tarjetas completas + un trozo)", () => {
-  test("2 en tableta, 3 desde 1000 px y 4 desde 2200 px", () => {
+  test("2 en tableta, 3 desde 1000 px y 4 desde 1500 px", () => {
     expect(carouselColumns(767)).toBeNull(); // móvil: no usa esta regla
     expect(carouselColumns(768)).toBe(2);
     expect(carouselColumns(999)).toBe(2);
     expect(carouselColumns(1000)).toBe(3);
-    expect(carouselColumns(1536)).toBe(3);
-    expect(carouselColumns(2199)).toBe(3);
-    expect(carouselColumns(2200)).toBe(4);
+    expect(carouselColumns(1499)).toBe(3);
+    expect(carouselColumns(1500)).toBe(4);
+    expect(carouselColumns(2560)).toBe(4);
   });
 });
 
 test.describe("carouselPadLeft", () => {
-  test("9 px sin escalar, y crece con la raíz", () => {
-    expect(carouselPadLeft()).toBe(9);
-    expect(carouselPadLeft(16)).toBe(9);
-    expect(carouselPadLeft(24)).toBe(13.5);
+  test("12 px en tableta y 56 px desde 1024 (la portada queda alineada con el título)", () => {
+    expect(carouselPadLeft(768)).toBe(12);
+    expect(carouselPadLeft(1023)).toBe(12);
+    expect(carouselPadLeft(1024)).toBe(56);
+    expect(carouselPadLeft(1920)).toBe(56);
   });
 });
 
-test.describe("carouselSlotWidth", () => {
+test.describe("carouselSlotWidth (medido en Filmin: 438 a 1440 px y 448 a 1920 px)", () => {
   test("reparte lo que queda tras el margen entre N tarjetas y el trozo de la siguiente", () => {
-    expect(carouselSlotWidth(1440, 1440)).toBeCloseTo((1440 - 9) / 3.16, 5);
-    expect(carouselSlotWidth(1536, 1536, 24)).toBeCloseTo((1536 - 13.5) / 3.16, 5);
+    expect(carouselSlotWidth(1440, 1440)).toBeCloseTo(438, 0);
+    expect(carouselSlotWidth(1920, 1920)).toBeCloseTo(448, 0);
   });
   test("en móvil no aplica", () => {
     expect(carouselSlotWidth(390, 390)).toBeNull();
@@ -39,23 +39,27 @@ test.describe("carouselSlotWidth", () => {
 });
 
 test.describe("topTenScale (el Top 10 crece lo mismo que las portadas de las demás filas)", () => {
-  const imageWidth = (w: number, root = 16) => (carouselSlotWidth(w, w, root) ?? 0) - (CAROUSEL_SLOT_INSET * root) / 16;
+  const imageWidth = (w: number) => (carouselSlotWidth(w, w) ?? 0) - 16;
 
-  const SIZES = [[1024, 16], [1280, 18], [1440, 19.25], [1536, 20], [1920, 20], [2560, 20]] as const;
-
-  test("nunca crece más que las portadas: como mucho, el cociente entre la portada de ahora y la de antes (316 px)", () => {
-    for (const [w, root] of SIZES) {
-      const unit = root / 16;
-      expect(topTenScale(w, w, root)).toBeLessThanOrEqual(imageWidth(w, root) / (REFERENCE_IMAGE_WIDTH * unit) + 1e-9);
+  test("es el cociente entre la portada de ahora y la de antes (316 px)", () => {
+    for (const w of [1024, 1280, 1440, 1600, 1920, 2560]) {
+      expect(topTenScale(w, w)).toBeCloseTo(imageWidth(w) / REFERENCE_IMAGE_WIDTH, 5);
     }
   });
 
-  test("la tarjeta abierta y tres recogidas caben en la fila: al abrirse no se sale por la derecha", () => {
-    for (const [w, root] of SIZES) {
-      const unit = root / 16;
-      const s = topTenScale(w, w, root);
-      const used = (616 + 3 * 200) * unit * s + (2 * 12 + 3 * 6) * unit;
-      expect(used).toBeLessThanOrEqual(w + 0.5);
+  test("a 1440 px crece ~1,34 veces (de 316 a 422 px de portada)", () => {
+    expect(topTenScale(1440, 1440)).toBeCloseTo(1.335, 2);
+  });
+
+  test("a 1920 px crece ~1,37 veces", () => {
+    expect(topTenScale(1920, 1920)).toBeCloseTo(1.367, 2);
+  });
+
+  test("la diferencia de tamaño con las demás filas se mantiene: el Top 10 siempre mide 300/178 de su altura", () => {
+    for (const w of [1100, 1280, 1440, 1700, 1920]) {
+      const topTenHeight = 300 * topTenScale(w, w);
+      const imageHeight = (imageWidth(w) * 9) / 16;
+      expect(topTenHeight / imageHeight).toBeCloseTo(300 / ((REFERENCE_IMAGE_WIDTH * 9) / 16), 2);
     }
   });
 

@@ -3,11 +3,14 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useInView } from "motion/react";
 import { RiseIn } from "@/components/ui/landing-message-band";
+import { LandingStoryMedia, type StoryVideo } from "@/components/ui/landing-story-media";
 
 /** Un mensaje de la historia: foto a pantalla completa con su texto en un lado. */
 export interface LandingStoryScene {
   readonly imageUrl: string;
   readonly imageAlt: string;
+  /** Vídeo corto opcional que se alterna en bucle con la foto. */
+  readonly video?: StoryVideo;
   readonly title: string;
   readonly description: string;
   readonly cta: ReactNode;
@@ -47,8 +50,7 @@ function Scene({ scene, fadeTop, fadeBottom }: { readonly scene: LandingStorySce
     <div ref={ref} className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden max-sm:items-end">
       {/* Foto y velo se funden juntos arriba y abajo: si el velo no se fundiera, dejaría un borde recto. */}
       <div className="absolute inset-0 -z-10" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={scene.imageUrl} alt={scene.imageAlt} loading="lazy" decoding="async"
+        <LandingStoryMedia imageUrl={scene.imageUrl} imageAlt={scene.imageAlt} video={scene.video}
           className="absolute inset-0 h-full w-full object-cover [object-position:var(--focus)] max-sm:[object-position:var(--focus-mobile)]"
           style={{ "--focus": scene.focus ?? "center", "--focus-mobile": scene.mobileFocus ?? scene.focus ?? "center" } as CSSProperties} />
         <div aria-hidden="true" className={`absolute inset-0 ${VEIL[scene.side]}`} />

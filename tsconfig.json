@@ -38,10 +38,12 @@
     "**/*.mts",
     ".next-responsive/types/**/*.ts",
     ".next-support/types/**/*.ts",
-    ".next-player/types/**/*.ts"
+    ".next-player/types/**/*.ts",
+    ".next-cuarentena/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "work"
+    "work",
+    "_cuarentena"
   ]
 }

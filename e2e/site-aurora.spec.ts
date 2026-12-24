@@ -38,7 +38,7 @@ for (const path of PAGES) {
     expect(info.zIndex).toBe("-1");
     expect(info.pointerEvents).toBe("none");
     expect(info.ariaHidden).toBe("true");
-    expect(info.blobs).toBe(4);
+    expect(info.blobs).toBe(3);
     expect(info.box).toEqual(info.viewport);
   });
 }
@@ -68,7 +68,7 @@ test("al navegar de Inicio a otra página la aurora aparece, y al volver desapar
   await expect(page.locator("[data-site-aurora]")).toHaveCount(0);
 });
 
-test("las manchas son dos verdes, un violeta y un teal, hechas con degradados (sin filtro de desenfoque)", async ({ page }) => {
+test("las manchas son dos verdes y un teal (sin violeta), hechas con degradados (sin filtro de desenfoque)", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/cortos");
   const blobs = await page.evaluate(() =>
@@ -79,7 +79,7 @@ test("las manchas son dos verdes, un violeta y un teal, hechas con degradados (s
   );
   const colors = blobs.map((b) => (b.image.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/) ?? []).slice(1, 4).join(","));
   expect(colors.filter((c) => c === "34,177,107").length).toBe(2); // verdes
-  expect(colors).toContain("91,63,209"); // violeta
+  expect(colors).not.toContain("91,63,209"); // sin violeta: el fondo es verde y oscuro, como en la bienvenida
   expect(colors).toContain("19,140,150"); // teal
   for (const b of blobs) {
     expect(b.image).toMatch(/radial-gradient/);
@@ -111,6 +111,6 @@ test("el negro de base es casi neutro y el contenido queda por encima de las man
 
 test("el buscador ya no lleva su propia aurora duplicada", async ({ page }) => {
   await open(page, "/buscador");
-  expect(await page.locator("[data-aurora-blob]").count()).toBe(4);
+  expect(await page.locator("[data-aurora-blob]").count()).toBe(3);
   expect(await page.locator(".aurora-blob").count()).toBe(0);
 });

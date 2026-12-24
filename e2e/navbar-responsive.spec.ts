@@ -108,16 +108,16 @@ for (const width of WIDTHS) {
         await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
       });
 
-      test("escritorio: las secciones van a la izquierda, pegadas a la marca, no centradas", async ({ page }) => {
+      test("escritorio: las secciones van centradas en la barra, como en Filmin", async ({ page }) => {
         await openHome(page);
-        const brand = (await page.locator("header").getByRole("link", { name: "GMA" }).first().boundingBox())!;
+        const brand = (await page.locator("header").getByRole("link", { name: "Manzoo" }).first().boundingBox())!;
         const nav = (await page.getByRole("navigation", { name: "Principal" }).boundingBox())!;
         const search = (await page.locator("header").getByRole("link", { name: "Buscador" }).boundingBox())!;
-        // Empieza justo después de la marca (separación corta): no está centrado en la cabecera.
-        expect(nav.x - (brand.x + brand.width)).toBeGreaterThanOrEqual(8);
-        expect(nav.x - (brand.x + brand.width)).toBeLessThanOrEqual(24); // todavía más pegado: como en Filmin
-        // Y no invade los controles de la derecha.
-        expect(nav.x + nav.width).toBeLessThan(search.x - 24);
+        // El centro del menú coincide con el centro de la ventana (las columnas de los lados miden lo mismo).
+        expect(Math.abs(nav.x + nav.width / 2 - width / 2)).toBeLessThanOrEqual(2);
+        // Sin pisar la marca ni los controles de la derecha.
+        expect(nav.x).toBeGreaterThan(brand.x + brand.width + 16);
+        expect(nav.x + nav.width).toBeLessThan(search.x - 16);
       });
 
       test("escritorio: la sección actual no lleva línea verde debajo (solo queda marcada para lectores de pantalla)", async ({ page }) => {

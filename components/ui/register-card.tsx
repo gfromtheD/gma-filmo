@@ -8,7 +8,6 @@ import { AUTH_GOOGLE, AUTH_INPUT, AUTH_NOTICE_ERROR, AUTH_NOTICE_OK, AUTH_SECOND
 
 interface RegisterCardProps {
   onLogin?: () => void;
-  onCreatorRegister?: () => void;
 }
 
 export function RegisterCard({ onLogin }: RegisterCardProps) {

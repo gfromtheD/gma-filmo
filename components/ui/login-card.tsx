@@ -9,7 +9,6 @@ import { AUTH_GOOGLE, AUTH_INPUT, AUTH_NOTICE_ERROR, AUTH_NOTICE_OK, AUTH_SECOND
 
 interface LoginCardProps {
   onRegister?: () => void;
-  onCreatorRegister?: () => void;
 }
 
 function LoginCardInner({ onRegister }: LoginCardProps) {
@@ -169,10 +168,10 @@ function LoginCardInner({ onRegister }: LoginCardProps) {
   );
 }
 
-export function LoginCard({ onRegister, onCreatorRegister }: LoginCardProps) {
+export function LoginCard({ onRegister }: LoginCardProps) {
   return (
     <Suspense fallback={<div />}>
-      <LoginCardInner onRegister={onRegister} onCreatorRegister={onCreatorRegister} />
+      <LoginCardInner onRegister={onRegister} />
     </Suspense>
   );
 }

@@ -26,10 +26,10 @@ test.describe("cabeceras y pies de tarjeta", () => {
     await row.scrollIntoViewIfNeeded();
     await expect(row.getByText("Lo último que se ha añadido al catálogo")).toBeVisible();
     const header = row.getByRole("heading", { name: "Recién llegados" }).locator("..");
-    // 3 px que crecen con la escala de la interfaz (de 3 a 4,5 px; el navegador redondea el borde).
+    // 0,1875 rem: en escritorio la plataforma va compacta (raíz de 9 px) y el navegador redondea el borde a 1–2 px.
     const bar = await header.evaluate((el) => parseFloat(getComputedStyle(el).borderLeftWidth));
-    expect(bar).toBeGreaterThanOrEqual(3);
-    expect(bar).toBeLessThanOrEqual(4.5);
+    expect(bar).toBeGreaterThanOrEqual(1);
+    expect(bar).toBeLessThanOrEqual(2);
   });
 
   test("bajo cada portada va el título y el año, sin etiqueta de Cortometraje", async ({ page }) => {
@@ -44,10 +44,10 @@ test.describe("cabeceras y pies de tarjeta", () => {
 });
 
 test.describe("Top 10", () => {
-  test("la primera tarjeta es ancha (616 × 1,146 = 706 px a 1440 px) y el resto verticales (200 × 1,143 = 229 px): caben la abierta y tres recogidas", async ({ page }) => {
+  test("la primera tarjeta es ancha (666 px a 1440 px) y el resto verticales (216 px): caben la abierta y tres recogidas", async ({ page }) => {
     await openHome(page);
     await topTen(page).scrollIntoViewIfNeeded();
-    await expect.poll(() => slotWidths(page)).toEqual([706, 229, 229, 229]);
+    await expect.poll(() => slotWidths(page)).toEqual([666, 216, 216, 216]);
     await expect(topTen(page).getByRole("link", { name: "Ver ahora" })).toHaveCount(1);
   });
 
@@ -58,7 +58,7 @@ test.describe("Top 10", () => {
     const third = section.locator("article").nth(2);
     const box = await third.boundingBox();
     await page.mouse.move((box?.x ?? 0) + 40, (box?.y ?? 0) + 140, { steps: 4 });
-    await expect.poll(() => slotWidths(page), { timeout: 4_000 }).toEqual([229, 229, 706, 229]);
+    await expect.poll(() => slotWidths(page), { timeout: 4_000 }).toEqual([216, 216, 666, 216]);
     // El botón de ver y la descripción pasan a la tarjeta abierta.
     await expect(third.getByRole("link", { name: "Ver ahora" })).toBeVisible();
     await expect(section.locator("article").first().getByRole("link", { name: "Ver ahora" })).toHaveCount(0);
@@ -86,9 +86,10 @@ test("orden de las filas: recién llegados, Top 10, recomendaciones y, al final,
 
 /**
  * Tamaño de las tarjetas: cada celda se calcula para que quepan N tarjetas completas más un trozo (~0,16) de la
- * siguiente, que invita a deslizar. N = 2 en tableta, 3 desde 1000 px y 4 desde 2200 px. Las portadas van casi
+ * siguiente, que invita a deslizar. N = 2 en tableta, 3 desde 1000 px y 4 desde 1100 px (en escritorio la plataforma
+ * va compacta, como el navegador al 50 %, así que el corte de 2200 px de ventana doble cae en 1100). Las portadas van casi
  * juntas: 3 px a cada lado de la imagen y 9 px de margen en la fila, así que la primera queda a 12 px del borde,
- * alineada con la barra del título. Todo en rem: desde 1024 px crece con la escala de la interfaz (raíz de 16 a 18 px).
+ * alineada con la barra del título. Todo en rem: desde 1024 px la raíz de la plataforma es de 9 px.
  */
 const PEEK = 0.16;
 const SIZES: ReadonlyArray<readonly [number, number]> = [
@@ -97,11 +98,11 @@ const SIZES: ReadonlyArray<readonly [number, number]> = [
   [999, 2],
   [1000, 3],
   [1024, 3],
-  [1280, 3],
-  [1536, 3],
-  [1920, 3],
-  [2199, 3],
-  [2200, 4],
+  [1099, 3],
+  [1100, 4],
+  [1280, 4],
+  [1536, 4],
+  [1920, 4],
   [2560, 4],
 ];
 
@@ -147,16 +148,16 @@ for (const [width, visible] of SIZES) {
   });
 }
 
-test("a 1536 px (portátil con Windows al 125 %) la interfaz va a 1,125× y caben 3 portadas de ~476 px", async ({ browser }) => {
+test("a 1536 px (portátil con Windows al 125 %) la plataforma va compacta (raíz de 9 px) y caben 4 portadas de ~365 px", async ({ browser }) => {
   const baseURL = `http://localhost:${process.env.E2E_PORT ?? 3000}`;
   const context = await browser.newContext({ baseURL, viewport: { width: 1536, height: 730 }, reducedMotion: "reduce" });
   await context.addCookies([{ name: "gma_guest", value: "1", url: baseURL }]);
   const page = await context.newPage();
   await page.goto("/inicio", { waitUntil: "load" });
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("18px");
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("9px");
   const row = page.locator("section.group\\/row", { has: page.getByRole("heading", { name: "Recién llegados" }) });
   await row.scrollIntoViewIfNeeded();
   const artW = await row.evaluate((s) => (s.querySelector("div.overflow-x-auto a > div") as HTMLElement).getBoundingClientRect().width);
-  expect(Math.abs(artW - 476)).toBeLessThanOrEqual(6);
+  expect(Math.abs(artW - 365)).toBeLessThanOrEqual(6);
   await context.close();
 });

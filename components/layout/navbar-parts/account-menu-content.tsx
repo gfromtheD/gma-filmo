@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
-import { Bookmark, Dashboard, LogOut, NavArrowRight, OpenNewWindow, Settings, User } from "iconoir-react";
+import { Bookmark, LogOut, NavArrowRight, OpenNewWindow, Settings, User } from "iconoir-react";
 import { UserAvatar } from "@/components/layout/navbar-parts/avatars";
 import { NotificationsSubmenu } from "@/components/layout/navbar-parts/notifications-submenu";
 import type { AppNotification } from "@/hooks/use-notifications";
@@ -23,9 +23,8 @@ interface AccountMenuContentProps {
   readonly avatarColor: string;
   readonly avatarImageUrl?: string;
   readonly avatarIconId?: string;
-  readonly isCreator: boolean;
   readonly isSigningOut: boolean;
-  /** Avisos: respuestas a sus comentarios y, para creadores, valoraciones de sus obras. */
+  /** Avisos: respuestas a sus comentarios. */
   readonly notifications: { readonly items: readonly AppNotification[]; readonly unread: number; readonly isLoaded: boolean; readonly onMarkAllRead: () => void };
   readonly onSignOut: () => void;
 }
@@ -41,7 +40,6 @@ export function AccountMenuContent({
   avatarColor,
   avatarImageUrl,
   avatarIconId,
-  isCreator,
   isSigningOut,
   notifications,
   onSignOut,
@@ -112,17 +110,8 @@ export function AccountMenuContent({
               <span>Mi lista</span>
             </Link>
           </DropdownMenu.Item>
-          {isCreator && (
-            // En escritorio Mi Estudio está en la barra superior; en móvil/tableta solo se llega desde aquí.
-            <DropdownMenu.Item asChild>
-              <Link href="/mi-estudio" className={`${ITEM_CLASS} lg:hidden`}>
-                <Dashboard {...ICON_PROPS} />
-                <span>Mi Estudio</span>
-              </Link>
-            </DropdownMenu.Item>
-          )}
           <NotificationsSubmenu
-            items={notifications.items} unread={notifications.unread} isLoaded={notifications.isLoaded} isCreator={isCreator}
+            items={notifications.items} unread={notifications.unread} isLoaded={notifications.isLoaded}
             itemClassName={ITEM_CLASS} onMarkAllRead={notifications.onMarkAllRead}
           />
           <DropdownMenu.Item asChild>

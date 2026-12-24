@@ -57,7 +57,7 @@ test("el contenido de la ficha queda por encima del brillo y sigue siendo legibl
       if (!Number.isNaN(zi) && getComputedStyle(node).position !== "static" && zi >= 1) { content = Math.max(content, zi); }
       node = node.parentElement;
     }
-    const footer = document.querySelector("[data-footer-reveal]") as HTMLElement;
+    const footer = document.querySelector("[data-site-footer]") as HTMLElement;
     return { content, footer: parseInt(getComputedStyle(footer).zIndex, 10) };
   });
   expect(z.content).toBeGreaterThanOrEqual(2);

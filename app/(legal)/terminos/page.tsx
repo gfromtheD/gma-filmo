@@ -17,13 +17,13 @@ export default function TerminosPage() {
           Condiciones de uso
         </h1>
         <p style={{ marginTop: 16, fontSize: 13, color: "#585858" }}>
-          Última actualización: junio de 2026
+          Última actualización: diciembre de 2026
         </p>
       </div>
 
       {/* Intro */}
       <p style={{ fontSize: 15, lineHeight: 1.75, color: "#BBBBBB", marginBottom: 48, marginTop: 0 }}>
-        Manzoo es una plataforma gratuita y sin publicidad creada por Generación Maldita para que
+        Manzoo es una plataforma independiente, gratuita y sin publicidad, inspirada en la comunidad de Generación Maldita, para que
         directores, guionistas y creadores audiovisuales independientes puedan distribuir su obra y
         llegar a nuevos públicos. Estas condiciones explican cómo funciona, qué se espera de quienes
         la usan y qué responsabilidades asume cada parte. Intentamos ser lo más claros posible.
@@ -35,16 +35,16 @@ export default function TerminosPage() {
         <Section title="1. Qué es Manzoo">
           Manzoo es un servicio de distribución y descubrimiento de cine independiente. No producimos
           contenido, no vendemos licencias y no obtenemos ningún beneficio económico de la plataforma.
-          Somos un espacio: facilitamos que los creadores suban su obra y que el público la encuentre y
-          disfrute de forma completamente gratuita.
+          Somos un espacio: acercamos la obra de creadores independientes a un público que puede
+          disfrutarla de forma completamente gratuita.
         </Section>
 
         <Section title="2. Quién puede usar la plataforma">
           Cualquier persona puede registrarse como espectador y acceder a todo el contenido sin coste.
-          Los creadores que deseen publicar su obra deben completar el proceso de registro como creador,
-          que incluye facilitar información básica sobre su estudio o proyecto y aceptar expresamente estas
-          condiciones. El registro implica que el creador confirma que tiene los derechos necesarios sobre
-          lo que va a publicar.
+          Por ahora la publicación de obras nuevas por parte de los creadores está en pausa: no es posible
+          darse de alta como creador ni subir contenido. Las obras ya publicadas siguen disponibles, y lo
+          que dicen los apartados 3 a 7 sobre ellas y sobre sus creadores se sigue aplicando. Al registrarse,
+          cada creador confirmó que tenía los derechos necesarios sobre lo que publicó.
         </Section>
 
         <Section title="3. Responsabilidad del creador sobre el contenido">
@@ -67,8 +67,8 @@ export default function TerminosPage() {
           Si quieres que tu obra llegue a más gente, puedes autorizar que Manzoo use fragmentos o
           clips de tu contenido en nuestras redes sociales oficiales con fines promocionales —siempre
           mencionando tu autoría. Esta autorización es completamente voluntaria, no forma parte de las
-          condiciones de uso generales y puedes revocarla en cualquier momento desde la configuración de
-          tu perfil de creador o escribiéndonos directamente.
+          condiciones de uso generales y puedes revocarla en cualquier momento escribiéndonos
+          directamente.
         </Section>
 
         <Section title="6. Contenido prohibido y moderación">

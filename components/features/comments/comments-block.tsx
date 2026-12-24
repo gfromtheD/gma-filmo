@@ -315,8 +315,6 @@ function CommentCard({
   currentUserId,
   onReplyAdded,
   onDeleted,
-  onPinChange,
-  viewerIsCreator,
   durationSeconds,
   highlightId,
   threadId,
@@ -332,8 +330,6 @@ function CommentCard({
   currentUserId: string | null;
   onReplyAdded:  (parentId: number, reply: Comment) => void;
   onDeleted:     (comment: Comment) => void;
-  onPinChange:   (commentId: number, pinned: boolean) => void;
-  viewerIsCreator: boolean;
   durationSeconds: number | null;
   highlightId:   number | null;
 }) {
@@ -354,8 +350,7 @@ function CommentCard({
   const [draft, setDraft]         = useState(comment.content);
   const [isSaving, setIsSaving]   = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
-  const [hearted, setHearted]     = useState(Boolean(comment.creator_hearted));
-  const [creatorError, setCreatorError] = useState<string | null>(null);
+  const hearted = Boolean(comment.creator_hearted);
   const pinned = Boolean(comment.pinned_at);
 
   async function handleSaveEdit() {
@@ -369,17 +364,6 @@ function CommentCard({
     setText(typeof result.data.content === "string" ? result.data.content : next);
     setEditedAt(typeof result.data.edited_at === "string" ? result.data.edited_at : new Date().toISOString());
     setIsEditing(false);
-  }
-
-  async function handleCreatorAction(action: "pin" | "unpin" | "heart" | "unheart") {
-    setCreatorError(null);
-    const result = await patchComment({ commentId: comment.id, action });
-    if (!result.ok) {
-      setCreatorError(result.error === "feature_unavailable" ? "Esta función aún no está disponible." : "No se pudo completar la acción.");
-      return;
-    }
-    if (action === "heart" || action === "unheart") setHearted(action === "heart");
-    else onPinChange(comment.id, action === "pin");
   }
 
   async function handleLike() {
@@ -565,34 +549,9 @@ function CommentCard({
             </button>
           )}
 
-          {viewerIsCreator && (
-            <>
-              <button
-                type="button"
-                onClick={() => void handleCreatorAction(hearted ? "unheart" : "heart")}
-                aria-pressed={hearted}
-                className={`text-[0.8125rem] font-bold transition-colors ${FOCUS} ${hearted ? "text-[#22B16B]" : "text-[#BBBBBB] hover:text-white"}`}
-              >
-                {hearted ? "Quitar corazón" : "Dar corazón"}
-              </button>
-              {!isReply && (
-                <button
-                  type="button"
-                  onClick={() => void handleCreatorAction(pinned ? "unpin" : "pin")}
-                  aria-pressed={pinned}
-                  className={`text-[0.8125rem] font-bold text-[#BBBBBB] transition-colors hover:text-white ${FOCUS}`}
-                >
-                  {pinned ? "Quitar fijado" : "Fijar"}
-                </button>
-              )}
-            </>
-          )}
-
           <CommentModerationMenu
             commentId={comment.id}
             canReport={Boolean(currentUserId) && !isGuest && !isOwn}
-            canHide={viewerIsCreator && !isOwn}
-            onHidden={() => onDeleted(comment)}
           />
 
           {isOwn && (
@@ -627,10 +586,6 @@ function CommentCard({
             )
           )}
         </div>
-
-        {creatorError && (
-          <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{creatorError}</p>
-        )}
 
         {deleteError && (
           <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-red-200">{deleteError}</p>
@@ -690,8 +645,6 @@ function CommentCard({
                   setRepliesShown((n) => Math.max(n, replyCount + 1));
                 }}
                 onDeleted={onDeleted}
-                onPinChange={onPinChange}
-                viewerIsCreator={viewerIsCreator}
                 durationSeconds={durationSeconds}
                 highlightId={highlightId}
                 threadId={comment.id}
@@ -777,11 +730,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading]);
 
-  function handlePinChange(commentId: number, pinned: boolean) {
-    const now = new Date().toISOString();
-    setComments((prev) => prev.map((c) => ({ ...c, pinned_at: pinned && c.id === commentId ? now : null })));
-  }
-
   function handleNewComment(comment: Comment) {
     setComments((prev) => [comment, ...prev]);
   }
@@ -810,7 +758,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
 
   const sorted = sortThreads(comments, sort);
   const visible = sorted.slice(0, visibleCount);
-  const viewerIsCreator = comments.some((c) => c.viewer_is_creator);
 
   return (
     <section className="mx-auto w-full max-w-[48rem]">
@@ -869,8 +816,6 @@ export function CommentsBlock({ peliculaId, movieSlug, workType = "cortometraje"
               currentUserId={currentUserId}
               onReplyAdded={handleReplyAdded}
               onDeleted={handleDeleted}
-              onPinChange={handlePinChange}
-              viewerIsCreator={viewerIsCreator}
               durationSeconds={durationSeconds}
               highlightId={highlightId}
             />

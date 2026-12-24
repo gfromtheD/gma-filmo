@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Cuadrícula de portadas del catálogo (horizontales 16:9). Columnas como en Filmin, con los cambios de escritorio
- * corridos por la escala de la interfaz (ver lib/catalog/grid.ts): 3 hasta 1300 px, 4 hasta 1900, 5 hasta 2400.
+ * Cuadrícula de portadas del catálogo (horizontales 16:9) con los mismos cambios de columnas que el catálogo de
+ * Filmin (medido: 1 columna hasta ~700 px, 2 hasta ~1000, 3 hasta ~1150, 4 hasta ~1500 y 5 a partir de ahí).
  */
 
 const CASES: readonly { width: number; columns: number }[] = [
@@ -14,15 +14,17 @@ const CASES: readonly { width: number; columns: number }[] = [
   { width: 999, columns: 2 },
   { width: 1000, columns: 3 },
   { width: 1024, columns: 3 },
+  { width: 1100, columns: 3 },
   { width: 1149, columns: 3 },
-  { width: 1299, columns: 3 },
-  { width: 1300, columns: 4 },
+  { width: 1150, columns: 4 },
+  { width: 1280, columns: 4 },
   { width: 1440, columns: 4 },
-  { width: 1536, columns: 4 },
-  { width: 1899, columns: 4 },
-  { width: 1900, columns: 5 },
-  { width: 2399, columns: 5 },
-  { width: 2400, columns: 6 },
+  { width: 1499, columns: 4 },
+  { width: 1500, columns: 5 },
+  { width: 1600, columns: 5 },
+  { width: 1920, columns: 5 },
+  { width: 2299, columns: 5 },
+  { width: 2300, columns: 6 },
   { width: 2560, columns: 6 },
 ];
 
@@ -44,7 +46,6 @@ async function measure(page: Page, width: number) {
       cardWidth: Math.round(first.width),
       ratio: Number((art.width / art.height).toFixed(2)),
       columnGap: gaps[0] ?? null,
-      unit: parseFloat(getComputedStyle(document.documentElement).fontSize) / 16,
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       cardCount: cards.length,
     };
@@ -62,7 +63,7 @@ for (const { width, columns } of CASES) {
     // Se mantienen horizontales (16:9), nunca cuadradas ni verticales.
     expect(m.ratio).toBeGreaterThan(1.7);
     expect(m.ratio).toBeLessThan(1.85);
-    if (columns > 1) expect(Math.abs((m.columnGap ?? 0) - Math.round(16 * m.unit))).toBeLessThanOrEqual(1); // 16 px, con la escala
+    if (columns > 1) expect(m.columnGap).toBe(16); // espaciado constante
   });
 }
 
@@ -80,6 +81,6 @@ test("la página «Películas» (/peliculas) usa la misma cuadrícula que los co
   await page.goto("/peliculas", { waitUntil: "load" });
   await expect(page.getByRole("heading", { name: "Películas", level: 1 })).toBeVisible({ timeout: 20_000 });
   // La cuadrícula del catálogo se reconoce por su clase de 4 columnas (el primer `div.grid` de la página es la barra superior).
-  const cols = await page.locator('div.grid[class*="min-[1300px]:grid-cols-4"]').first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  const cols = await page.locator('div.grid[class*="min-[1150px]:grid-cols-4"]').first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cols).toBe(4);
 });

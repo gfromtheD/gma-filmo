@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, User } from "iconoir-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { LoginRequiredDialog } from "@/components/ui/login-required-dialog";
 import { ProfileAvatar } from "@/components/ui/profile-avatar";
 import { Segmented } from "@/components/ui/segmented";
@@ -13,7 +13,6 @@ import { ProfileEditModal, type SubProfileValues } from "@/components/features/p
 import { useUserProfile } from "@/hooks/use-user-profile";
 import { useActiveProfileDisplay } from "@/hooks/use-active-profile-display";
 import { useSettingsPrefs, type SubtitleBackground, type SubtitleSize } from "@/hooks/use-settings-prefs";
-import { useIsCreator } from "@/hooks/use-is-creator";
 import { useProgress } from "@/hooks/use-progress";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { COLOR_VALUES, type AvatarColor } from "@/lib/data/profile-avatars";
@@ -346,46 +345,6 @@ function DataExportRow() {
   );
 }
 
-/** Solo creadores: avisos cuando valoran sus obras. Se guarda en su ficha, así vale en todos sus dispositivos. */
-function CreatorNotificationsRow() {
-  const [isEnabled, setIsEnabled] = useState<boolean | null>(null);
-  const [feedback, setFeedback] = useState<Feedback>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      const supabase = getSupabaseBrowserClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-      const { data, error } = await supabase.from("creator_profiles").select("notify_ratings").eq("user_id", user.id).maybeSingle();
-      if (!cancelled && !error && data) setIsEnabled(data.notify_ratings);
-    })();
-    return () => { cancelled = true; };
-  }, []);
-
-  async function handleChange(next: boolean) {
-    setIsEnabled(next);
-    setFeedback(null);
-    const supabase = getSupabaseBrowserClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    const { error } = user
-      ? await supabase.from("creator_profiles").update({ notify_ratings: next }).eq("user_id", user.id)
-      : { error: true };
-    if (error) { setIsEnabled(!next); setFeedback({ text: "No se pudo guardar. Inténtalo de nuevo.", danger: true }); }
-  }
-
-  if (isEnabled === null) return null; // cargando, o la preferencia aún no existe en la base de datos
-  return (
-    <Row title="Notificaciones" description="Te avisamos en el menú de tu cuenta cuando alguien valora una de tus obras.">
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-[0.875rem] text-[#D0D0D0]">{isEnabled ? "Avisarme de las valoraciones" : "Sin avisos de valoraciones"}</span>
-        <Switch label="Avisarme cuando valoren mis obras" checked={isEnabled} onChange={(v) => void handleChange(v)} />
-      </div>
-      <FeedbackText feedback={feedback} />
-    </Row>
-  );
-}
-
 function SectionTitle({ children }: { readonly children: ReactNode }) {
   return <h2 className="mt-3 px-1 text-[0.8438rem] font-semibold text-[#8A8A8A]">{children}</h2>;
 }
@@ -467,8 +426,7 @@ function GuestProfileCard({ onLocked }: { readonly onLocked: OnLocked }) {
 }
 
 /**
- * Configuración: solo lo que de verdad funciona. El perfil activo; la cuenta (correo, contraseña y, para creadores,
- * avisos de valoraciones); la reproducción (subtítulos y vistas previas); privacidad (historial, descarga de datos y
+ * Configuración: solo lo que de verdad funciona. El perfil activo; la cuenta (correo y contraseña); la reproducción (subtítulos y vistas previas); privacidad (historial, descarga de datos y
  * sesiones) y, aparte, eliminar la cuenta.
  */
 export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean }) {
@@ -477,7 +435,6 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
   const [lock, setLock] = useState<LockInfo | null>(null);
   const profile = useUserProfile();
   const { prefs, set } = useSettingsPrefs();
-  const { isCreator } = useIsCreator();
 
   const rise: Variants = reduceMotion
     ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
@@ -518,7 +475,6 @@ export function SettingsScreen({ isGuest = false }: { readonly isGuest?: boolean
             </Row>
           </>
         )}
-        {!isGuest && isCreator && <CreatorNotificationsRow />}
       </motion.section>
 
       <motion.div variants={rise}><SectionTitle>Reproducción</SectionTitle></motion.div>

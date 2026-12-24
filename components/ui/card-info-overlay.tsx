@@ -34,18 +34,15 @@ export function CardInfoOverlay({ item }: CardInfoOverlayProps) {
       data-card-overlay
       className="pointer-events-none absolute inset-0 z-[4] flex flex-col justify-between bg-black/80 p-4 opacity-0 transition-opacity duration-[250ms] ease-out group-has-[:focus-visible]/card:opacity-100 group-data-[armed=true]/card:opacity-100 group-hover/card:opacity-100 group-hover/card:duration-[350ms] motion-reduce:transition-none"
     >
-      {/* La sinopsis ocupa solo el alto que deja la tarjeta (las pequeñas no caben 5 líneas) y se funde al final. */}
-      <div className="flex min-h-0 flex-1 flex-col gap-2">
-        <p className={`shrink-0 text-[0.75rem] font-medium leading-[0.75rem] text-[#969696] ${RISE_1}`}>{meta.join(" · ")}</p>
+      <div className="flex flex-col gap-2">
+        <p className={`text-[12px] font-medium leading-[12px] text-[#969696] ${RISE_1}`}>{meta.join(" · ")}</p>
         {item.synopsis && (
-          <div className="min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,black_calc(100%-1.25rem),transparent)]">
-            <p className={`line-clamp-5 text-[0.75rem] font-medium leading-[1.125rem] text-white ${RISE_2}`}>{item.synopsis}</p>
-          </div>
+          <p className={`line-clamp-5 text-[12px] font-medium leading-[18px] text-white ${RISE_2}`}>{item.synopsis}</p>
         )}
       </div>
       {/* La clasificación por edad no se muestra hasta que exista el dato real (hoy es un valor fijo). */}
       {item.communityScore && (
-        <p data-overlay-score className={`mt-2 shrink-0 pr-8 text-[0.75rem] font-semibold leading-4 text-white ${RISE_3}`}>
+        <p data-overlay-score className={`text-[12px] font-semibold leading-4 text-white ${RISE_3}`}>
           <span className="text-[#22B16B]">★</span> {formatCommunityScore(item.communityScore.average)}
           <span className="font-medium text-[#969696]"> · {item.communityScore.votes} {item.communityScore.votes === 1 ? "valoración" : "valoraciones"}</span>
         </p>

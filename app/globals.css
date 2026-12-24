@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* El código en cuarentena (_cuarentena/) no forma parte de la web: Tailwind no lo lee. */
+@source not "../_cuarentena";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -69,8 +71,8 @@
 
 :root {
   /*
-   * GMA design tokens — single source of truth, always-dark palette: un negro casi neutro (con un toque mínimo de
-   * violeta) sobre el que flota el fondo de aurora (SiteAurora). Cambiar de paleta es cambiar estos valores.
+   * GMA design tokens — single source of truth, always-dark palette: un negro casi neutro sobre el que flota el
+   * fondo de aurora verde (SiteAurora). Cambiar de paleta es cambiar estos valores.
    *   bg / bg-secondary  fondo de la plataforma, barra superior y pie
    *   surface-2          tarjetas y paneles hundidos
    *   panel              paneles y menús
@@ -82,9 +84,9 @@
   --gma-bg-secondary:   #070709;
   --gma-surface:        #1C1C21;
   --gma-surface-2:      #0E0E11;
-  /* Tarjeta flotante: el violeta del fondo (SiteAurora) oscurecido, de arriba a abajo. */
-  --gma-preview:        #1C1633;
-  --gma-preview-end:    #17122B;
+  /* Tarjeta flotante: el verde del fondo (SiteAurora) oscurecido, de arriba a abajo. */
+  --gma-preview:        #12241B;
+  --gma-preview-end:    #0D1A14;
   --gma-panel:          #141417;
   --gma-line-strong:    #33333A;
   --gma-accent:         #22B16B;
@@ -100,7 +102,7 @@
   --gma-r-container:    0.75rem;
   --gma-r-pill:         999px;
 
-  /* Alto de la cabecera fija: 3.5rem en móvil y 4rem desde el punto de cambio de la navbar (lg = 1024px); crece con la escala. */
+  /* Alto de la cabecera fija: 3.5rem en móvil y 4rem desde el punto de cambio de la navbar (lg = 1024px). */
   --gma-header-h:       3.5rem;
 
   /* shadcn light defaults (unused — app is always .dark) */
@@ -173,35 +175,9 @@
   --sidebar-ring: #22B16B;
 }
 
-/* La barra de navegación va algo más grande que el resto (ver la escala de abajo): `--nav-zoom` la amplía y la altura
-   de la cabecera crece con ella, para que lo que empieza debajo (destacado, fichas) siga encajando. */
-:root {
-  --nav-zoom: 1;
-}
 @media (min-width: 1024px) {
   :root {
-    --gma-header-h: calc(4rem * var(--nav-zoom));
-  }
-}
-@media (min-width: 1280px) {
-  :root {
-    --nav-zoom: 1.1;
-  }
-}
-@media (min-width: 1536px) {
-  :root {
-    --nav-zoom: 1.2;
-  }
-}
-
-/*
- * Escala de la interfaz: todas las medidas van en rem, así que basta con mover el tamaño de la raíz. En móvil y
- * tableta se queda en 16px; desde 1024px crece con el ancho hasta 1,125× (18px) a 1536px. La barra de navegación
- * suma su `--nav-zoom` (1,2) y llega a 1,35×. Los puntos de corte (en px) no cambian.
- */
-@media (min-width: 1024px) {
-  html {
-    font-size: clamp(16px, calc(16px + (100vw - 1024px) * 0.00390625), 18px);
+    --gma-header-h: 4rem;
   }
 }
 
@@ -392,11 +368,10 @@ body::-webkit-scrollbar {
   to   { transform: translate3d(12vw, -12vh, 0) scale(1.2); }
 }
 .aurora-a { animation: aurora-drift-a 26s ease-in-out infinite alternate; }
-.aurora-b { animation: aurora-drift-b 32s ease-in-out infinite alternate; }
 .aurora-c { animation: aurora-drift-c 29s ease-in-out infinite alternate; }
 .aurora-d { animation: aurora-drift-b 36s ease-in-out infinite alternate-reverse; }
 @media (prefers-reduced-motion: reduce) {
-  .aurora-a, .aurora-b, .aurora-c, .aurora-d { animation: none; }
+  .aurora-a, .aurora-c, .aurora-d { animation: none; }
 }
 
 /* Indicador del hero: el punto activo se llena de izquierda a derecha en 8 s. */

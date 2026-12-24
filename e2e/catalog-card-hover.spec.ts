@@ -124,7 +124,8 @@ test.describe("nota media de la gente", () => {
     const s = (await score.boundingBox())!;
     const c = (await card.boundingBox())!;
     expect(s.x).toBeLessThan(c.x + c.width / 2); // a la izquierda: a la derecha va el botón de guardar
-    expect(s.y + s.height).toBeGreaterThan(c.y + c.height - 28 * (await unitOf(page))); // abajo (28 px, con la escala)
+    // abajo: 28 px con la escala, o 24 px como mínimo (la capa tiene un relleno mínimo de 14 px para que se lea)
+    expect(s.y + s.height).toBeGreaterThan(c.y + c.height - Math.max(28 * (await unitOf(page)), 24));
   });
 
   test("la nota de la capa es la misma que la de la ficha (media de las valoraciones)", async ({ page }) => {

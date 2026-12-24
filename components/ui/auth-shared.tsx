@@ -1,4 +1,4 @@
-/** Piezas comunes de las tarjetas de acceso (iniciar sesión, registrarse, registrarse como creador). */
+/** Piezas comunes de las tarjetas de acceso (iniciar sesión y registrarse). */
 
 export function GoogleIcon() {
   return (

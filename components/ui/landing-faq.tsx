@@ -6,15 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 const FAQ_ITEMS: readonly { readonly q: string; readonly a: string }[] = [
   {
     q: "¿Qué es Manzoo?",
-    a: "La plataforma de streaming del colectivo Generación Maldita: cortos, animación y películas independientes de creadores reales, pensada para que se descubran y se vean, no para hacer dinero con publicidad.",
+    a: "Una selva de cine independiente: cortos, animación y películas de creadores reales, hechas a mano y sin grandes productoras detrás. Es un proyecto independiente que nace inspirado en la comunidad de Generación Maldita y su filmoteca, pensado para perderse y descubrir, no para hacer dinero con publicidad.",
   },
   {
     q: "¿Es gratis?",
     a: "Sí, del todo. Puedes ver el catálogo entero sin pagar nada, con cuenta o como invitado.",
-  },
-  {
-    q: "¿Puedo subir mis propios cortos o películas?",
-    a: "Sí. Regístrate como creador y sube tu obra desde Mi Estudio: ficha, cartel, tráiler y la película, todo gestionado por ti.",
   },
   {
     q: "¿Qué datos pedís al registrarme?",
@@ -22,7 +18,7 @@ const FAQ_ITEMS: readonly { readonly q: string; readonly a: string }[] = [
   },
   {
     q: "¿Cómo contacto con el equipo?",
-    a: "Desde el pie de esta página tienes nuestras redes y los enlaces al colectivo Generación Maldita.",
+    a: "Desde el pie de esta página tienes nuestras redes y más información sobre el proyecto.",
   },
 ];
 
