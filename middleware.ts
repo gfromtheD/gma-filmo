@@ -8,7 +8,8 @@ export async function middleware(request: NextRequest) {
 
   // Media API routes validate bearer/worker credentials and ownership themselves.
   // Page-session redirects must not consume API requests or public playback reads.
-  if (/^\/api\/(?:upload-drafts|uploads|titles|media|subtitle-proxy|sprites)(?:\/|$)/.test(pathname)) {
+  // `thumb`: miniaturas públicas de portadas para el túnel de la bienvenida (sin sesión, cacheadas en la CDN).
+  if (/^\/api\/(?:upload-drafts|uploads|titles|media|subtitle-proxy|sprites|thumb)(?:\/|$)/.test(pathname)) {
     return NextResponse.next({ request });
   }
 

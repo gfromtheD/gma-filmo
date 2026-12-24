@@ -6,6 +6,11 @@ import { useEffect, useRef } from "react"
 import type { CSSProperties, ReactNode } from "react"
 import type * as Three from "three"
 
+// `three` empieza a bajar en cuanto se carga este archivo en el navegador, no al montar el componente (tras hidratar).
+let threeModule: Promise<typeof Three> | null = null
+const loadThree = () => (threeModule ??= import("three"))
+if (typeof window !== "undefined") void loadThree()
+
 // #region tunnel
 /** 16:9 tiles: 14 around (≈2.50 wide) and 26 rings along 39.4 units (≈1.41 tall). */
 export const TUBE = { radius: 6, length: 39.4, around: 14, rings: 26, fill: 0.93 }
@@ -109,12 +114,21 @@ const easeOutCubic = (k: number) => 1 - (1 - clamp01(k)) ** 3
 /** Trigger mode: a swipe must travel this far (px) before it counts as "scroll down". */
 const SWIPE_PX = 12
 const DOWN_KEYS = new Set(["ArrowDown", "PageDown", " ", "End"])
+/** Device pixel ratio cap for the tunnel canvas. */
+const MAX_PIXEL_RATIO = 1.5
+/** If some poster is still missing after this long (ms), the tunnel shows anyway with what it has. */
+const REVEAL_TIMEOUT_MS = 4000
+/** The tile under the pointer is looked up at most this often (ms), not on every frame. */
+const PICK_INTERVAL_MS = 80
 
 
 const CSS =
   ".ctg-root{position:relative;display:block;width:100%}" +
   ".ctg-pin{position:sticky;top:0;width:100%;overflow:hidden}" +
-  ".ctg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}" +
+  // the tunnel only shows up complete: transparent until every poster is loaded, decoded and on the GPU
+  ".ctg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease-out}" +
+  ".ctg-root[data-ctg-ready] .ctg-canvas{opacity:1}" +
+  "@media (prefers-reduced-motion:reduce){.ctg-canvas{transition:none}}" +
   ".ctg-veil{position:absolute;inset:0;pointer-events:none;opacity:max(0,calc(1 - var(--ctg-p,0) * 3.4));" +
   "background:linear-gradient(#0e0e11cc,transparent 22%,transparent 78%,#0e0e11aa)," +
   "radial-gradient(ellipse 62% 56% at 50% 52%,#0e0e11e6 15%,rgba(14,14,17,.72) 50%,rgba(14,14,17,.12) 100%)}" +
@@ -202,7 +216,7 @@ export default function CylinderTunnelGallery({
     if (!root || !canvas || images.length === 0) return
     let cleanup: (() => void) | null = null
     let disposed = false
-    void import("three").then((THREE) => {
+    void loadThree().then((THREE) => {
       if (!disposed) cleanup = mountTunnel(THREE, root, canvas, images, mode, spin, background, grout, () => pausedRef.current)
     })
     return () => {
@@ -210,6 +224,7 @@ export default function CylinderTunnelGallery({
       cleanup?.()
       root.style.removeProperty("--ctg-p")
       root.removeAttribute("data-ctg-gone")
+      root.removeAttribute("data-ctg-ready")
       for (const name of ["--ctg-black", "--ctg-hole", "--ctg-soft"]) root.style.removeProperty(name)
     }
   }, [images, mode, spin, background, grout])
@@ -256,7 +271,8 @@ function mountTunnel(
   } catch {
     return () => undefined
   }
-  gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  // 1.5× is indistinguishable on a moving tunnel and draws ~44 % fewer pixels than 2× on retina screens
+  gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO))
   gl.outputColorSpace = THREE.SRGBColorSpace
   gl.setClearColor(new THREE.Color(background), 1)
   const scene = new THREE.Scene()
@@ -283,12 +299,32 @@ function mountTunnel(
   const tileAspect = sample.w / sample.h
   const loader = new THREE.TextureLoader()
   const mask = roundedMask(THREE)
-  const textures = list.map((im) => {
-    const t = loader.load(im.src, (loaded) => coverFit(loaded, tileAspect))
+  // Every poster is loaded, decoded off the main thread and uploaded to the GPU before the tunnel is shown, so it never
+  // appears half-empty and no frame of the animation stalls on an image arriving late.
+  const textures = list.map(() => {
+    const t = new THREE.Texture()
     t.colorSpace = THREE.SRGBColorSpace
     t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
     return t
   })
+  let ready = false
+  let disposed = false
+  const loadPoster = async (src: string, t: Three.Texture) => {
+    const image = (await loader.loadAsync(src)).image as HTMLImageElement
+    await image.decode?.().catch(() => undefined)
+    if (disposed) return
+    t.image = image
+    t.needsUpdate = true
+    coverFit(t, tileAspect)
+  }
+  const showTunnel = () => {
+    if (ready || disposed) return
+    ready = true
+    textures.forEach((t) => { if (t.image) gl.initTexture(t) })
+    root.setAttribute("data-ctg-ready", "")
+  }
+  const revealTimer = window.setTimeout(showTunnel, REVEAL_TIMEOUT_MS)
+  void Promise.allSettled(list.map((im, k) => loadPoster(im.src, textures[k]!))).then(showTunnel)
   const tileGeo = bentTile(THREE, sample.w, sample.h, TUBE.radius)
   const n = textures.length
   const groups: { mesh: Three.InstancedMesh; slots: { ring: number; i: number }[] }[] = []
@@ -416,6 +452,7 @@ function mountTunnel(
   let last = performance.now()
   const born = last
   let raf = 0
+  let lastPick = 0
   let visible = true
   let shownP = -1
   const frame = () => {
@@ -465,30 +502,34 @@ function mountTunnel(
       setVar("soft", "--ctg-soft", soft, 0)
       setVar("hole", "--ctg-hole", -soft + reveal * (full + soft), 0)
     }
-    // hover pick
-    let hit: { g: number; j: number } | null = null
-    if (ndc.x < 2) {
-      ray.setFromCamera(ndc, camera)
-      let best = Infinity
-      groups.forEach((gr, g) => {
-        const first = ray.intersectObject(gr.mesh, false)[0]
-        if (first && first.distance < best && first.instanceId != null) {
-          best = first.distance
-          hit = { g, j: first.instanceId }
-        }
-      })
-    }
-    const h = hit as { g: number; j: number } | null
-    if (!h || !hovered || h.g !== hovered.g || h.j !== hovered.j) {
-      if (hovered) setTile(hovered.g, hovered.j, 0)
-      hovered = h
-      hoverAmt = 0
+    // hover pick: throttled, it walks every tile of the tube
+    if (ready && now - lastPick >= PICK_INTERVAL_MS) {
+      lastPick = now
+      let hit: { g: number; j: number } | null = null
+      if (ndc.x < 2) {
+        ray.setFromCamera(ndc, camera)
+        let best = Infinity
+        groups.forEach((gr, g) => {
+          const first = ray.intersectObject(gr.mesh, false)[0]
+          if (first && first.distance < best && first.instanceId != null) {
+            best = first.distance
+            hit = { g, j: first.instanceId }
+          }
+        })
+      }
+      const h = hit as { g: number; j: number } | null
+      if (!h || !hovered || h.g !== hovered.g || h.j !== hovered.j) {
+        if (hovered) setTile(hovered.g, hovered.j, 0)
+        hovered = h
+        hoverAmt = 0
+      }
     }
     if (hovered) {
       hoverAmt += (1 - hoverAmt) * Math.min(1, dt * 10)
       setTile(hovered.g, hovered.j, reduce.matches ? 1 : hoverAmt)
     }
-    gl.render(scene, camera)
+    // until the posters are ready the canvas is transparent: the dive logic above keeps running, the drawing waits
+    if (ready) gl.render(scene, camera)
     // keep running until the black has opened, even once the tunnel is off-screen
     raf = visible || dissolve != null || tween ? requestAnimationFrame(frame) : 0
   }
@@ -502,6 +543,8 @@ function mountTunnel(
   io.observe(canvas)
   raf = requestAnimationFrame(frame)
   return () => {
+    disposed = true
+    window.clearTimeout(revealTimer)
     cancelAnimationFrame(raf)
     io.disconnect()
     ro.disconnect()
